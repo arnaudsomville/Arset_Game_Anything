@@ -1,7 +1,7 @@
 /* ORBITE — Air & Climat : données dérivées des transcripts NASA ARSET
    (Air Quality & Health, Climate). Dépôt arnaudsomville/Arset_program. */
 
-const BAND_LABELS = {
+const BAND_LABELS_FR = {
   blue: 'Bleu',
   green: 'Vert',
   red: 'Rouge',
@@ -11,7 +11,7 @@ const BAND_LABELS = {
 
 const BAND_SHORT = { blue: 'B', green: 'V', red: 'R', nir: 'NIR', swir: 'SWIR' };
 
-const CLASS_META = {
+const CLASS_META_FR = {
   water: {
     name: 'Eau',
     color: '#38bdf8',
@@ -60,7 +60,7 @@ function buildCells(pattern, kinds) {
   return cells;
 }
 
-const RULES = {
+const RULES_FR = {
   K1: 'Capteurs atmosphériques',
   K2: 'AOD, PM2.5 & AERONET',
   K3: 'Méthane & imagerie spectrale',
@@ -69,7 +69,7 @@ const RULES = {
   K6: 'Carbone bleu',
 };
 
-const MISSION_RULES = {
+const MISSION_RULES_FR = {
   no2: ['K1'],
   aerosols: ['K2'],
   methane: ['K3'],
@@ -78,7 +78,7 @@ const MISSION_RULES = {
   bluecarbon: ['K6'],
 };
 
-const GAME_META = {
+const GAME_META_FR = {
   brand: 'ORBITE',
   title: 'ORBITE',
   opus: 'Air & Climat',
@@ -97,7 +97,7 @@ const GAME_META = {
   sourcesHtml: 'Les règles et les cas de ce jeu sont tirés des notes de formation du dépôt <code>arnaudsomville/Arset_program</code> : How NASA Measures Nitrogen Dioxide, High Resolution NO2 Monitoring with TROPOMI, NASA Aerosol Products for Particulate Matter, Introduction to AERONET, Methane Observations with EMIT, XCO2 with OCO-2/OCO-3, Top-Down Budgets and Bottom-Up Inventories, Remote Sensing for Climate-Sensitive Infectious Diseases et Earth Observations of Blue Carbon Ecosystems.',
 };
 
-const MISSIONS = [
+const MISSIONS_FR = [
   {
     id: 'no2',
     code: 'ALERTE 01',

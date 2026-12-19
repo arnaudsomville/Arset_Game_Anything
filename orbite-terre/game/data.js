@@ -1,7 +1,7 @@
 /* ORBITE — données du jeu, dérivées des transcripts NASA ARSET
    (dépôt arnaudsomville/Arset_program, resources/notes/transcripts). */
 
-const BAND_LABELS = {
+const BAND_LABELS_FR = {
   blue: 'Bleu',
   green: 'Vert',
   red: 'Rouge',
@@ -13,7 +13,7 @@ const BAND_SHORT = {
   blue: 'B', green: 'V', red: 'R', nir: 'NIR', swir: 'SWIR',
 };
 
-const CLASS_META = {
+const CLASS_META_FR = {
   water: {
     name: 'Eau',
     color: '#38bdf8',
@@ -69,7 +69,45 @@ const RADAR_GRID = (() => {
   return cells;
 })();
 
-const MISSIONS = [
+
+const RULES_FR = {
+  K1: 'Capteurs & résolutions',
+  K2: 'Indice NDVI',
+  K3: 'Signatures spectrales',
+  K4: 'Radar & inondations',
+  K5: "Qualité de l'eau",
+  K6: 'Feux de forêt',
+  K7: 'Évaluation ML',
+};
+
+const MISSION_RULES_FR = {
+  fire: ['K6', 'K3'],
+  drought: ['K2', 'K1'],
+  flood: ['K4'],
+  bloom: ['K1', 'K5'],
+  ml: ['K3', 'K7'],
+};
+
+const GAME_META_FR = {
+  brand: 'ORBITE',
+  title: 'ORBITE',
+  opus: 'Volet original',
+  eyebrow: "NASA ARSET · Console d'observation de la Terre",
+  lead: "Prenez la garde au centre d'observation de la Terre. Cinq alertes, cinq terrains : feux de forêt, sécheresse, crue sous la canopée, bloom algal et cartographie par apprentissage automatique.",
+  introSub: "Choisissez le bon capteur, lisez les signatures spectrales et le signal radar, puis tranchez comme un analyste. Tout est fondé sur les transcripts de formation NASA ARSET.",
+  facts: [
+    { value: '5', label: 'alertes sur le terrain' },
+    { value: '35', label: 'transcripts ARSET synthétisés' },
+    { value: '1', label: 'garde à tenir' },
+  ],
+  minutes: 10,
+  theme: 'sky',
+  endTitle: 'Yeux de la Terre',
+  sourceShort: 'Transcripts NASA ARSET · dépôt arnaudsomville/Arset_program',
+  sourcesHtml: 'Les règles et les cas de ce jeu sont tirés des notes de formation du dépôt <code>arnaudsomville/Arset_program</code> : Fundamentals of Remote Sensing (aquatique &amp; terrestre), Spectral Indices, Wildland Fire &amp; FIRMS, SAR for Flood Mapping, Remote Sensing of Harmful Algal Blooms et Fundamentals of Machine Learning for Earth Science.',
+};
+
+const MISSIONS_FR = [
   {
     id: 'fire',
     code: 'ALERTE 01',

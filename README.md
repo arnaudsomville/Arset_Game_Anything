@@ -1,105 +1,121 @@
-# ORBITE — Jeux d'observation de la Terre (NASA ARSET)
+# ORBITE — Earth Observation Games (NASA ARSET)
 
-**7 jeux interactifs pour apprendre l'observation de la Terre en jouant**, fondés sur les
-**transcripts de formation NASA ARSET** du dépôt
-[`arnaudsomville/Arset_program`](https://github.com/arnaudsomville/Arset_program) et créés
-avec la skill [`Game-Anything`](https://github.com/HKUDS/Game-Anything) (HKUDS).
+**English** · [Français](README.fr.md)
 
-Quatre campagnes thématiques **ORBITE** (feux & occupation des sols, air & climat, eau &
-risques, vivant & terres), une **arcade de tasking satellite en temps réel** (SENTINEL RUN),
-un **puzzle de cartographie par couches spectrales** (ATELIER CARTO) et un **jeu de
-stratégie de portefeuille de missions** (AGENCE ORBITE).
+**7 interactive games to learn Earth observation by playing**, based on the **NASA ARSET**
+training transcripts from the
+[`arnaudsomville/Arset_program`](https://github.com/arnaudsomville/Arset_program) repository and
+built with the [`Game-Anything`](https://github.com/HKUDS/Game-Anything) skill (HKUDS).
 
-🎮 **Jouer en ligne :** [arnaudsomville.github.io/Arset_Game_Anything](https://arnaudsomville.github.io/Arset_Game_Anything/)
+Four thematic **ORBITE** campaigns (fires & land cover, air & climate, water & hazards, life &
+land), a **real-time satellite tasking arcade** (SENTINEL RUN), a **layered satellite-mapping
+puzzle** (ATELIER CARTO) and a **mission portfolio strategy game** (AGENCE ORBITE).
 
-Le site est publié sur **GitHub Pages** par une CI qui scanne automatiquement les projets
-présents à la racine, construit la page d'accueil et copie chaque jeu.
+🎮 **Play online:** [arnaudsomville.github.io/Arset_Game_Anything](https://arnaudsomville.github.io/Arset_Game_Anything/)
 
-> **Description courte du dépôt :** 7 jeux interactifs pour découvrir l'observation de la
-> Terre avec les transcripts NASA ARSET : campagnes ORBITE, arcade satellite, puzzle et
-> stratégie — créés avec la skill Game-Anything (HKUDS).
+The site is published on **GitHub Pages** by a CI workflow that automatically scans the projects
+at the repository root, builds the landing page and copies each game.
 
-## Les jeux
+> **Short repository description:** 7 interactive games to discover Earth observation with NASA
+> ARSET transcripts: ORBITE campaigns, satellite arcade, puzzle and strategy — built with the
+> Game-Anything skill (HKUDS).
 
-| Dossier | Jeu | Format |
+## Languages / Langues
+
+The portal and all seven games are bilingual **French / English**:
+
+- use the **FR / EN** toggle in the portal header and inside each game;
+- or pass `?lang=en` / `?lang=fr` in the URL;
+- the choice is remembered in `localStorage` (`portal-lang` for the portal, `arset-lang` for
+  games). French remains the default.
+
+## The games
+
+| Folder | Game | Format |
 |---|---|---|
-| `orbite-terre` | **ORBITE** (volet original) | Campagne — 5 alertes : feux, NDVI/sécheresse, SAR inondation, bloom algal, ML |
-| `orbite-air-climat` | **ORBITE — Air & Climat** | Campagne — 6 alertes : NO2/TROPOMI, AOD/AERONET, méthane/EMIT, CO2/budgets, santé, carbone bleu |
-| `orbite-eau-risques` | **ORBITE — Eau & Risques** | Campagne — 7 alertes : réservoirs, budget du Nil, sécheresse, cyclone, chaleur urbaine, InSAR, glissements |
-| `orbite-vivant-terres` | **ORBITE — Vivant & Terres** | Campagne — 6 alertes : cultures, évapotranspiration, GEDI, hyperspectral, eau douce, ODD |
-| `sentinel-run` | **SENTINEL RUN** | Arcade temps réel — tasking de satellites sous compte à rebours |
-| `atelier-carto` | **ATELIER CARTO** | Puzzle — peindre une carte satellite en interprétant les couches |
-| `agence-orbite` | **AGENCE ORBITE** | Stratégie — portefeuille de missions, budget et crises |
+| `orbite-terre` | **ORBITE** (original series) | Campaign — 5 alerts: fires, NDVI/drought, flood SAR, algal bloom, ML |
+| `orbite-air-climat` | **ORBITE — Air & Climate** | Campaign — 6 alerts: NO2/TROPOMI, AOD/AERONET, methane/EMIT, CO2/budgets, health, blue carbon |
+| `orbite-eau-risques` | **ORBITE — Water & Hazards** | Campaign — 7 alerts: reservoirs, Nile water balance, drought, cyclone, urban heat, InSAR, landslides |
+| `orbite-vivant-terres` | **ORBITE — Life & Land** | Campaign — 6 alerts: crops, evapotranspiration, GEDI, hyperspectral, freshwater, SDGs |
+| `sentinel-run` | **SENTINEL RUN** | Real-time arcade — satellite tasking under a countdown |
+| `atelier-carto` | **ATELIER CARTO** | Puzzle — paint a satellite map by interpreting spectral layers |
+| `agence-orbite` | **ORBITE AGENCY** | Strategy — mission portfolio, budget and crises |
 
-Chaque jeu est autonome (`game/index.html`) et utilise uniquement des chemins
-relatifs : il fonctionne aussi bien à la racine que sous un sous-chemin GitHub Pages.
+Each game is self-contained (`game/index.html`) and uses relative paths only: it works both at
+the site root and under a GitHub Pages sub-path. English content lives in a per-game
+`game/i18n.en.js` overlay; shared UI strings are handled by the game engine.
 
-## Structure du dépôt
+## Repository structure
 
 ```
 .
-├── orbite-terre/            # un dossier par jeu : game/, ga.json, design/, requirements.json…
+├── orbite-terre/            # one folder per game: game/, ga.json, design/, requirements.json…
 ├── orbite-air-climat/
 ├── orbite-eau-risques/
 ├── orbite-vivant-terres/
 ├── sentinel-run/
 ├── atelier-carto/
 ├── agence-orbite/
-├── portal/                  # gabarit du portail (index.html, style.css, app.js)
-├── portal.config.json       # ordre, séries, couleurs, icônes, étiquettes des cartes
+├── portal/                  # portal template (index.html, style.css, app.js) + fonts/ + covers/
+├── portal.config.json       # order, series, colours, icons, card labels, FR + EN metadata
+├── CREDITS.md               # NASA image sources
 ├── scripts/
-│   ├── build-site.mjs       # scan des projets + génération de _site/
-│   └── preview.mjs          # serveur local pour tester _site/
-├── .github/workflows/pages.yml  # CI/CD GitHub Pages
+│   ├── build-site.mjs       # scans projects + generates _site/
+│   └── preview.mjs          # local server to test _site/
+├── .github/workflows/pages.yml  # GitHub Pages CI/CD
 └── package.json
 ```
 
-## Comment fonctionne la CI
+## How the CI works
 
-`.github/workflows/pages.yml` se déclenche à chaque `push` sur `main` (et manuellement) :
+`.github/workflows/pages.yml` runs on every `push` to `main` (and manually):
 
-1. `node scripts/build-site.mjs` :
-   - liste les dossiers à la racine qui contiennent `game/index.html` ;
-   - lit `ga.json` (titre, sous-titre, genre, durée, objectif) et le complète avec
-     `portal.config.json` (série, catégorie, icône, accents, tags) ;
-   - copie chaque `game/` dans `_site/<dossier>/game/` ;
-   - régénère `_site/index.html` et `_site/games.json` avec la liste à jour.
-2. `actions/configure-pages` + `actions/upload-pages-artifact` ;
-3. `actions/deploy-pages` publie `_site/` sur GitHub Pages.
+1. `node scripts/build-site.mjs`:
+   - lists root folders containing `game/index.html`;
+   - reads `ga.json` (title, subtitle, genre, duration, knowledge goal) and completes it with
+     `portal.config.json` (series, category, icon, accents, tags, bilingual metadata);
+   - copies each `game/` folder into `_site/<folder>/game/`;
+   - copies the portal template, fonts, cover images and `CREDITS.md`;
+   - regenerates `_site/index.html` and `_site/games.json` with the up-to-date list.
+2. `actions/configure-pages` + `actions/upload-pages-artifact`;
+3. `actions/deploy-pages` publishes `_site/` to GitHub Pages.
 
-Le portail affiche les jeux trouvés, permet de filtrer/rechercher, et de lancer un
-jeu dans un lecteur intégré (iframe plein écran) ou dans un onglet. Un lien direct
-`…/#play/<dossier>` ouvre directement le jeu dans le lecteur.
+The portal displays the discovered games, lets you filter/search and launch a game in an
+embedded full-screen player (iframe) or in a new tab. A direct link `…/#play/<folder>` opens
+the game straight in the player.
 
-> **Une seule fois :** dans GitHub → *Settings* → *Pages*, vérifier que
-> **Source = GitHub Actions** (le workflow tente aussi l'activation automatique).
-> Ensuite chaque push met la page à jour.
+> **One-time setup:** in GitHub → *Settings* → *Pages*, make sure **Source = GitHub Actions**
+> (the workflow also attempts automatic activation). After that, every push updates the page.
 
-URL attendue : `https://<utilisateur>.github.io/Arset_Game_Anything/`
-et pour un jeu : `https://<utilisateur>.github.io/Arset_Game_Anything/<dossier>/game/index.html`.
+Expected URL: `https://<user>.github.io/Arset_Game_Anything/`
+and for a game: `https://<user>.github.io/Arset_Game_Anything/<folder>/game/index.html`.
 
-## Build et prévisualisation en local
+## Local build and preview
 
-Prérequis : Node.js ≥ 20.10 (aucune dépendance npm à installer).
+Prerequisite: Node.js ≥ 20.10 (no npm dependencies to install).
 
 ```bash
-npm run build         # ou : node scripts/build-site.mjs
-npm run preview       # sert _site/ sur http://127.0.0.1:8787/ (PORT=xxxx pour changer)
+npm run build         # or: node scripts/build-site.mjs
+npm run preview       # serves _site/ at http://127.0.0.1:8787/ (PORT=xxxx to change)
 ```
 
-## Ajouter un jeu
+## Add a game
 
-1. Créer un dossier à la racine, par exemple `mon-jeu/`, avec :
-   - `mon-jeu/game/index.html` (point d'entrée, assets en chemins relatifs) ;
-   - `mon-jeu/ga.json` décrivant au minimum `id`, `title`, `entry`, `version`
-     (et idéalement `subtitle`, `genre`, `minutes`, `knowledgeGoal`).
-2. Optionnel : ajouter une entrée dans `portal.config.json` (`order` et `entries`)
-   pour choisir la série, la catégorie, l'icône, les couleurs et les tags.
-3. `git push` : la CI reconstruit et publie le portail avec ce nouveau jeu.
+1. Create a folder at the repository root, e.g. `my-game/`, containing:
+   - `my-game/game/index.html` (entry point, assets with relative paths);
+   - `my-game/ga.json` describing at least `id`, `title`, `entry`, `version`
+     (ideally also `subtitle`, `genre`, `minutes`, `knowledgeGoal`).
+2. Optional: add an entry in `portal.config.json` (`order` and `entries`, including an `en`
+   block for English metadata) to choose the series, category, icon, colours and tags.
+3. `git push`: the CI rebuilds and publishes the portal with the new game.
 
-## Crédits
+## Credits
 
-Contenu pédagogique fondé sur les transcripts de formation **NASA ARSET**
-(qualité de l'air & santé, climat, ressources en eau, catastrophes, agriculture,
-conservation écologique, hyperspectral, apprentissage automatique) issus du dépôt
-[`arnaudsomville/Arset_program`](https://github.com/arnaudsomville/Arset_program).
+Educational content based on the **NASA ARSET** training transcripts (air quality & health,
+climate, water resources, disasters, agriculture, ecological conservation, hyperspectral,
+machine learning) from the
+[`arnaudsomville/Arset_program`](https://github.com/arnaudsomville/Arset_program) repository.
+
+Portal cover and hero images come from NASA's public image library (public domain); see
+[`CREDITS.md`](CREDITS.md) for the full source table. Fonts (Instrument Serif, Manrope) are
+openly licensed and self-hosted in `portal/fonts/`.

@@ -881,3 +881,25 @@ body[data-theme="earth"] {
 .radar-grid.heat .radar-cell { aspect-ratio: 1.25; }
 .radar-grid.heat { gap: 6px; }
 a { color: var(--sky); }
+
+/* ---------- langue / language switch ---------- */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  border: 1px solid var(--line-strong); border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045); flex: none;
+}
+.lang-switch button {
+  border: 0; background: none; color: var(--muted); cursor: pointer;
+  font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+  line-height: 1; padding: 4px 8px; border-radius: 999px; transition: background 0.15s ease, color 0.15s ease;
+}
+.lang-switch button:hover:not(.active) { color: #fff; }
+.lang-switch button.active { background: var(--sky); color: #04101f; }
+.lang-corner { position: absolute; top: 24px; right: 28px; z-index: 6; }
+.intro, .report-card { position: relative; }
+.topbar-right .lang-switch { margin-right: 2px; }
+@media (max-width: 860px) {
+  .lang-corner { top: 14px; right: 14px; }
+  .intro { padding-top: 64px; }
+  .report-card .lang-corner { top: 16px; right: 16px; }
+}

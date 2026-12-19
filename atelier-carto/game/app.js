@@ -3,6 +3,58 @@
 const app = document.getElementById('app');
 const GRID_COLS = 7;
 
+const LANG_KEY = 'arset-lang';
+function detectLang() {
+  try {
+    const p = new URLSearchParams(location.search).get('lang');
+    if (p === 'fr' || p === 'en') return p;
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'fr' || saved === 'en') return saved;
+  } catch (e) { /* stockage indisponible */ }
+  return 'fr';
+}
+let LANG = detectLang();
+let GAME_META, CLASS_DEFS, LAYERS, SCENES;
+const UI_FR = {"beginLabel": "Ouvrir l’atelier", "nextScene": "Scène suivante", "finalReport": "Voir le bilan final", "viewReport": "Voir le bilan", "layerLabel": "Couche {name}", "brushLabel": "Peindre {name}", "hintTool": "Relevé terrain", "eraser": "Gomme", "paintCell": "Peindre case {i}", "eraseCell": "Effacer case {i}", "hintCell": "Relevé terrain case {i}", "verify": "Vérifier la carte", "hintNotice": "Relevé terrain : cette case est « {name} ».", "remainingWarn": "Il reste {n} case(s) à peindre avant de vérifier.", "failNotice": "{correct}/{total} pixels corrects ({pct} %). Il faut au moins {threshold} % : les cases mal classées sont entourées de rouge.", "introNote": "4 scènes · 35 pixels chacune · ~6 min", "starTotal": "Étoiles", "sound": "Son", "how1t": "Bascule les couches", "how1p": "NDVI, NDWI, bandes visibles, NIR, SWIR… et parfois Radar ou Thermique.", "how2t": "Choisis ta classe", "how2p": "Eau, forêt, sol nu, brûlis, forêt inondée, cœur urbain, banlieue, parc frais.", "how3t": "Peins et vérifie", "how3p": "Clique les cases pour les peindre. 90 % de précision requis ; 2 relevés terrain par scène.", "brandSub": "Cartographie satellite · NASA ARSET", "ariaLayers": "Couches spectrales", "ariaGrid": "Carte satellite à peindre", "cellTitle": "Ligne {r}, colonne {c}", "sideBrief": "Consigne", "sideClass": "Classe à peindre", "sideTools": "Outils", "paintedCells": "Cases peintes", "sideReading": "Indice de lecture", "activeLayer": "Couche active", "hintMode": "Mode relevé terrain : clique une case pour révéler sa classe (verrouillée).", "eraseMode": "Mode gomme : clique une case pour effacer sa peinture.", "brushMode": "Pinceau : {name}", "footer": "ATELIER CARTO · contenu pédagogique NASA ARSET (Arset_program) · Scène {n}/{total}", "doneValidated": "Carte validée", "starsOf": "{n}/3 étoiles", "correctPixels": "{c}/{t} pixels corrects", "accuracyPct": "{p} % de précision", "fieldSurveyOne": "{n} relevé terrain", "fieldSurveyMany": "{n} relevés terrain", "checkOne": "{n} vérification", "checkMany": "{n} vérifications", "keyTakeaway": "À retenir", "arsetSources": "Sources ARSET", "endReport": "Bilan de l’atelier · NASA ARSET", "endTitle": "Atlas terminé", "endLead": "Quatre scènes, quatre cartes. Voici ton relevé de cartographe.", "rankLabel": "Rang", "rankS": "Cartographe d’élite", "rankA": "Cartographe confirmé", "rankB": "Cartographe de terrain", "rankC": "Apprenti cartographe", "fieldSurveys": "Relevés terrain", "checksLabel": "Vérifications", "replay": "Refaire une carte", "langAria": "Choisir la langue", "indexTitle": "ATELIER CARTO — Peins la carte satellite"};
+const UI_EN = {"beginLabel": "Open the studio", "nextScene": "Next scene", "finalReport": "View final report", "viewReport": "View report", "layerLabel": "Layer {name}", "brushLabel": "Paint {name}", "hintTool": "Field survey", "eraser": "Eraser", "paintCell": "Paint cell {i}", "eraseCell": "Erase cell {i}", "hintCell": "Field survey cell {i}", "verify": "Check map", "hintNotice": "Field survey: this cell is “{name}”.", "remainingWarn": "{n} cell(s) still to paint before checking.", "failNotice": "{correct}/{total} pixels correct ({pct}%). You need at least {threshold}%: misclassified cells are outlined in red.", "introNote": "4 scenes · 35 pixels each · ~6 min", "starTotal": "Stars", "sound": "Sound", "how1t": "Switch layers", "how1p": "NDVI, NDWI, visible bands, NIR, SWIR… and sometimes Radar or Thermal.", "how2t": "Choose your class", "how2p": "Water, forest, bare soil, burn scar, flooded forest, hot urban core, suburbs, cool park.", "how3t": "Paint and check", "how3p": "Click cells to paint them. 90% accuracy required; 2 field surveys per scene.", "brandSub": "Satellite cartography · NASA ARSET", "ariaLayers": "Spectral layers", "ariaGrid": "Satellite map to paint", "cellTitle": "Row {r}, column {c}", "sideBrief": "Brief", "sideClass": "Class to paint", "sideTools": "Tools", "paintedCells": "Painted cells", "sideReading": "Reading hint", "activeLayer": "Active layer", "hintMode": "Field-survey mode: click a cell to reveal and lock its class.", "eraseMode": "Eraser mode: click a cell to clear its paint.", "brushMode": "Brush: {name}", "footer": "ATELIER CARTO · NASA ARSET educational content (Arset_program) · Scene {n}/{total}", "doneValidated": "Map validated", "starsOf": "{n}/3 stars", "correctPixels": "{c}/{t} correct pixels", "accuracyPct": "{p}% accuracy", "fieldSurveyOne": "{n} field survey", "fieldSurveyMany": "{n} field surveys", "checkOne": "{n} check", "checkMany": "{n} checks", "keyTakeaway": "Key takeaway", "arsetSources": "ARSET sources", "endReport": "Studio report · NASA ARSET", "endTitle": "Atlas complete", "endLead": "Four scenes, four maps. Here is your cartographer’s report.", "rankLabel": "Rank", "rankS": "Elite cartographer", "rankA": "Confirmed cartographer", "rankB": "Field cartographer", "rankC": "Apprentice cartographer", "fieldSurveys": "Field surveys", "checksLabel": "Checks", "replay": "Map another scene", "langAria": "Choose language", "indexTitle": "ATELIER CARTO — Paint the satellite map"};
+const UI = { fr: UI_FR, en: UI_EN };
+function t(key, vars) {
+  let str = (UI[LANG] && UI[LANG][key]) || UI.fr[key] || key;
+  if (vars) for (const k of Object.keys(vars)) str = String(str).replaceAll(`{${k}}`, vars[k]);
+  return str;
+}
+function mergeLocalized(base, over) {
+  if (Array.isArray(base) && Array.isArray(over)) return base.map((v, i) => (i < over.length ? mergeLocalized(v, over[i]) : v));
+  if (base && typeof base === 'object' && over && typeof over === 'object') {
+    const out = { ...base };
+    for (const k of Object.keys(over)) out[k] = k in base ? mergeLocalized(base[k], over[k]) : over[k];
+    return out;
+  }
+  return over === undefined ? base : over;
+}
+function localizeData() {
+  const useEn = LANG === 'en' && typeof DATA_EN !== 'undefined';
+  const pick = (fr, en) => (useEn ? mergeLocalized(JSON.parse(JSON.stringify(fr)), en || {}) : JSON.parse(JSON.stringify(fr)));
+  GAME_META = pick(GAME_META_FR, useEn ? DATA_EN.GAME_META : null);
+  CLASS_DEFS = pick(CLASS_DEFS_FR, useEn ? DATA_EN.CLASS_DEFS : null);
+  LAYERS = pick(LAYERS_FR, useEn ? DATA_EN.LAYERS : null);
+  SCENES = pick(SCENES_FR, useEn ? DATA_EN.SCENES : null);
+  document.documentElement.lang = LANG;
+}
+function setLang(lang) {
+  if (lang !== 'fr' && lang !== 'en') return;
+  LANG = lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* stockage indisponible */ }
+  localizeData();
+  render();
+}
+function renderLangSwitch() {
+  return `<div class="lang-switch" role="group" aria-label="${t('langAria')}">
+    <button type="button" data-ui="lang-fr" class="${LANG === 'fr' ? 'active' : ''}" aria-pressed="${LANG === 'fr'}">FR</button>
+    <button type="button" data-ui="lang-en" class="${LANG === 'en' ? 'active' : ''}" aria-pressed="${LANG === 'en'}">EN</button>
+  </div>`;
+}
+
 const SOUND = {
   muted: false,
   ctx: null,
@@ -97,6 +149,7 @@ function freshState() {
   };
 }
 
+localizeData();
 let S = freshState();
 
 function clone(v) { return JSON.parse(JSON.stringify(v)); }
@@ -134,29 +187,29 @@ function loadScene(index) {
 }
 
 function legalActions() {
-  if (S.phase === 'intro') return [{ id: 'begin', label: 'Ouvrir l’atelier', type: 'begin' }];
+  if (S.phase === 'intro') return [{ id: 'begin', label: t('beginLabel'), type: 'begin' }];
   if (S.phase === 'sceneDone') {
     const last = S.sceneIndex + 1 >= SCENES.length;
-    return [{ id: 'next-scene', label: last ? 'Voir le bilan' : 'Scène suivante', type: 'next' }];
+    return [{ id: 'next-scene', label: last ? t('viewReport') : t('nextScene'), type: 'next' }];
   }
   if (S.phase !== 'play') return [];
   const sc = currentScene();
   const acts = [];
-  for (const l of sc.layers) acts.push({ id: `select-layer-${l}`, label: `Couche ${LAYERS[l].name}`, type: 'layer' });
-  for (const c of sc.classes) acts.push({ id: `select-brush-${c}`, label: `Peindre ${CLASS_DEFS[c].name}`, type: 'brush' });
-  acts.push({ id: 'select-brush-hint', label: 'Relevé terrain', type: 'brush' });
-  acts.push({ id: 'select-brush-erase', label: 'Gomme', type: 'brush' });
+  for (const l of sc.layers) acts.push({ id: `select-layer-${l}`, label: t('layerLabel', { name: LAYERS[l].name }), type: 'layer' });
+  for (const c of sc.classes) acts.push({ id: `select-brush-${c}`, label: t('brushLabel', { name: CLASS_DEFS[c].name }), type: 'brush' });
+  acts.push({ id: 'select-brush-hint', label: t('hintTool'), type: 'brush' });
+  acts.push({ id: 'select-brush-erase', label: t('eraser'), type: 'brush' });
   for (let i = 0; i < 35; i++) {
     if (S.locked[i]) continue;
     if (sc.classes.includes(S.brush)) {
-      acts.push({ id: `paint-${i}`, label: `Peindre case ${i + 1}`, type: 'paint' });
+      acts.push({ id: `paint-${i}`, label: t('paintCell', { i: i + 1 }), type: 'paint' });
     } else if (S.brush === 'erase') {
-      acts.push({ id: `erase-${i}`, label: `Effacer case ${i + 1}`, type: 'erase' });
+      acts.push({ id: `erase-${i}`, label: t('eraseCell', { i: i + 1 }), type: 'erase' });
     } else if (S.brush === 'hint' && S.hintsLeft > 0) {
-      acts.push({ id: `hint-${i}`, label: `Relevé terrain case ${i + 1}`, type: 'hint' });
+      acts.push({ id: `hint-${i}`, label: t('hintCell', { i: i + 1 }), type: 'hint' });
     }
   }
-  acts.push({ id: 'verify', label: 'Vérifier la carte', type: 'verify' });
+  acts.push({ id: 'verify', label: t('verify'), type: 'verify' });
   return acts;
 }
 
@@ -248,7 +301,7 @@ function step(action) {
       S.hintsLeft -= 1;
       S.stats.hints += 1;
       S.wrongFlash = [];
-      S.notice = { kind: 'info', text: `Relevé terrain : cette case est « ${CLASS_DEFS[currentData()[i].trueClass].name} ».` };
+      S.notice = { kind: 'info', text: t('hintNotice', { name: CLASS_DEFS[currentData()[i].trueClass].name }) };
       SOUND.beep('hint');
     }
     render();
@@ -257,7 +310,7 @@ function step(action) {
   if (id === 'verify') {
     const painted = S.cells.filter(Boolean).length;
     if (painted < 35) {
-      S.notice = { kind: 'warn', text: `Il reste ${35 - painted} case${35 - painted > 1 ? 's' : ''} à peindre avant de vérifier.` };
+      S.notice = { kind: 'warn', text: t('remainingWarn', { n: 35 - painted }) };
       SOUND.beep('click');
       render();
       return state();
@@ -283,7 +336,7 @@ function step(action) {
     } else {
       S.wrongFlash = wrong;
       S.sceneResult = { pass: false, correct, total: data.length, accuracy };
-      S.notice = { kind: 'bad', text: `${correct}/${data.length} pixels corrects (${Math.round(accuracy * 100)} %). Il faut au moins ${Math.round(GAME_META.passThreshold * 100)} % : les cases mal classées sont entourées de rouge.` };
+      S.notice = { kind: 'bad', text: t('failNotice', { correct, total: data.length, pct: Math.round(accuracy * 100), threshold: Math.round(GAME_META.passThreshold * 100) }) };
       SOUND.beep('bad');
     }
     render();
@@ -319,6 +372,7 @@ function starsRow(n, max = 3) {
 
 function renderIntro() {
   return `<div class="ac-intro">
+    <div class="lang-corner">${renderLangSwitch()}</div>
     <div class="ac-hero">
       <span class="ac-eyebrow">${esc(GAME_META.eyebrow)}</span>
       <h1>ATELIER<br><em>CARTO</em></h1>
@@ -326,14 +380,14 @@ function renderIntro() {
       <p class="ac-lead">${esc(GAME_META.lead)}</p>
       <p class="ac-sub">${esc(GAME_META.sub)}</p>
       <div class="ac-actions">
-        <button class="btn primary big" data-ga-action="begin">Ouvrir l’atelier <span class="arrow">→</span></button>
-        <span class="ac-note">4 scènes · 35 pixels chacune · ~6 min</span>
+        <button class="btn primary big" data-ga-action="begin">${esc(t('beginLabel'))} <span class="arrow">→</span></button>
+        <span class="ac-note">${esc(t('introNote'))}</span>
       </div>
     </div>
     <div class="ac-steps">
-      <div class="step-card"><span>1</span><b>Bascule les couches</b><p>NDVI, NDWI, bandes visibles, NIR, SWIR… et parfois Radar ou Thermique.</p></div>
-      <div class="step-card"><span>2</span><b>Choisis ta classe</b><p>Eau, forêt, sol nu, brûlis, forêt inondée, cœur urbain, banlieue, parc frais.</p></div>
-      <div class="step-card"><span>3</span><b>Peins et vérifie</b><p>Clique les cases pour les peindre. 90 % de précision requis ; 2 relevés terrain par scène.</p></div>
+      <div class="step-card"><span>1</span><b>${esc(t('how1t'))}</b><p>${esc(t('how1p'))}</p></div>
+      <div class="step-card"><span>2</span><b>${esc(t('how2t'))}</b><p>${esc(t('how2p'))}</p></div>
+      <div class="step-card"><span>3</span><b>${esc(t('how3t'))}</b><p>${esc(t('how3p'))}</p></div>
     </div>
   </div>`;
 }
@@ -343,7 +397,7 @@ function renderHeader() {
   return `<header class="ac-top">
     <div class="ac-brand">
       <div class="brand-seal">AC</div>
-      <div><b>ATELIER CARTO</b><small>Cartographie satellite · NASA ARSET</small></div>
+      <div><b>ATELIER CARTO</b><small>${esc(t('brandSub'))}</small></div>
     </div>
     <div class="ac-stepper">
       ${SCENES.map((sc, i) => {
@@ -352,15 +406,16 @@ function renderHeader() {
       }).join('')}
     </div>
     <div class="ac-top-right">
-      <div class="star-total"><span>Étoiles</span><b>${totalStars()}<small>/${SCENES.length * 3}</small></b></div>
-      <button class="sound-btn" data-ui="sound" title="Son" aria-label="Son">${SOUND.muted ? '🔇' : '🔊'}</button>
+      <div class="star-total"><span>${esc(t('starTotal'))}</span><b>${totalStars()}<small>/${SCENES.length * 3}</small></b></div>
+      ${renderLangSwitch()}
+      <button class="sound-btn" data-ui="sound" title="${esc(t('sound'))}" aria-label="${esc(t('sound'))}">${SOUND.muted ? '🔇' : '🔊'}</button>
     </div>
   </header>`;
 }
 
 function renderLayerBar() {
   const sc = currentScene();
-  return `<div class="layer-bar" role="tablist" aria-label="Couches spectrales">
+  return `<div class="layer-bar" role="tablist" aria-label="${esc(t('ariaLayers'))}">
     ${sc.layers.map((l) => `<button class="layer-btn ${S.layer === l ? 'active' : ''}" data-ga-action="select-layer-${l}">
       <b>${esc(LAYERS[l].name)}</b><small>${esc(LAYERS[l].sub)}</small>
     </button>`).join('')}
@@ -371,7 +426,7 @@ function renderGrid() {
   const sc = currentScene();
   const data = currentData();
   const brushIsClass = sc.classes.includes(S.brush);
-  return `<div class="cell-grid" role="grid" aria-label="Carte satellite à peindre">
+  return `<div class="cell-grid" role="grid" aria-label="${esc(t('ariaGrid'))}">
     ${data.map((cell) => {
       const bg = colorFor(S.layer, cell.vals[S.layer]);
       const painted = S.cells[cell.i];
@@ -384,7 +439,7 @@ function renderGrid() {
         else if (S.brush === 'hint' && S.hintsLeft > 0) actionAttr = `data-ga-action="hint-${cell.i}"`;
       }
       const disabled = !actionAttr ? 'disabled' : '';
-      const title = `Ligne ${cell.r + 1}, colonne ${cell.c + 1}`;
+      const title = t('cellTitle', { r: cell.r + 1, c: cell.c + 1 });
       return `<button class="cell ${painted ? 'painted' : ''} ${locked ? 'locked' : ''} ${wrong ? 'wrong' : ''}" ${actionAttr} ${disabled}
         title="${title}" aria-label="${title}${painted ? ' — ' + CLASS_DEFS[painted].name : ''}" style="background:${bg};--cc:${painted ? CLASS_DEFS[painted].color : 'transparent'}">
         <span class="cell-coord">${cell.r + 1}.${cell.c + 1}</span>
@@ -401,12 +456,12 @@ function renderSidebar() {
   const brushIsClass = sc.classes.includes(S.brush);
   return `<aside class="ac-side">
     <div class="side-card brief-card">
-      <span class="ac-eyebrow">Consigne</span>
+      <span class="ac-eyebrow">${esc(t('sideBrief'))}</span>
       <h2>${esc(sc.title)}</h2>
       <p>${esc(sc.brief)}</p>
     </div>
     <div class="side-card">
-      <div class="side-label">Classe à peindre</div>
+      <div class="side-label">${esc(t('sideClass'))}</div>
       <div class="palette">
         ${sc.classes.map((c) => `<button class="class-btn ${S.brush === c ? 'active' : ''}" data-ga-action="select-brush-${c}" style="--cc:${CLASS_DEFS[c].color}">
           <span class="class-chip" style="background:${CLASS_DEFS[c].color}"></span>
@@ -415,19 +470,19 @@ function renderSidebar() {
       </div>
     </div>
     <div class="side-card tools-card">
-      <div class="side-label">Outils</div>
+      <div class="side-label">${esc(t('sideTools'))}</div>
       <div class="tool-row">
-        <button class="tool-btn ${S.brush === 'hint' ? 'active' : ''}" data-ga-action="select-brush-hint" ${S.hintsLeft === 0 ? 'disabled' : ''}>Relevé terrain <b>${S.hintsLeft}</b></button>
-        <button class="tool-btn ${S.brush === 'erase' ? 'active' : ''}" data-ga-action="select-brush-erase">Gomme</button>
+        <button class="tool-btn ${S.brush === 'hint' ? 'active' : ''}" data-ga-action="select-brush-hint" ${S.hintsLeft === 0 ? 'disabled' : ''}>${esc(t('hintTool'))} <b>${S.hintsLeft}</b></button>
+        <button class="tool-btn ${S.brush === 'erase' ? 'active' : ''}" data-ga-action="select-brush-erase">${esc(t('eraser'))}</button>
       </div>
-      <div class="paint-progress"><span>Cases peintes</span><b>${painted}/35</b>
+      <div class="paint-progress"><span>${esc(t('paintedCells'))}</span><b>${painted}/35</b>
         <div class="pp-bar"><i style="width:${(painted / 35) * 100}%"></i></div>
       </div>
     </div>
-    <button class="btn primary big verify-btn" data-ga-action="verify">Vérifier la carte <span class="arrow">→</span></button>
+    <button class="btn primary big verify-btn" data-ga-action="verify">${esc(t('verify'))} <span class="arrow">→</span></button>
     ${S.notice ? `<div class="notice ${S.notice.kind}">${esc(S.notice.text)}</div>` : ''}
     <div class="side-card hint-card">
-      <div class="side-label">Indice de lecture</div>
+      <div class="side-label">${esc(t('sideReading'))}</div>
       <p>${esc(sc.hintText)}</p>
     </div>
   </aside>`;
@@ -447,7 +502,7 @@ function renderPlay() {
             <h2>${esc(sc.title)}</h2>
           </div>
           <div class="layer-now" style="--lc:${colorFor(S.layer, (meta.min + meta.max) / 2)}">
-            <span>Couche active</span><b>${esc(meta.name)}</b>
+            <span>${esc(t('activeLayer'))}</span><b>${esc(meta.name)}</b>
           </div>
         </div>
         ${renderLayerBar()}
@@ -459,11 +514,11 @@ function renderPlay() {
           <div class="legend-gradient" style="background:${legendGradient(S.layer)}"></div>
           <span>${esc(meta.highLabel)}</span>
         </div>
-        <div class="brush-hint">${brush === 'hint' ? 'Mode relevé terrain : clique une case pour révéler sa classe (verrouillée).' : brush === 'erase' ? 'Mode gomme : clique une case pour effacer sa peinture.' : `Pinceau : <b style="color:${CLASS_DEFS[brush].color}">${esc(CLASS_DEFS[brush].name)}</b>`}</div>
+        <div class="brush-hint">${brush === 'hint' ? esc(t('hintMode')) : brush === 'erase' ? esc(t('eraseMode')) : `${esc(t('brushMode', { name: '' }))}<b style="color:${CLASS_DEFS[brush].color}">${esc(CLASS_DEFS[brush].name)}</b>`}</div>
       </section>
       ${renderSidebar()}
     </div>
-    <footer class="ac-footer">ATELIER CARTO · contenu pédagogique NASA ARSET (Arset_program) · Scène ${S.sceneIndex + 1}/${SCENES.length}</footer>
+    <footer class="ac-footer">${esc(t('footer', { n: S.sceneIndex + 1, total: SCENES.length }))}</footer>
   </div>`;
 }
 
@@ -476,24 +531,24 @@ function renderSceneDone() {
     <div class="ac-done-wrap">
       <div class="done-card">
         <div class="done-seal">✓</div>
-        <span class="ac-eyebrow">${sc.code} · Carte validée</span>
+        <span class="ac-eyebrow">${sc.code} · ${esc(t('doneValidated'))}</span>
         <h2>${esc(sc.title)}</h2>
-        <div class="done-stars">${starsRow(res.stars)}<span>${res.stars}/3 étoiles</span></div>
+        <div class="done-stars">${starsRow(res.stars)}<span>${esc(t('starsOf', { n: res.stars }))}</span></div>
         <div class="done-meta">
-          <span><b>${res.correct}/${res.total}</b> pixels corrects</span>
-          <span><b>${Math.round(res.accuracy * 100)} %</b> de précision</span>
-          <span><b>${res.hintsUsed}</b> relevé${res.hintsUsed > 1 ? 's' : ''} terrain</span>
-          <span><b>${res.checks}</b> vérification${res.checks > 1 ? 's' : ''}</span>
+          <span><b>${esc(t('correctPixels', { c: res.correct, t: res.total }))}</b></span>
+          <span><b>${esc(t('accuracyPct', { p: Math.round(res.accuracy * 100) }))}</b></span>
+          <span>${esc(res.hintsUsed > 1 ? t('fieldSurveyMany', { n: res.hintsUsed }) : t('fieldSurveyOne', { n: res.hintsUsed }))}</span>
+          <span>${esc(res.checks > 1 ? t('checkMany', { n: res.checks }) : t('checkOne', { n: res.checks }))}</span>
         </div>
         <div class="done-fact">
-          <span class="side-label">À retenir</span>
+          <span class="side-label">${esc(t('keyTakeaway'))}</span>
           <p>${esc(sc.fact)}</p>
         </div>
         <div class="done-sources">
-          <span class="side-label">Sources ARSET</span>
+          <span class="side-label">${esc(t('arsetSources'))}</span>
           <ul>${sc.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
         </div>
-        <button class="btn primary big" data-ga-action="next-scene">${last ? 'Voir le bilan final' : 'Scène suivante'} <span class="arrow">→</span></button>
+        <button class="btn primary big" data-ga-action="next-scene">${last ? esc(t('finalReport')) : esc(t('nextScene'))} <span class="arrow">→</span></button>
       </div>
     </div>
   </div>`;
@@ -503,16 +558,17 @@ function renderEnd() {
   const total = totalStars();
   const max = SCENES.length * 3;
   const rank = total >= max - 1 ? 'S' : total >= max - 3 ? 'A' : total >= max - 5 ? 'B' : 'C';
-  const rankTitle = { S: 'Cartographe d’élite', A: 'Cartographe confirmé', B: 'Cartographe de terrain', C: 'Apprenti cartographe' }[rank];
+  const rankTitle = { S: t('rankS'), A: t('rankA'), B: t('rankB'), C: t('rankC') }[rank];
   return `<div class="ac-end-wrap">
     <div class="ac-report">
-      <span class="ac-eyebrow">Bilan de l’atelier · NASA ARSET</span>
-      <h1>Atlas terminé</h1>
-      <p class="ac-lead small">Quatre scènes, quatre cartes. Voici ton relevé de cartographe.</p>
+      <div class="lang-corner">${renderLangSwitch()}</div>
+      <span class="ac-eyebrow">${esc(t('endReport'))}</span>
+      <h1>${esc(t('endTitle'))}</h1>
+      <p class="ac-lead small">${esc(t('endLead'))}</p>
       <div class="report-top">
-        <div class="report-rank"><span>Rang</span><strong>${rank}</strong><em>${rankTitle}</em></div>
-        <div class="report-stars"><span>Étoiles</span><b>${total}/${max}</b><div class="stars-big">${Array.from({ length: max }, (_, i) => starSvg(i < total)).join('')}</div></div>
-        <div class="report-misc"><span>Relevés terrain</span><b>${S.stats.hints}</b><span>Vérifications</span><b>${S.stats.checks}</b></div>
+        <div class="report-rank"><span>${esc(t('rankLabel'))}</span><strong>${rank}</strong><em>${esc(rankTitle)}</em></div>
+        <div class="report-stars"><span>${esc(t('starTotal'))}</span><b>${total}/${max}</b><div class="stars-big">${Array.from({ length: max }, (_, i) => starSvg(i < total)).join('')}</div></div>
+        <div class="report-misc"><span>${esc(t('fieldSurveys'))}</span><b>${S.stats.hints}</b><span>${esc(t('checksLabel'))}</span><b>${S.stats.checks}</b></div>
       </div>
       <div class="report-scenes">
         ${SCENES.map((sc, i) => `<div class="report-scene">
@@ -522,13 +578,15 @@ function renderEnd() {
         </div>`).join('')}
       </div>
       <div class="report-actions">
-        <button class="btn primary big" data-ui="restart">Refaire une carte <span class="arrow">↻</span></button>
+        <button class="btn primary big" data-ui="restart">${esc(t('replay'))} <span class="arrow">↻</span></button>
       </div>
     </div>
   </div>`;
 }
 
 function render() {
+  document.documentElement.lang = LANG;
+  document.title = t('indexTitle');
   if (S.phase === 'intro') app.innerHTML = renderIntro();
   else if (S.phase === 'end') app.innerHTML = renderEnd();
   else if (S.phase === 'sceneDone') app.innerHTML = renderSceneDone();
@@ -547,6 +605,7 @@ app.addEventListener('click', (e) => {
     const what = ui.getAttribute('data-ui');
     if (what === 'sound') { SOUND.muted = !SOUND.muted; render(); }
     else if (what === 'restart') { S = freshState(); render(); }
+    else if (what === 'lang-fr' || what === 'lang-en') { setLang(what === 'lang-en' ? 'en' : 'fr'); }
   }
 });
 

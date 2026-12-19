@@ -2,30 +2,78 @@
 
 const app = document.getElementById('app');
 
+const LANG_KEY = 'arset-lang';
+function detectLang() {
+  try {
+    const p = new URLSearchParams(location.search).get('lang');
+    if (p === 'fr' || p === 'en') return p;
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'fr' || saved === 'en') return saved;
+  } catch (e) { /* stockage indisponible */ }
+  return 'fr';
+}
+let LANG = detectLang();
+const UI_FR = {"begin": "Prendre la garde", "start": "Lancer l'analyse", "nextMission": "Mission suivante", "finalReport": "Voir le bilan final", "retry": "Réessayer", "continue": "Continuer", "viewDebrief": "Voir le bilan", "introNote": "{missions} alertes · {decisions} décisions · ~{minutes} min", "brandSub": "Console d'observation de la Terre", "soundOn": "Activer le son", "soundOff": "Couper le son", "reliability": "Fiabilité", "missionProgress": "Progression des missions", "alertFeed": "Fil des alertes", "completed": "TERMINÉE", "logbook": "Journal de bord", "guardLabel": "GARDE", "currentObjective": "Objectif en cours", "statDecisions": "Décisions", "statFirstTry": "Du premier coup", "statErrors": "Erreurs", "watchSkills": "Compétences de la garde", "source": "Source", "defaultSource": "Transcripts NASA ARSET · dépôt arnaudsomville/Arset_program", "briefing": "Briefing", "yourMission": "Votre mission", "missionComplete": "Mission accomplie", "arsetSources": "Sources ARSET", "step": "Étape {x} / {y}", "pixelClass": "Classe du pixel", "reflectance": "Réflectance", "timeSeries": "Série temporelle", "formula": "Formule", "selectedBands": "Bandes choisies", "twoBands": "(2 bandes)", "compute": "Calculer {name}", "defaultNum": "NIR − Rouge", "defaultDen": "NIR + Rouge", "defaultPixel": "Pixel Landsat 8 OLI", "defaultFormulaPlaceholder": "Sélectionnez les deux bandes de la formule", "fbValid": "Analyse validée", "fbNotQuite": "Pas tout à fait", "fbClassification": "Classification terminée", "fbBadClass": "Mauvaise classe", "fbFormulaTitle": "{name} calculé", "fbBadBands": "Mauvaises bandes", "fbGridSuccess": "Lecture de la carte réussie", "fbBadPixel": "Mauvais pixel", "gridPixelAria": "Pixel ligne {r}, colonne {c}", "legendLow": "faible", "legendHigh": "fort", "orbitTagB": "MODIS · 36 bandes", "footerNote": "contenu pédagogique fondé sur les transcripts NASA ARSET (Arset_program)", "rankReport": "Rapport de garde · NASA ARSET · {opus}", "endLead": "{missions} alertes traitées. Voici ce que votre lecture des signaux a permis de produire.", "rankLabel": "Rang", "reportBasedOn": "Fondé sur les transcripts NASA ARSET", "reportFallback": "Les règles et les cas de ce jeu sont tirés des notes de formation du dépôt <code>arnaudsomville/Arset_program</code>.", "replay": "Rejouer la garde", "rankTitleS": "Œil de l'orbite", "rankNoteS": "Lecture des signaux magistrale.", "rankTitleA": "Analyste confirmé", "rankNoteA": "Solide sur toute la garde.", "rankTitleB": "Analyste de garde", "rankNoteB": "Les bases sont là ; les détails se consolident.", "rankTitleC": "Apprenti analyste", "rankNoteC": "La garde était chargée : rejouez pour ancrer les réflexes.", "defaultEndTitle": "Yeux de la Terre", "langAria": "Choisir la langue"};
+
+const UI_EN = {"begin": "Take the watch", "start": "Start analysis", "nextMission": "Next mission", "finalReport": "View final report", "retry": "Try again", "continue": "Continue", "viewDebrief": "View debrief", "introNote": "{missions} alerts · {decisions} decisions · ~{minutes} min", "brandSub": "Earth Observation Console", "soundOn": "Turn sound on", "soundOff": "Mute sound", "reliability": "Reliability", "missionProgress": "Mission progress", "alertFeed": "Alert feed", "completed": "COMPLETED", "logbook": "Logbook", "guardLabel": "WATCH", "currentObjective": "Current objective", "statDecisions": "Decisions", "statFirstTry": "First try", "statErrors": "Errors", "watchSkills": "Watch skills", "source": "Source", "defaultSource": "NASA ARSET transcripts · arnaudsomville/Arset_program repo", "briefing": "Briefing", "yourMission": "Your mission", "missionComplete": "Mission complete", "arsetSources": "ARSET sources", "step": "Step {x} / {y}", "pixelClass": "Pixel class", "reflectance": "Reflectance", "timeSeries": "Time series", "formula": "Formula", "selectedBands": "Selected bands", "twoBands": "(2 bands)", "compute": "Compute {name}", "defaultNum": "NIR − Red", "defaultDen": "NIR + Red", "defaultPixel": "Landsat 8 OLI pixel", "defaultFormulaPlaceholder": "Select the two bands of the formula", "fbValid": "Analysis validated", "fbNotQuite": "Not quite yet", "fbClassification": "Classification complete", "fbBadClass": "Wrong class", "fbFormulaTitle": "{name} computed", "fbBadBands": "Wrong bands", "fbGridSuccess": "Map reading successful", "fbBadPixel": "Wrong pixel", "gridPixelAria": "Pixel row {r}, column {c}", "legendLow": "low", "legendHigh": "high", "orbitTagB": "MODIS · 36 bands", "footerNote": "educational content based on NASA ARSET training transcripts (Arset_program)", "rankReport": "Watch report · NASA ARSET · {opus}", "endLead": "{missions} alerts processed. Here is what your signal reading produced.", "rankLabel": "Rank", "reportBasedOn": "Based on NASA ARSET transcripts", "reportFallback": "The rules and cases in this game come from the training notes in the repository <code>arnaudsomville/Arset_program</code>.", "replay": "Play another watch", "rankTitleS": "Eye of the orbit", "rankNoteS": "Masterful signal reading.", "rankTitleA": "Seasoned analyst", "rankNoteA": "Solid across the whole watch.", "rankTitleB": "Duty analyst", "rankNoteB": "The basics are there; details will sharpen with practice.", "rankTitleC": "Trainee analyst", "rankNoteC": "That was a busy watch: play again to build reflexes.", "defaultEndTitle": "Eyes on Earth", "langAria": "Choose language"};
+const UI = { fr: UI_FR, en: UI_EN };
+
+function t(key, vars) {
+  let str = (UI[LANG] && UI[LANG][key]) || UI.fr[key] || key;
+  if (vars) for (const k of Object.keys(vars)) str = str.replaceAll(`{${k}}`, vars[k]);
+  return str;
+}
+
+let GAME_META, MISSIONS, RULES, MISSION_RULES, CLASS_META, BAND_LABELS, TOTAL_DECISIONS;
+
+function mergeLocalized(base, over) {
+  if (Array.isArray(base) && Array.isArray(over)) {
+    return base.map((item, i) => (i < over.length ? mergeLocalized(item, over[i]) : item));
+  }
+  if (base && typeof base === 'object' && over && typeof over === 'object') {
+    const out = { ...base };
+    for (const key of Object.keys(over)) {
+      out[key] = key in base ? mergeLocalized(base[key], over[key]) : over[key];
+    }
+    return out;
+  }
+  return over === undefined ? base : over;
+}
+
+function localizeData() {
+  const useEn = LANG === 'en' && typeof DATA_EN !== 'undefined';
+  const pick = (fr, en) => (useEn ? mergeLocalized(JSON.parse(JSON.stringify(fr)), en || {}) : JSON.parse(JSON.stringify(fr)));
+  GAME_META = pick(GAME_META_FR, useEn ? DATA_EN.GAME_META : null);
+  MISSIONS = pick(MISSIONS_FR, useEn ? DATA_EN.MISSIONS : null);
+  RULES = pick(RULES_FR, useEn ? DATA_EN.RULES : null);
+  MISSION_RULES = JSON.parse(JSON.stringify(MISSION_RULES_FR));
+  CLASS_META = pick(CLASS_META_FR, useEn ? DATA_EN.CLASS_META : null);
+  BAND_LABELS = useEn && DATA_EN.BAND_LABELS ? DATA_EN.BAND_LABELS : BAND_LABELS_FR;
+  TOTAL_DECISIONS = countDecisions();
+  document.documentElement.lang = LANG;
+}
+
+function setLang(lang) {
+  if (lang !== 'fr' && lang !== 'en') return;
+  LANG = lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* stockage indisponible */ }
+  localizeData();
+  render();
+}
+
+function renderLangSwitch() {
+  return `<div class="lang-switch" role="group" aria-label="${t('langAria')}">
+    <button type="button" data-ui="lang-fr" class="${LANG === 'fr' ? 'active' : ''}" aria-pressed="${LANG === 'fr'}">FR</button>
+    <button type="button" data-ui="lang-en" class="${LANG === 'en' ? 'active' : ''}" aria-pressed="${LANG === 'en'}">EN</button>
+  </div>`;
+}
+
 const BAND_COLORS = {
   blue: '#60a5fa',
   green: '#4ade80',
   red: '#f87171',
   nir: '#e879f9',
   swir: '#fbbf24',
-};
-
-const RULES = {
-  K1: 'Capteurs & résolutions',
-  K2: 'Indice NDVI',
-  K3: 'Signatures spectrales',
-  K4: 'Radar & inondations',
-  K5: "Qualité de l'eau",
-  K6: 'Feux de forêt',
-  K7: 'Évaluation ML',
-};
-
-const MISSION_RULES = {
-  fire: ['K6', 'K3'],
-  drought: ['K2', 'K1'],
-  flood: ['K4'],
-  bloom: ['K1', 'K5'],
-  ml: ['K3', 'K7'],
 };
 
 const SOUND = {
@@ -66,14 +114,12 @@ function countDecisions() {
   for (const m of MISSIONS) {
     for (const b of m.beats) {
       if (b.type === 'classify') total += b.items.length;
-      else if (b.type === 'radar') total += b.steps.length;
+      else if (b.type === 'radar' || b.type === 'grid') total += b.steps.length;
       else total += 1;
     }
   }
   return total;
 }
-
-const TOTAL_DECISIONS = countDecisions();
 
 function freshState(seed) {
   return {
@@ -84,12 +130,13 @@ function freshState(seed) {
     work: { bands: [], exclude: {}, itemIndex: 0, radarStep: 0, attempted: {} },
     feedback: null,
     lastResult: null,
-    missionsDone: [false, false, false, false, false],
+    missionsDone: MISSIONS.map(() => false),
     stats: { points: 0, resolved: 0, firstTry: 0, errors: 0 },
     history: [],
   };
 }
 
+localizeData();
 let S = freshState(1);
 
 function currentMission() { return MISSIONS[S.missionIndex]; }
@@ -108,17 +155,17 @@ function phaseId() {
 function legalActions() {
   if (status() !== 'playing') return [];
   if (S.phase === 'intro') {
-    return [{ id: 'begin', label: 'Prendre la garde', type: 'begin' }];
+    return [{ id: 'begin', label: t('begin'), type: 'begin' }];
   }
   if (S.phase === 'briefing') {
-    return [{ id: 'start-mission', label: "Lancer l'analyse", type: 'start' }];
+    return [{ id: 'start-mission', label: t('start'), type: 'start' }];
   }
   if (S.phase === 'debrief') {
-    const label = S.missionIndex + 1 < MISSIONS.length ? 'Mission suivante' : 'Voir le bilan final';
+    const label = S.missionIndex + 1 < MISSIONS.length ? t('nextMission') : t('finalReport');
     return [{ id: 'next-mission', label, type: 'next' }];
   }
   if (S.phase === 'feedback') {
-    const label = S.feedback.retry ? 'Réessayer' : 'Continuer';
+    const label = S.feedback.retry ? t('retry') : t('continue');
     return [{ id: 'feedback-continue', label, type: 'continue' }];
   }
   const beat = currentBeat();
@@ -128,12 +175,12 @@ function legalActions() {
       id: `choose-${o.id}`, label: o.label, type: 'choose',
     }));
   }
-  if (beat.type === 'ndvi') {
+  if (beat.type === 'ndvi' || beat.type === 'formula') {
     const acts = Object.keys(BAND_LABELS).map((key) => ({
       id: `band-${key}`, label: BAND_LABELS[key], type: 'band',
     }));
     if (S.work.bands.length === 2) {
-      acts.push({ id: 'compute-ndvi', label: 'Calculer le NDVI', type: 'compute' });
+      acts.push({ id: 'compute-ndvi', label: t('compute', { name: beat.formulaName || (LANG === 'fr' ? 'le NDVI' : 'NDVI') }), type: 'compute' });
     }
     return acts;
   }
@@ -142,9 +189,9 @@ function legalActions() {
       id: `class-${cls}`, label: CLASS_META[cls].name, type: 'classify',
     }));
   }
-  if (beat.type === 'radar') {
+  if (beat.type === 'radar' || beat.type === 'grid') {
     return beat.cells.map((cell, i) => ({
-      id: `radar-${i}`, label: `Pixel ligne ${cell.r + 1}, colonne ${cell.c + 1}`, type: 'radar',
+      id: `radar-${i}`, label: t('gridPixelAria', { r: cell.r + 1, c: cell.c + 1 }), type: 'radar',
     }));
   }
   return [];
@@ -159,7 +206,7 @@ function actionTags(action) {
       if (!opt) return [];
       return [`${beat.rule}:${opt.correct ? 'follow' : 'violate'}`];
     }
-    if (beat.type === 'ndvi') {
+    if (beat.type === 'ndvi' || beat.type === 'formula') {
       if (id.startsWith('band-')) {
         const key = id.slice(5);
         return [`${beat.rule}:${beat.requiredBands.includes(key) ? 'follow' : 'violate'}`];
@@ -174,7 +221,7 @@ function actionTags(action) {
       const item = beat.items[S.work.itemIndex];
       return [`${beat.rule}:${cls === item.correct ? 'follow' : 'violate'}`];
     }
-    if (beat.type === 'radar' && id.startsWith('radar-')) {
+    if ((beat.type === 'radar' || beat.type === 'grid') && id.startsWith('radar-')) {
       const idx = Number(id.slice(6));
       const cell = beat.cells[idx];
       const step = beat.steps[S.work.radarStep];
@@ -187,7 +234,7 @@ function actionTags(action) {
 function decisionKey() {
   const beat = currentBeat();
   if (beat.type === 'classify') return `${beat.id}:${S.work.itemIndex}`;
-  if (beat.type === 'radar') return `${beat.id}:${S.work.radarStep}`;
+  if (beat.type === 'radar' || beat.type === 'grid') return `${beat.id}:${S.work.radarStep}`;
   return beat.id;
 }
 
@@ -205,6 +252,15 @@ function judge(correct, key) {
     S.stats.errors += 1;
     S.work.attempted[key] = true;
   }
+}
+
+function computeFormula(beat, v) {
+  const name = beat.formulaName || beat.compute || (beat.type === 'formula' ? '' : 'NDVI');
+  const key = String(name).toUpperCase();
+  if (key === 'NDWI') return (v.green - v.nir) / (v.green + v.nir);
+  if (key === 'NDBI') return (v.swir - v.nir) / (v.swir + v.nir);
+  if (key === 'EVI') return 2.5 * ((v.nir - v.red) / (v.nir + 6 * v.red - 7.5 * v.blue + 1));
+  return (v.nir - v.red) / (v.nir + v.red);
 }
 
 function resetWork() {
@@ -281,7 +337,7 @@ function step(action) {
       S.feedback = {
         correct: true,
         chosen: opt.id,
-        title: 'Analyse validée',
+        title: t('fbValid'),
         text: opt.feedback,
       };
       S.phase = 'feedback';
@@ -293,7 +349,7 @@ function step(action) {
       S.feedback = {
         correct: false,
         chosen: opt.id,
-        title: 'Pas tout à fait',
+        title: t('fbNotQuite'),
         text: opt.feedback,
         retry: true,
       };
@@ -316,17 +372,18 @@ function step(action) {
     const required = beat.requiredBands;
     const ok = required.every((b) => S.work.bands.includes(b)) && S.work.bands.length === 2;
     const key = beat.id;
+    const fname = beat.formulaName || 'NDVI';
     if (ok) {
       judge(true, key);
-      const v = beat.values;
-      const ndvi = (v.nir - v.red) / (v.nir + v.red);
-      S.history.push(`${beat.id}:${ndvi.toFixed(3)}`);
+      const value = computeFormula(beat, beat.values);
+      S.history.push(`${beat.id}:${value.toFixed(3)}`);
       S.feedback = {
         correct: true,
-        chosen: 'ndvi',
-        title: 'NDVI calculé',
+        chosen: 'formula',
+        title: t('fbFormulaTitle', { name: fname }),
         text: beat.feedbackCorrect,
-        value: ndvi,
+        value,
+        note: beat.resultNote || '',
       };
       S.phase = 'feedback';
       SOUND.beep('good');
@@ -335,8 +392,8 @@ function step(action) {
       S.work.bands = [];
       S.feedback = {
         correct: false,
-        chosen: 'ndvi',
-        title: 'Mauvaises bandes',
+        chosen: 'formula',
+        title: t('fbBadBands'),
         text: beat.feedbackWrong,
         retry: true,
       };
@@ -361,7 +418,7 @@ function step(action) {
         S.feedback = {
           correct: true,
           chosen: cls,
-          title: 'Classification terminée',
+          title: t('fbClassification'),
           text: beat.feedbackCorrect,
         };
         S.phase = 'feedback';
@@ -373,7 +430,7 @@ function step(action) {
       S.feedback = {
         correct: false,
         chosen: cls,
-        title: 'Mauvaise classe',
+        title: t('fbBadClass'),
         text,
         retry: true,
       };
@@ -397,8 +454,8 @@ function step(action) {
           correct: true,
           chosen: 'radar',
           cell: idx,
-          title: 'Lecture radar réussie',
-          text: `${stepObj.done} Tu sais distinguer l'eau libre (réflexion spéculaire, pixel sombre) de la végétation inondée (double rebond eau/tronc, pixel très brillant).`,
+          title: beat.feedbackTitle || t('fbGridSuccess'),
+          text: beat.feedbackCorrect || stepObj.done,
         };
         S.phase = 'feedback';
         SOUND.beep('good');
@@ -409,7 +466,7 @@ function step(action) {
         correct: false,
         chosen: 'radar',
         cell: idx,
-        title: 'Mauvais pixel',
+        title: t('fbBadPixel'),
         text: stepObj.wrong,
         retry: true,
       };
@@ -446,10 +503,10 @@ function reliability() {
 }
 
 function rankFor(rel) {
-  if (rel >= 90) return { letter: 'S', title: "Œil de l'orbite", note: 'Lecture des signaux magistrale.' };
-  if (rel >= 75) return { letter: 'A', title: 'Analyste confirmé', note: 'Solide sur toute la garde.' };
-  if (rel >= 60) return { letter: 'B', title: 'Analyste de garde', note: 'Les bases sont là ; les détails se consolident.' };
-  return { letter: 'C', title: 'Apprenti analyste', note: 'La garde était chargée : rejouez pour ancrer les réflexes.' };
+  if (rel >= 90) return { letter: 'S', title: t('rankTitleS'), note: t('rankNoteS') };
+  if (rel >= 75) return { letter: 'A', title: t('rankTitleA'), note: t('rankNoteA') };
+  if (rel >= 60) return { letter: 'B', title: t('rankTitleB'), note: t('rankNoteB') };
+  return { letter: 'C', title: t('rankTitleC'), note: t('rankNoteC') };
 }
 
 function iconSvg(name) {
@@ -459,6 +516,16 @@ function iconSvg(name) {
     wave: '<path d="M2 15c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3v3c-2.5 0-2.5-3-5-3s-2.5 3-5 3-2.5-3-5-3-2.5 3-5 3v-3Zm0-6c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3v1.5c-2.5 0-2.5-3-5-3s-2.5 3-5 3-2.5-3-5-3-2.5 3-5 3V9Z"/>',
     drop: '<path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Zm0 17a4 4 0 0 1-4-4c0-2 2-5 4-7.5 2 2.5 4 5.5 4 7.5a4 4 0 0 1-4 4Z"/>',
     grid: '<path d="M3 3h8v8H3V3Zm10 0h8v8h-8V3ZM3 13h8v8H3v-8Zm10 0h8v8h-8v-8Z"/>',
+    wind: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h9a2.5 2.5 0 1 1-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    cloud: '<path d="M7 19h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6 9.5 4.75 4.75 0 0 0 7 19Z"/>',
+    heart: '<path d="M12 21s-7.5-4.6-9.3-9.2A5.3 5.3 0 0 1 12 6.5a5.3 5.3 0 0 1 9.3 5.3C19.5 16.4 12 21 12 21Z"/>',
+    tree: '<path d="M12 2 5 11h4l-3 5h5v6h2v-6h5l-3-5h4L12 2Z"/>',
+    mountain: '<path d="M2 20 9 7l4 7 2-3 7 9H2Z"/>',
+    building: '<path d="M4 21V5h8v16h8V9h-5V5h-3v16H4Zm2-13h2v2H6V8Zm0 4h2v2H6v-2Zm0 4h2v2H6v-2Zm4-8h2v2h-2V8Zm0 4h2v2h-2v-2Zm6 2h2v2h-2v-2Zm0 4h2v2h-2v-2Z"/>',
+    sun: '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-6v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    pulse: '<path d="M2 12h5l2-5 4 10 2-5h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    wheat: '<path d="M12 22V8m0 0c-3 0-4-3-4-3s3 0 4 3Zm0 0c3 0 4-3 4-3s-3 0-4 3Zm0 4c-3 0-4-3-4-3s3 0 4 3Zm0 0c3 0 4-3 4-3s-3 0-4 3Zm0 4c-3 0-4-3-4-3s3 0 4 3Zm0 0c3 0 4-3 4-3s-3 0-4 3Z"/>',
+    bug: '<path d="M9 4a3 3 0 0 1 6 0M7 9a5 5 0 0 1 10 0v4a5 5 0 0 1-10 0V9Zm-3 1h3m10 0h3M4 15h3m10 0h3M6 20l2.5-2.5M18 20l-2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
   };
   return `<svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><g fill="currentColor">${icons[name] || icons.grid}</g></svg>`;
 }
@@ -516,7 +583,7 @@ function renderEarth(size) {
       </g>
     </svg>
     <div class="earth-tag tag-a"><span class="tag-dot"></span>L-8 · OLI</div>
-    <div class="earth-tag tag-b"><span class="tag-dot"></span>MODIS · 36 bandes</div>
+    <div class="earth-tag tag-b"><span class="tag-dot"></span>${esc(t('orbitTagB'))}</div>
     <div class="earth-tag tag-c"><span class="tag-dot"></span>S-1 · SAR</div>
   </div>`;
 }
@@ -539,19 +606,22 @@ function renderBars(spectrum, opts = {}) {
 }
 
 function renderIntro() {
+  const meta = GAME_META;
   return `
   <div class="intro">
+    <div class="lang-corner">${renderLangSwitch()}</div>
     <div class="intro-copy">
-      <span class="eyebrow"><i class="pulse-dot"></i> NASA ARSET · Console d'observation de la Terre</span>
-      <h1>ORBITE</h1>
-      <p class="lead">Prenez la garde au centre d'observation de la Terre. Cinq alertes, cinq terrains : feux de forêt, sécheresse, crue sous la canopée, bloom algal et cartographie par apprentissage automatique.</p>
-      <p class="intro-sub">Choisissez le bon capteur, lisez les signatures spectrales et le signal radar, puis tranchez comme un analyste. Tout est fondé sur les transcripts de formation NASA ARSET.</p>
+      <span class="eyebrow"><i class="pulse-dot"></i> ${esc(meta.eyebrow)}</span>
+      <h1>${esc(meta.title)}</h1>
+      <div class="opus">${esc(meta.opus)}</div>
+      <p class="lead">${esc(meta.lead)}</p>
+      <p class="intro-sub">${esc(meta.introSub)}</p>
       <div class="intro-actions">
-        <button class="btn primary big" data-ga-action="begin">Prendre la garde <span class="arrow">→</span></button>
-        <span class="intro-note">5 alertes · 19 décisions · ~10 min</span>
+        <button class="btn primary big" data-ga-action="begin">${t('begin')} <span class="arrow">→</span></button>
+        <span class="intro-note">${esc(t('introNote', { missions: MISSIONS.length, decisions: TOTAL_DECISIONS, minutes: meta.minutes || 10 }))}</span>
       </div>
       <div class="facts">
-        ${INTRO_FACTS.map((f) => `<div class="fact"><strong>${f.value}</strong><span>${f.label}</span></div>`).join('')}
+        ${meta.facts.map((f) => `<div class="fact"><strong>${esc(f.value)}</strong><span>${esc(f.label)}</span></div>`).join('')}
       </div>
     </div>
     <div class="intro-visual">${renderEarth('hero')}</div>
@@ -565,11 +635,11 @@ function renderTopbar(mission) {
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><span></span></div>
       <div>
-        <div class="brand-name">ORBITE</div>
-        <div class="brand-sub">Console d'observation de la Terre</div>
+        <div class="brand-name">${esc(GAME_META.title)}</div>
+        <div class="brand-sub">${esc(GAME_META.brandSub || t('brandSub'))}</div>
       </div>
     </div>
-    <div class="mission-dots" aria-label="Progression des missions">
+    <div class="mission-dots" aria-label="${esc(t('missionProgress'))}">
       ${MISSIONS.map((m, i) => {
         const cls = S.missionsDone[i] ? 'done' : i === S.missionIndex ? 'active' : '';
         return `<span class="mdot ${cls}" title="${esc(m.title)}">${S.missionsDone[i] ? '✓' : i + 1}</span>`;
@@ -577,17 +647,18 @@ function renderTopbar(mission) {
     </div>
     <div class="topbar-right">
       <div class="rel">
-        <div class="rel-top"><span>Fiabilité</span><b>${rel}%</b></div>
+        <div class="rel-top"><span>${esc(t('reliability'))}</span><b>${rel}%</b></div>
         <div class="rel-bar"><span style="width:${rel}%"></span></div>
       </div>
-      <button class="icon-btn" id="sound-toggle" data-ui="sound" title="${SOUND.muted ? 'Activer le son' : 'Couper le son'}" aria-label="${SOUND.muted ? 'Activer le son' : 'Couper le son'}">${SOUND.muted ? '🔇' : '🔊'}</button>
+      ${renderLangSwitch()}
+      <button class="icon-btn" id="sound-toggle" data-ui="sound" title="${SOUND.muted ? esc(t('soundOn')) : esc(t('soundOff'))}" aria-label="${SOUND.muted ? esc(t('soundOn')) : esc(t('soundOff'))}">${SOUND.muted ? '🔇' : '🔊'}</button>
     </div>
   </header>`;
 }
 
 function renderAlerts() {
   return `
-  <div class="panel-head"><span class="eyebrow">Fil des alertes</span><span class="count">${S.missionsDone.filter(Boolean).length}/5</span></div>
+  <div class="panel-head"><span class="eyebrow">${esc(t('alertFeed'))}</span><span class="count">${S.missionsDone.filter(Boolean).length}/${MISSIONS.length}</span></div>
   <div class="alert-list">
     ${MISSIONS.map((m, i) => {
       const done = S.missionsDone[i];
@@ -595,7 +666,7 @@ function renderAlerts() {
       return `<div class="alert-item ${active ? 'active' : ''} ${done ? 'done' : ''}" style="--accent:${m.accent}">
         <div class="alert-icon">${done ? '<span class="check">✓</span>' : iconSvg(m.icon)}</div>
         <div class="alert-copy">
-          <div class="alert-tag">${done ? 'TERMINÉE' : m.code} · ${esc(m.tag)}</div>
+          <div class="alert-tag">${done ? esc(t('completed')) : m.code} · ${esc(m.tag)}</div>
           <div class="alert-title">${esc(m.title)}</div>
           <div class="alert-coords">${esc(m.coords)}</div>
         </div>
@@ -607,31 +678,32 @@ function renderAlerts() {
 function renderLog(mission) {
   const rel = reliability();
   return `
-  <div class="panel-head"><span class="eyebrow">Journal de bord</span><span class="count">GARDE</span></div>
+  <div class="panel-head"><span class="eyebrow">${esc(t('logbook'))}</span><span class="count">${esc(GAME_META.logLabel || t('guardLabel'))}</span></div>
   <div class="log-block">
-    <div class="log-label">Objectif en cours</div>
+    <div class="log-label">${esc(t('currentObjective'))}</div>
     <p class="log-text">${esc(mission.objective)}</p>
   </div>
   <div class="log-stats">
-    <div class="stat"><span>Décisions</span><b>${S.stats.resolved}<small>/${TOTAL_DECISIONS}</small></b></div>
-    <div class="stat"><span>Du premier coup</span><b>${S.stats.firstTry}</b></div>
-    <div class="stat"><span>Erreurs</span><b>${S.stats.errors}</b></div>
-    <div class="stat"><span>Fiabilité</span><b>${rel}%</b></div>
+    <div class="stat"><span>${esc(t('statDecisions'))}</span><b>${S.stats.resolved}<small>/${TOTAL_DECISIONS}</small></b></div>
+    <div class="stat"><span>${esc(t('statFirstTry'))}</span><b>${S.stats.firstTry}</b></div>
+    <div class="stat"><span>${esc(t('statErrors'))}</span><b>${S.stats.errors}</b></div>
+    <div class="stat"><span>${esc(t('reliability'))}</span><b>${rel}%</b></div>
   </div>
   <div class="log-block">
-    <div class="log-label">Compétences de la garde</div>
+    <div class="log-label">${esc(t('watchSkills'))}</div>
     <ul class="rules-list">
       ${Object.entries(RULES).map(([id, name]) => {
         let cls = 'todo';
-        if (S.missionsDone.some((done, i) => done && MISSION_RULES[MISSIONS[i].id].includes(id))) cls = 'done';
-        else if (MISSION_RULES[mission.id].includes(id)) cls = 'active';
+        const activeRules = MISSION_RULES[mission.id] || [];
+        if (S.missionsDone.some((done, i) => done && (MISSION_RULES[MISSIONS[i].id] || []).includes(id))) cls = 'done';
+        else if (activeRules.includes(id)) cls = 'active';
         return `<li class="rule-item ${cls}"><span class="rule-dot"></span><span class="rule-id">${id}</span><span>${esc(name)}</span></li>`;
       }).join('')}
     </ul>
   </div>
   <div class="log-block log-source">
-    <div class="log-label">Source</div>
-    <p class="log-text small">Transcripts NASA ARSET · dépôt <code>arnaudsomville/Arset_program</code></p>
+    <div class="log-label">${esc(t('source'))}</div>
+    <p class="log-text small">${esc(GAME_META.sourceShort || t('defaultSource'))}</p>
   </div>`;
 }
 
@@ -647,15 +719,15 @@ function renderBriefing(mission) {
       </div>
     </div>
     <div class="briefing-text">
-      <div class="label">Briefing</div>
+      <div class="label">${esc(t('briefing'))}</div>
       <p>${esc(mission.briefing)}</p>
     </div>
     <div class="objective-box">
-      <span class="label">Votre mission</span>
+      <span class="label">${esc(t('yourMission'))}</span>
       <p>${esc(mission.objective)}</p>
     </div>
     <div class="mission-actions">
-      <button class="btn primary" data-ga-action="start-mission">Lancer l'analyse <span class="arrow">→</span></button>
+      <button class="btn primary" data-ga-action="start-mission">${esc(t('start'))} <span class="arrow">→</span></button>
     </div>
   </section>`;
 }
@@ -692,7 +764,7 @@ function renderClassify(beat, interactive, feedback) {
       ${renderBars(item.spectrum)}
     </div>
     <div class="class-choices">
-      <div class="mini-label">Classe du pixel</div>
+      <div class="mini-label">${esc(t('pixelClass'))}</div>
       ${beat.classes.map((cls) => {
         const isChosen = feedback && feedback.chosen === cls;
         let clsName = 'class-btn';
@@ -708,14 +780,19 @@ function renderClassify(beat, interactive, feedback) {
   </div>`;
 }
 
-function renderNdvi(beat, interactive, feedback) {
+function renderFormula(beat, interactive, feedback) {
   const vals = beat.values;
   const sel = S.work.bands;
   const canCompute = sel.length === 2 && interactive;
   const resultVal = feedback && feedback.correct && feedback.value != null ? feedback.value : null;
+  const fname = beat.formulaName || 'NDVI';
+  const num = beat.formulaNum || t('defaultNum');
+  const den = beat.formulaDen || t('defaultDen');
+  const note = (feedback && feedback.note) || beat.resultNote || '';
+  const placeholder = beat.placeholder || t('defaultFormulaPlaceholder');
   return `<div class="ndvi-grid">
     <div class="pixel-card">
-      <div class="pixel-title"><span>Pixel Landsat 8 OLI</span><span class="pixel-count">Réflectance</span></div>
+      <div class="pixel-title"><span>${esc(beat.pixelTitle || t('defaultPixel'))}</span><span class="pixel-count">${esc(t('reflectance'))}</span></div>
       <div class="band-table">
         ${Object.keys(BAND_LABELS).map((k) => `<div class="band-row ${sel.includes(k) ? 'is-selected' : ''}">
           <span class="band-dot" style="background:${BAND_COLORS[k]}"></span>
@@ -727,10 +804,10 @@ function renderNdvi(beat, interactive, feedback) {
     </div>
     <div class="ndvi-builder">
       <div class="formula-box">
-        <span class="formula-label">Formule</span>
-        <div class="formula">NDVI = <span class="frac"><span class="num">NIR − Rouge</span><span class="den">NIR + Rouge</span></span></div>
+        <span class="formula-label">${esc(t('formula'))}</span>
+        <div class="formula">${esc(fname)} = <span class="frac"><span class="num">${esc(num)}</span><span class="den">${esc(den)}</span></span></div>
       </div>
-      <div class="mini-label">Bandes choisies <span class="mini-hint">(2 bandes)</span></div>
+      <div class="mini-label">${esc(t('selectedBands'))} <span class="mini-hint">${esc(t('twoBands'))}</span></div>
       <div class="band-picks">
         ${Object.keys(BAND_LABELS).map((k) => {
           const active = sel.includes(k);
@@ -741,38 +818,94 @@ function renderNdvi(beat, interactive, feedback) {
         }).join('')}
       </div>
       <div class="ndvi-result ${resultVal != null ? 'show' : ''}">
-        ${resultVal != null ? `<span>NDVI =</span><b>${resultVal.toFixed(2)}</b><em>végétation dense</em>` : `<span class="placeholder">Sélectionnez le rouge et le proche infrarouge</span>`}
+        ${resultVal != null ? `<span>${esc(fname)} =</span><b>${resultVal.toFixed(2)}</b><em>${esc(note)}</em>` : `<span class="placeholder">${esc(placeholder)}</span>`}
       </div>
-      <button class="btn secondary" ${canCompute ? 'data-ga-action="compute-ndvi"' : 'disabled'}>Calculer le NDVI</button>
+      <button class="btn secondary" ${canCompute ? 'data-ga-action="compute-ndvi"' : 'disabled'}>${esc(t('compute', { name: fname }))}</button>
     </div>
   </div>`;
 }
 
-function renderRadar(beat, interactive, feedback) {
+function gridColor(palette, value) {
+  const v = Math.max(0, Math.min(1, value));
+  const lerpStops = (stops) => {
+    for (let i = 0; i < stops.length - 1; i++) {
+      const [a, ca] = stops[i];
+      const [b, cb] = stops[i + 1];
+      if (v <= b) {
+        const t = (v - a) / (b - a || 1);
+        const c = ca.map((x, k) => Math.round(x + (cb[k] - x) * t));
+        return `rgb(${c[0]},${c[1]},${c[2]})`;
+      }
+    }
+    const c = stops[stops.length - 1][1];
+    return `rgb(${c[0]},${c[1]},${c[2]})`;
+  };
+  if (palette === 'heat') return lerpStops([[0, [12, 34, 74]], [0.32, [37, 99, 235]], [0.58, [250, 204, 21]], [0.82, [249, 115, 22]], [1, [239, 68, 68]]]);
+  if (palette === 'green') return lerpStops([[0, [6, 42, 40]], [0.45, [16, 185, 129]], [0.8, [163, 230, 53]], [1, [254, 240, 138]]]);
+  if (palette === 'blue') return lerpStops([[0, [8, 24, 48]], [0.45, [37, 99, 235]], [0.8, [56, 189, 248]], [1, [224, 242, 254]]]);
+  const light = Math.round(6 + v * 88);
+  return `hsl(205 16% ${light}%)`;
+}
+
+function renderGrid(beat, interactive, feedback) {
   const step = beat.steps[S.work.radarStep];
+  const palette = beat.palette || 'gray';
+  const legend = beat.legend || { low: t('legendLow'), high: t('legendHigh') };
   return `<div class="radar-wrap">
     <div class="radar-head">
       <span class="radar-prompt">${esc(step.prompt)}</span>
-      <span class="radar-legend"><i>faible</i><span class="legend-bar"></span><i>fort</i></span>
+      <span class="radar-legend"><i>${esc(legend.low)}</i><span class="legend-bar ${palette}"></span><i>${esc(legend.high)}</i></span>
     </div>
-    <div class="radar-grid" style="--cols:${beat.cols}">
+    <div class="radar-grid ${palette}" style="--cols:${beat.cols}">
       ${beat.cells.map((cell, i) => {
-        const light = Math.round(6 + cell.value * 88);
         const marked = feedback && feedback.cell === i;
         const attr = interactive ? `data-ga-action="radar-${i}"` : 'disabled';
         return `<button class="radar-cell ${marked ? (feedback.correct ? 'is-correct' : 'is-wrong') : ''}" ${attr}
-          aria-label="Pixel ligne ${cell.r + 1}, colonne ${cell.c + 1}"
-          style="background:hsl(205 16% ${light}%);--ri:${cell.r};--ci:${cell.c}"></button>`;
+          aria-label="${esc(t('gridPixelAria', { r: cell.r + 1, c: cell.c + 1 }))}"
+          style="background:${gridColor(palette, cell.value)};--ri:${cell.r};--ci:${cell.c}"></button>`;
       }).join('')}
     </div>
     <p class="radar-hint">${esc(step.hint)}</p>
   </div>`;
 }
 
+function renderLineChart(line) {
+  const W = 580, H = 210, padL = 44, padR = 16, padT = 16, padB = 34;
+  const all = line.series.flatMap((s) => s.data);
+  const yMin = line.yMin != null ? line.yMin : Math.min(...all) * 0.9;
+  const yMax = line.yMax != null ? line.yMax : Math.max(...all) * 1.08;
+  const xs = (i, n) => padL + (n <= 1 ? 0 : i / (n - 1)) * (W - padL - padR);
+  const ys = (v) => padT + (1 - (v - yMin) / (yMax - yMin || 1)) * (H - padT - padB);
+  const ticks = 4;
+  const gridLines = Array.from({ length: ticks + 1 }, (_, t) => {
+    const v = yMin + (t / ticks) * (yMax - yMin);
+    const y = ys(v);
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(125,211,252,.12)" stroke-width="1"/>
+      <text x="${padL - 8}" y="${y + 4}" text-anchor="end" class="lc-tick">${line.yFormat ? line.yFormat(v) : v.toFixed(1)}</text>`;
+  }).join('');
+  const n = line.x.length;
+  const xLabels = line.x.map((lab, i) => `<text x="${xs(i, n)}" y="${H - 10}" text-anchor="middle" class="lc-tick">${esc(lab)}</text>`).join('');
+  const series = line.series.map((s) => {
+    const m = s.data.length;
+    const pts = s.data.map((v, i) => `${xs(i, m).toFixed(1)},${ys(v).toFixed(1)}`).join(' ');
+    return `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="${s.width || 2.6}" stroke-linejoin="round" stroke-linecap="round" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''}/>
+      ${s.data.map((v, i) => `<circle cx="${xs(i, m).toFixed(1)}" cy="${ys(v).toFixed(1)}" r="2.6" fill="${s.color}"/>`).join('')}`;
+  }).join('');
+  return `<div class="chart-card line-card">
+    <div class="pixel-title"><span>${esc(line.title)}</span><span class="pixel-count">${esc(line.caption || t('timeSeries'))}</span></div>
+    <svg class="line-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(line.title)}">
+      ${gridLines}${xLabels}${series}
+    </svg>
+    <div class="line-legend">
+      ${line.series.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}
+    </div>
+  </div>`;
+}
+
 function renderFeedback(feedback, beat, mission) {
   const isLastBeat = S.beatIndex + 1 >= mission.beats.length;
-  const label = feedback.retry ? 'Réessayer' : isLastBeat ? 'Voir le bilan' : 'Continuer';
-  const title = feedback.correct ? (feedback.title || 'Analyse validée') : 'Pas tout à fait';
+  const label = feedback.retry ? t('retry') : isLastBeat ? t('viewDebrief') : t('continue');
+  const title = feedback.correct ? (feedback.title || t('fbValid')) : t('fbNotQuite');
   return `<div class="feedback ${feedback.correct ? 'good' : 'bad'}">
     <div class="feedback-mark">${feedback.correct ? '✓' : '!'}</div>
     <div class="feedback-body">
@@ -789,8 +922,8 @@ function renderBeat(mission, beat) {
   let widget = '';
   if (beat.type === 'choice') widget = renderChoice(beat, interactive, feedback);
   else if (beat.type === 'classify') widget = renderClassify(beat, interactive, feedback);
-  else if (beat.type === 'ndvi') widget = renderNdvi(beat, interactive, feedback);
-  else if (beat.type === 'radar') widget = renderRadar(beat, interactive, feedback);
+  else if (beat.type === 'ndvi' || beat.type === 'formula') widget = renderFormula(beat, interactive, feedback);
+  else if (beat.type === 'radar' || beat.type === 'grid') widget = renderGrid(beat, interactive, feedback);
 
   return `<section class="beat-card" style="--accent:${mission.accent}">
     <div class="beat-head">
@@ -798,14 +931,15 @@ function renderBeat(mission, beat) {
         <div class="eyebrow">${mission.code} · ${esc(mission.tag)}</div>
         <h3>${esc(mission.title)}</h3>
       </div>
-      <div class="step-pill">Étape ${S.beatIndex + 1} / ${mission.beats.length}</div>
+      <div class="step-pill">${esc(t('step', { x: S.beatIndex + 1, y: mission.beats.length }))}</div>
     </div>
     <div class="beat-progress"><span style="width:${((S.beatIndex) / mission.beats.length) * 100}%"></span></div>
     <p class="prompt">${esc(beat.prompt)}</p>
     ${beat.chart ? `<div class="chart-card">
-      <div class="pixel-title"><span>${esc(beat.chart.title)}</span><span class="pixel-count">Réflectance</span></div>
-      ${renderBars(beat.chart.bands, { peak: beat.chart.peak })}
+      <div class="pixel-title"><span>${esc(beat.chart.title)}</span><span class="pixel-count">${esc(beat.chart.caption || t('reflectance'))}</span></div>
+      ${renderBars(beat.chart.bands, { peak: beat.chart.peak, max: beat.chart.max })}
     </div>` : ''}
+    ${beat.line ? renderLineChart(beat.line) : ''}
     ${S.lastResult ? `<div class="toast good"><span class="toast-mark">✓</span><span>${esc(S.lastResult.text)}</span></div>` : ''}
     <div class="widget ${interactive ? '' : 'is-locked'}">${widget}</div>
     ${feedback ? renderFeedback(feedback, beat, mission) : ''}
@@ -816,17 +950,17 @@ function renderDebrief(mission) {
   const isLast = S.missionIndex + 1 >= MISSIONS.length;
   return `<section class="debrief-card" style="--accent:${mission.accent}">
     <div class="debrief-badge">✓</div>
-    <div class="eyebrow">${mission.code} · Mission accomplie</div>
+    <div class="eyebrow">${mission.code} · ${esc(t('missionComplete'))}</div>
     <h2>${esc(mission.title)}</h2>
     <div class="debrief-grid">
       ${mission.debrief.map((point, i) => `<div class="takeaway"><span class="takeaway-num">${i + 1}</span><p>${esc(point)}</p></div>`).join('')}
     </div>
     <div class="sources-mini">
-      <span class="label">Sources ARSET</span>
+      <span class="label">${esc(t('arsetSources'))}</span>
       <ul>${mission.sources.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
     </div>
     <div class="mission-actions">
-      <button class="btn primary" data-ga-action="next-mission">${isLast ? 'Voir le bilan final' : 'Mission suivante'} <span class="arrow">→</span></button>
+      <button class="btn primary" data-ga-action="next-mission">${isLast ? esc(t('finalReport')) : esc(t('nextMission'))} <span class="arrow">→</span></button>
     </div>
   </section>`;
 }
@@ -847,7 +981,7 @@ function renderConsole() {
       <main class="stage" data-ga-world data-ga-art-stage>${renderStage(mission)}</main>
       <aside class="panel log-panel">${renderLog(mission)}</aside>
     </div>
-    <footer class="footer-note">ORBITE · contenu pédagogique fondé sur les transcripts NASA ARSET (Arset_program)</footer>
+    <footer class="footer-note">${esc(GAME_META.title)} · ${esc(GAME_META.opus)} · ${esc(t('footerNote'))}</footer>
   </div>`;
 }
 
@@ -856,24 +990,25 @@ function renderEnd() {
   const rank = rankFor(rel);
   return `<div class="end-wrap">
     <div class="report-card">
+      <div class="lang-corner">${renderLangSwitch()}</div>
       <div class="report-top">
         <div>
-          <div class="eyebrow">Rapport de garde · NASA ARSET</div>
-          <h1>Yeux de la Terre</h1>
-          <p class="lead small">Cinq alertes traitées. Voici ce que votre lecture des signaux a permis de produire.</p>
+          <div class="eyebrow">${esc(t('rankReport', { opus: GAME_META.opus }))}</div>
+          <h1>${esc(GAME_META.endTitle || t('defaultEndTitle'))}</h1>
+          <p class="lead small">${esc(t('endLead', { missions: MISSIONS.length }))}</p>
         </div>
         <div class="rank-badge">
-          <span class="rank-label">Rang</span>
+          <span class="rank-label">${esc(t('rankLabel'))}</span>
           <strong>${rank.letter}</strong>
           <span class="rank-title">${esc(rank.title)}</span>
         </div>
       </div>
       <p class="rank-note">${esc(rank.note)}</p>
       <div class="report-stats">
-        <div class="rstat"><span>Fiabilité</span><b>${rel}%</b></div>
-        <div class="rstat"><span>Décisions</span><b>${S.stats.resolved}/${TOTAL_DECISIONS}</b></div>
-        <div class="rstat"><span>Du premier coup</span><b>${S.stats.firstTry}</b></div>
-        <div class="rstat"><span>Erreurs</span><b>${S.stats.errors}</b></div>
+        <div class="rstat"><span>${esc(t('reliability'))}</span><b>${rel}%</b></div>
+        <div class="rstat"><span>${esc(t('statDecisions'))}</span><b>${S.stats.resolved}/${TOTAL_DECISIONS}</b></div>
+        <div class="rstat"><span>${esc(t('statFirstTry'))}</span><b>${S.stats.firstTry}</b></div>
+        <div class="rstat"><span>${esc(t('statErrors'))}</span><b>${S.stats.errors}</b></div>
       </div>
       <div class="recap-grid">
         ${MISSIONS.map((m, i) => `<div class="recap-card" style="--accent:${m.accent}">
@@ -886,17 +1021,19 @@ function renderEnd() {
         </div>`).join('')}
       </div>
       <div class="report-sources">
-        <span class="label">Fondé sur les transcripts NASA ARSET</span>
-        <p>Les règles et les cas de ce jeu sont tirés des notes de formation du dépôt <code>arnaudsomville/Arset_program</code> : Fundamentals of Remote Sensing (aquatique &amp; terrestre), Spectral Indices, Wildland Fire &amp; FIRMS, SAR for Flood Mapping, Remote Sensing of Harmful Algal Blooms et Fundamentals of Machine Learning for Earth Science.</p>
+        <span class="label">${esc(t('reportBasedOn'))}</span>
+        <p>${GAME_META.sourcesHtml || t('reportFallback')}</p>
       </div>
       <div class="report-actions">
-        <button class="btn primary" data-ui="restart">Rejouer la garde <span class="arrow">↻</span></button>
+        <button class="btn primary" data-ui="restart">${esc(t('replay'))} <span class="arrow">↻</span></button>
       </div>
     </div>
   </div>`;
 }
 
 function render() {
+  document.body.dataset.theme = GAME_META.theme || 'sky';
+  document.title = `${GAME_META.title} — ${GAME_META.opus}`;
   if (S.phase === 'intro') app.innerHTML = renderIntro();
   else if (S.phase === 'end') app.innerHTML = renderEnd();
   else app.innerHTML = renderConsole();
@@ -920,6 +1057,8 @@ app.addEventListener('click', (e) => {
     } else if (what === 'sound') {
       SOUND.muted = !SOUND.muted;
       render();
+    } else if (what === 'lang-fr' || what === 'lang-en') {
+      setLang(what === 'lang-en' ? 'en' : 'fr');
     }
   }
 });

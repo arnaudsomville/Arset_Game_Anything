@@ -282,3 +282,16 @@ h1, h2, h3, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+/* ---------- language switch ---------- */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.045); flex: none; }
+.lang-switch button { border: 0; background: none; color: var(--muted); cursor: pointer; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .05em; line-height: 1; padding: 4px 8px; border-radius: 999px; transition: background .15s ease, color .15s ease; }
+.lang-switch button:hover:not(.active) { color: #fff; }
+.lang-switch button.active { background: var(--gold); color: #201604; }
+.lang-corner { position: absolute; top: 22px; right: 26px; z-index: 10; }
+.ao-intro, .ao-report { position: relative; }
+@media (max-width: 820px) {
+  .lang-corner { top: 12px; right: 12px; }
+  .ao-intro { padding-top: 58px; }
+  .ao-report .lang-corner { top: 14px; right: 14px; }
+}

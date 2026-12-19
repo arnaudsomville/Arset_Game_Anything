@@ -1,6 +1,6 @@
 /* ATELIER CARTO — données de jeu fondées sur les transcripts NASA ARSET. */
 
-const GAME_META = {
+const GAME_META_FR = {
   title: 'ATELIER CARTO',
   tagline: 'Peins la carte satellite',
   eyebrow: 'NASA ARSET · Salle de cartographie',
@@ -10,7 +10,7 @@ const GAME_META = {
   passThreshold: 0.9,
 };
 
-const CLASS_DEFS = {
+const CLASS_DEFS_FR = {
   water: {
     name: 'Eau libre', short: 'Eau', color: '#38bdf8',
     blue: 0.06, green: 0.05, red: 0.04, nir: 0.02, swir: 0.02, radar: 0.08, lst: 0.15,
@@ -45,7 +45,7 @@ const CLASS_DEFS = {
   },
 };
 
-const LAYERS = {
+const LAYERS_FR = {
   ndvi: { name: 'NDVI', sub: 'Végétation', ramp: 'ndvi', min: -1, max: 1, lowLabel: 'nu / eau', highLabel: 'forêt' },
   ndwi: { name: 'NDWI', sub: 'Eau libre', ramp: 'ndwi', min: -1, max: 1, lowLabel: 'sec', highLabel: 'eau' },
   blue: { name: 'Bleu', sub: 'Bande visible', ramp: '#3b82f6', min: 0, max: 0.3, lowLabel: 'sombre', highLabel: 'clair' },
@@ -57,7 +57,7 @@ const LAYERS = {
   lst: { name: 'Thermique', sub: 'Température de surface', ramp: 'heat', min: 0, max: 1, lowLabel: 'frais', highLabel: 'chaud' },
 };
 
-const SCENES = [
+const SCENES_FR = [
   {
     id: 'coast',
     code: 'SCÈNE 01',
@@ -143,7 +143,7 @@ function sceneCells(scene) {
     for (let c = 0; c < n; c++) {
       const ch = scene.rows[r][c];
       const clsKey = { W: 'water', F: 'forest', S: 'soil', B: 'burned', R: 'flooded', H: 'hot', M: 'mid', C: 'cool' }[ch];
-      const def = CLASS_DEFS[clsKey];
+      const def = CLASS_DEFS_FR[clsKey];
       const k = scene.classes.indexOf(clsKey);
       const jitter = (((r * 7 + c * 13 + k * 5) % 11) - 5) / 5; // -1..1
       const vals = {};
@@ -161,4 +161,4 @@ function sceneCells(scene) {
 }
 
 const SCENE_DATA = {};
-SCENES.forEach((sc) => { SCENE_DATA[sc.id] = sceneCells(sc); });
+SCENES_FR.forEach((sc) => { SCENE_DATA[sc.id] = sceneCells(sc); });

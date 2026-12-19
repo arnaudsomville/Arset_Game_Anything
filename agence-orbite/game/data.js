@@ -1,6 +1,6 @@
 /* AGENCE ORBITE — données du jeu de stratégie, fondées sur les transcripts NASA ARSET. */
 
-const GAME_META = {
+const GAME_META_FR = {
   title: 'AGENCE ORBITE',
   tagline: 'Directeur des missions',
   eyebrow: 'NASA ARSET · Conseil des programmes',
@@ -15,7 +15,7 @@ const GAME_META = {
   strongCredits: 2,
 };
 
-const PROGRAMS = [
+const PROGRAMS_FR = [
   {
     id: 'modis', name: 'Œil Quotidien', sub: 'MODIS · Terra/Aqua', cost: 3, color: '#fb923c', icon: 'fire',
     caps: ['quotidien', 'thermique', 'aerosols'],
@@ -66,7 +66,7 @@ const PROGRAMS = [
   },
 ];
 
-const EVENTS = [
+const EVENTS_FR = [
   {
     id: 'flood', title: 'Crue sous les nuages', tag: 'Catastrophe', place: 'Plaine agricole', color: '#38bdf8', icon: 'wave',
     briefing: "Une plaine agricole est inondée sous une couverture nuageuse persistante. Les secours veulent la carte de l'eau libre dans les heures qui viennent.",

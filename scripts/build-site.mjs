@@ -52,29 +52,45 @@ function discoverGames(config) {
     const dir = path.join(ROOT, folder);
     const ga = readJson(path.join(dir, 'ga.json'), {});
     const meta = entries[folder] || {};
+    const metaEn = meta.en || {};
     const htmlPath = path.join(dir, 'game', 'index.html');
     const html = readFileSync(htmlPath, 'utf8');
     const docTitle = (html.match(/<title>([^<]*)<\/title>/i) || [])[1] || '';
-    const title = meta.cardTitle || ga.title || docTitle || folder;
-    const subtitle = meta.cardSubtitle || ga.subtitle || '';
-    const genre = meta.genre || ga.genre || '';
-    return {
+    const base = {
       folder,
       id: ga.id || folder,
-      title,
-      subtitle,
-      genre,
-      category: meta.category || '',
-      series: meta.series || 'Jeux',
       icon: meta.icon || 'spark',
       accent: meta.accent || '#7dd3fc',
       accent2: meta.accent2 || '#2563eb',
+      minutes: typeof ga.minutes === 'number' ? ga.minutes : null,
+      href: `${encodeURIComponent(folder)}/game/index.html`,
+      cover: existsSync(path.join(ROOT, 'portal', 'covers', `${folder}.webp`))
+        ? `covers/${folder}.webp`
+        : null,
+    };
+    const fr = {
+      ...base,
+      title: meta.cardTitle || ga.title || docTitle || folder,
+      subtitle: meta.cardSubtitle || ga.subtitle || '',
+      genre: meta.genre || ga.genre || '',
+      category: meta.category || '',
+      series: meta.series || 'Jeux',
       label: meta.label || '',
       tags: Array.isArray(meta.tags) ? meta.tags : [],
-      minutes: typeof ga.minutes === 'number' ? ga.minutes : null,
       knowledgeGoal: ga.knowledgeGoal || '',
-      href: `${encodeURIComponent(folder)}/game/index.html`,
     };
+    const en = {
+      ...base,
+      title: metaEn.cardTitle || fr.title,
+      subtitle: metaEn.cardSubtitle || fr.subtitle,
+      genre: metaEn.genre || fr.genre,
+      category: metaEn.category || fr.category,
+      series: metaEn.series || fr.series,
+      label: metaEn.label || fr.label,
+      tags: Array.isArray(metaEn.tags) ? metaEn.tags : fr.tags,
+      knowledgeGoal: metaEn.knowledgeGoal || fr.knowledgeGoal,
+    };
+    return { fr, en };
   });
 
   const order = Array.isArray(config.order) ? config.order : [];
@@ -82,14 +98,15 @@ function discoverGames(config) {
     const i = order.indexOf(folder);
     return i === -1 ? 1000 : i;
   };
-  games.sort((a, b) => rank(a.folder) - rank(b.folder) || a.title.localeCompare(b.title, 'fr'));
+  games.sort((a, b) => rank(a.fr.folder) - rank(b.fr.folder) || a.fr.title.localeCompare(b.fr.title, 'fr'));
   return games;
 }
 
 function copyGames(games) {
   for (const game of games) {
-    const from = path.join(ROOT, game.folder, 'game');
-    const to = path.join(OUT, game.folder, 'game');
+    const folder = game.fr ? game.fr.folder : game.folder;
+    const from = path.join(ROOT, folder, 'game');
+    const to = path.join(OUT, folder, 'game');
     mkdirSync(path.dirname(to), { recursive: true });
     cpSync(from, to, {
       recursive: true,
@@ -99,13 +116,27 @@ function copyGames(games) {
   }
 }
 
-function buildPortal(games, config, buildDate) {
+function buildPortal(gameEntries, config, buildDate) {
   const site = config.site || {};
+  const siteEn = { ...site, ...(site.en || {}) };
+  delete site.en;
+  delete siteEn.en;
+  const siteFr = {
+    ...site,
+    seriesOrder: Array.isArray(config.seriesOrder) ? config.seriesOrder : [],
+    seriesDescriptions: config.seriesDescriptions || {},
+  };
+  siteEn.seriesOrder = Array.isArray(siteEn.seriesOrder) ? siteEn.seriesOrder : siteFr.seriesOrder;
+  siteEn.seriesDescriptions = siteEn.seriesDescriptions || siteFr.seriesDescriptions;
+  const games = gameEntries.map((entry) => entry.fr);
+  const gamesEn = gameEntries.map((entry) => entry.en);
   const template = readFileSync(path.join(ROOT, 'portal', 'index.html'), 'utf8');
   const pageTitle = site.metaTitle || `${site.brand || 'ORBITE'} — ${games.length} jeux d'observation de la Terre`;
   const metaDesc = site.metaDescription || site.description || '';
   const gamesJson = JSON.stringify(games).replace(/</g, '\\u003c');
-  const siteJson = JSON.stringify(site).replace(/</g, '\\u003c');
+  const gamesEnJson = JSON.stringify(gamesEn).replace(/</g, '\\u003c');
+  const siteJson = JSON.stringify(siteFr).replace(/</g, '\\u003c');
+  const siteEnJson = JSON.stringify(siteEn).replace(/</g, '\\u003c');
   const noscript = games
     .map((g) => `<li><a href="${escapeHtml(g.href)}">${escapeHtml(g.title)}</a> — ${escapeHtml(g.subtitle)}</li>`)
     .join('\n        ');
@@ -120,7 +151,9 @@ function buildPortal(games, config, buildDate) {
     __TITLE_ACCENT__: escapeHtml(site.titleAccent || ''),
     __DESCRIPTION__: escapeHtml(metaDesc),
     __GAMES_JSON__: gamesJson,
+    __GAMES_EN_JSON__: gamesEnJson,
     __SITE_JSON__: siteJson,
+    __SITE_EN_JSON__: siteEnJson,
     __BUILD_DATE__: buildDate,
     __NOSCRIPT_LINKS__: noscript,
   };
@@ -132,10 +165,23 @@ function buildPortal(games, config, buildDate) {
   writeFileSync(path.join(OUT, 'index.html'), html, 'utf8');
   writeFileSync(path.join(OUT, 'portal.css'), readFileSync(path.join(ROOT, 'portal', 'style.css'), 'utf8'), 'utf8');
   writeFileSync(path.join(OUT, 'portal.js'), readFileSync(path.join(ROOT, 'portal', 'app.js'), 'utf8'), 'utf8');
+  const fontsDir = path.join(ROOT, 'portal', 'fonts');
+  if (existsSync(fontsDir)) {
+    mkdirSync(path.join(OUT, 'fonts'), { recursive: true });
+    cpSync(fontsDir, path.join(OUT, 'fonts'), { recursive: true, dereference: true });
+  }
+  const coversDir = path.join(ROOT, 'portal', 'covers');
+  if (existsSync(coversDir)) {
+    mkdirSync(path.join(OUT, 'covers'), { recursive: true });
+    cpSync(coversDir, path.join(OUT, 'covers'), { recursive: true, dereference: true });
+  }
+  if (existsSync(path.join(ROOT, 'CREDITS.md'))) {
+    cpSync(path.join(ROOT, 'CREDITS.md'), path.join(OUT, 'CREDITS.md'));
+  }
   writeFileSync(path.join(OUT, '.nojekyll'), '\n', 'utf8');
   writeFileSync(
     path.join(OUT, 'games.json'),
-    JSON.stringify({ build: buildDate, site, count: games.length, games }, null, 2) + '\n',
+    JSON.stringify({ build: buildDate, site: siteFr, siteEn, count: games.length, games, gamesEn }, null, 2) + '\n',
     'utf8',
   );
 }
@@ -151,7 +197,7 @@ function main() {
   copyGames(games);
   buildPortal(games, config, buildDate);
   console.log(`Site construit dans ${path.relative(ROOT, OUT) || '_site'} — ${games.length} jeu(x) :`);
-  for (const g of games) console.log(`  - ${g.folder.padEnd(22)} ${g.href.padEnd(36)} ${g.title}`);
+  for (const { fr } of games) console.log(`  - ${fr.folder.padEnd(22)} ${fr.href.padEnd(36)} ${fr.title}`);
 }
 
 main();

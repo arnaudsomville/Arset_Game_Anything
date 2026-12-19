@@ -1,7 +1,7 @@
 /* ORBITE — Eau & Risques : données dérivées des transcripts NASA ARSET
    (Water Resources, Disasters). Dépôt arnaudsomville/Arset_program. */
 
-const BAND_LABELS = {
+const BAND_LABELS_FR = {
   blue: 'Bleu',
   green: 'Vert',
   red: 'Rouge',
@@ -10,7 +10,7 @@ const BAND_LABELS = {
 };
 const BAND_SHORT = { blue: 'B', green: 'V', red: 'R', nir: 'NIR', swir: 'SWIR' };
 
-const CLASS_META = {
+const CLASS_META_FR = {
   water: { name: 'Eau', color: '#38bdf8', desc: "L'eau absorbe presque tout le rayonnement : réflectance très faible, léger pic dans le bleu." },
   vegetation: { name: 'Végétation saine', color: '#4ade80', desc: 'La chlorophylle absorbe le bleu et le rouge, les feuilles réfléchissent fortement le NIR.' },
   soil: { name: 'Sol sec', color: '#d6a35c', desc: 'Réflectance intermédiaire qui augmente progressivement vers le NIR puis le SWIR.' },
@@ -35,7 +35,7 @@ function buildCells(pattern, kinds) {
   return cells;
 }
 
-const RULES = {
+const RULES_FR = {
   K1: 'Lacs, réservoirs & altimétrie',
   K2: 'Budget hydrologique',
   K3: 'Sécheresse & projections',
@@ -45,7 +45,7 @@ const RULES = {
   K7: 'Glissements de terrain',
 };
 
-const MISSION_RULES = {
+const MISSION_RULES_FR = {
   lakes: ['K1'],
   budget: ['K2'],
   drought: ['K3'],
@@ -55,7 +55,7 @@ const MISSION_RULES = {
   landslide: ['K7'],
 };
 
-const GAME_META = {
+const GAME_META_FR = {
   brand: 'ORBITE',
   title: 'ORBITE',
   opus: 'Eau & Risques',
@@ -74,7 +74,7 @@ const GAME_META = {
   sourcesHtml: "Les règles et les cas de ce jeu sont tirés des notes de formation du dépôt <code>arnaudsomville/Arset_program</code> : Mapping and Monitoring Lakes and Reservoirs, ATL24 Bathymetry, Water Budgets for River Basin Management (Nil), Remote Sensing-Based Drought Monitoring, NEX-GDDP-CMIP6, Tropical Storms Monitoring, Urban Heat Islands and Heat Vulnerability Indices, SAR for Subsidence with InSAR et Landslide Monitoring.",
 };
 
-const MISSIONS = [
+const MISSIONS_FR = [
   {
     id: 'lakes',
     code: 'ALERTE 01',

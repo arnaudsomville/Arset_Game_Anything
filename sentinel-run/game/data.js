@@ -1,6 +1,6 @@
 /* SENTINEL RUN — données de jeu fondées sur les transcripts NASA ARSET. */
 
-const GAME_META = {
+const GAME_META_FR = {
   title: 'SENTINEL RUN',
   tagline: "Tasking satellite en temps réel",
   eyebrow: "NASA ARSET · Centre de veille Terre",
@@ -10,7 +10,7 @@ const GAME_META = {
   seedDefault: 1,
 };
 
-const SATELLITES = [
+const SATELLITES_FR = [
   {
     id: 'modis', name: 'MODIS', sub: 'Terra / Aqua', color: '#fb923c', icon: 'fire', cooldown: 3000,
     caps: ['Quotidien', 'Thermique / feux', 'Aérosols AOD', '250 m–1 km'],
@@ -58,7 +58,7 @@ const SATELLITES = [
   },
 ];
 
-const SCENARIOS = [
+const SCENARIOS_FR = [
   {
     id: 'fire',
     title: 'Points chauds actifs',

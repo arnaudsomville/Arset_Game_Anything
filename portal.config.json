@@ -3,15 +3,43 @@
     "brand": "ORBITE",
     "launcher": "LAUNCHER",
     "eyebrow": "NASA ARSET · Jeux d'observation de la Terre",
-    "title": "Le laboratoire des jeux",
-    "titleAccent": "de la Terre",
+    "title": "Voir la Terre,",
+    "titleAccent": "en jouant.",
     "description": "Sept jeux pour apprendre l'observation de la Terre en jouant, fondés sur les transcripts de formation NASA ARSET et créés avec la skill Game-Anything (HKUDS) : quatre campagnes thématiques ORBITE (feux, air & climat, eau & risques, vivant & terres), une arcade de tasking satellite en temps réel, un puzzle de cartographie par couches et un jeu de stratégie de portefeuille de missions.",
     "metaDescription": "7 jeux interactifs pour découvrir l'observation de la Terre avec les transcripts NASA ARSET : campagnes ORBITE, arcade satellite, puzzle et stratégie.",
     "repoUrl": "https://github.com/arnaudsomville/Arset_Game_Anything",
     "repoLabel": "Code source",
-    "sourceNote": "Contenu pédagogique fondé sur les transcripts NASA ARSET · dépôt arnaudsomville/Arset_program"
+    "sourceNote": "Contenu pédagogique fondé sur les transcripts NASA ARSET · dépôt arnaudsomville/Arset_program",
+    "heroNote": "Choisissez un jeu, lancez-le dans le lecteur intégré ou ouvrez-le dans un onglet.",
+    "en": {
+      "brand": "ORBITE",
+      "launcher": "LAUNCHER",
+      "eyebrow": "NASA ARSET · Earth observation games",
+      "title": "See Earth,",
+      "titleAccent": "by playing.",
+      "description": "Seven games to learn Earth observation by playing, based on NASA ARSET training transcripts and built with the HKUDS Game-Anything skill: four ORBITE thematic campaigns (fires, air & climate, water & hazards, life & land), a real-time satellite tasking arcade, a layered mapping puzzle and a mission portfolio strategy game.",
+      "metaDescription": "7 interactive games to discover Earth observation with NASA ARSET transcripts: ORBITE campaigns, satellite arcade, puzzle and strategy.",
+      "repoLabel": "Source code",
+      "sourceNote": "Educational content based on NASA ARSET transcripts · arnaudsomville/Arset_program repository",
+      "heroNote": "Pick a game, launch it in the built-in player or open it in a new tab.",
+      "seriesOrder": [
+        "ORBITE series",
+        "Standalone games"
+      ],
+      "seriesDescriptions": {
+        "ORBITE series": "Four thematic campaigns to learn to read Earth: choose the sensor, interpret the signal and decide.",
+        "Standalone games": "Three distinct ways to play Earth observation: real-time arcade, mapping puzzle and mission strategy."
+      }
+    }
   },
-  "seriesOrder": ["Volets ORBITE", "Jeux autonomes"],
+  "seriesOrder": [
+    "Volets ORBITE",
+    "Jeux autonomes"
+  ],
+  "seriesDescriptions": {
+    "Volets ORBITE": "Quatre campagnes thématiques pour apprendre à lire la Terre : choisir le capteur, interpréter le signal et trancher.",
+    "Jeux autonomes": "Trois mécaniques distinctes pour jouer l'observation de la Terre : arcade temps réel, puzzle de cartographie et stratégie de missions."
+  },
   "order": [
     "orbite-terre",
     "orbite-air-climat",
@@ -26,64 +54,212 @@
       "series": "Volets ORBITE",
       "category": "Campagne",
       "icon": "globe",
-      "accent": "#38bdf8",
+      "accent": "#3f6b8a",
       "accent2": "#2563eb",
       "label": "Volet original",
-      "tags": ["Feux de forêt", "NDVI", "SAR", "Bloom algal", "Machine learning"]
+      "tags": [
+        "Feux de forêt",
+        "NDVI",
+        "SAR",
+        "Bloom algal",
+        "Machine learning"
+      ],
+      "en": {
+        "series": "ORBITE series",
+        "category": "Campaign",
+        "cardTitle": "ORBITE — Earth Observation Console",
+        "cardSubtitle": "Five alerts to learn to read satellite signals, from NDVI to radar.",
+        "genre": "Earth observation — scientific investigation",
+        "label": "Original series",
+        "tags": [
+          "Wildfires",
+          "NDVI",
+          "SAR",
+          "Algal bloom",
+          "Machine learning"
+        ],
+        "knowledgeGoal": "Choose the right sensor and read spectral signatures, indices and radar signals to solve five Earth observation alerts."
+      }
     },
     "orbite-air-climat": {
       "series": "Volets ORBITE",
       "category": "Campagne",
       "icon": "wind",
-      "accent": "#fbbf24",
+      "accent": "#b0803a",
       "accent2": "#fb923c",
       "label": "Air & Climat",
-      "tags": ["TROPOMI", "AERONET", "EMIT", "OCO-2", "Carbone bleu"]
+      "tags": [
+        "TROPOMI",
+        "AERONET",
+        "EMIT",
+        "OCO-2",
+        "Carbone bleu"
+      ],
+      "en": {
+        "series": "ORBITE series",
+        "category": "Campaign",
+        "cardTitle": "ORBITE — Air & Climate",
+        "cardSubtitle": "Six alerts on the atmosphere and climate: NO2, aerosols, methane, CO2, health and blue carbon.",
+        "genre": "Earth observation — scientific investigation",
+        "label": "Air & Climate",
+        "tags": [
+          "TROPOMI",
+          "AERONET",
+          "EMIT",
+          "OCO-2",
+          "Blue carbon"
+        ],
+        "knowledgeGoal": "Choose the right atmospheric sensor, interpret plumes, spectra and indices, and combine satellite observations, models and ground measurements across six Air & Climate alerts."
+      }
     },
     "orbite-eau-risques": {
       "series": "Volets ORBITE",
       "category": "Campagne",
       "icon": "wave",
-      "accent": "#38bdf8",
+      "accent": "#2f7d8a",
       "accent2": "#22d3ee",
       "label": "Eau & Risques",
-      "tags": ["Altimétrie", "Budget hydrologique", "Cyclones", "InSAR", "Glissements"]
+      "tags": [
+        "Altimétrie",
+        "Budget hydrologique",
+        "Cyclones",
+        "InSAR",
+        "Glissements"
+      ],
+      "en": {
+        "series": "ORBITE series",
+        "category": "Campaign",
+        "cardTitle": "ORBITE — Water & Hazards",
+        "cardSubtitle": "Seven alerts on water and hazards: reservoirs, the Nile, drought, cyclones, urban heat, subsidence and landslides.",
+        "genre": "Earth observation — scientific investigation",
+        "label": "Water & Hazards",
+        "tags": [
+          "Altimetry",
+          "Water budget",
+          "Cyclones",
+          "InSAR",
+          "Landslides"
+        ],
+        "knowledgeGoal": "Measure water and hazards from space (altimetry, water balance, thermal imaging, InSAR) and turn observations into alerts across seven Water & Hazards scenarios."
+      }
     },
     "orbite-vivant-terres": {
       "series": "Volets ORBITE",
       "category": "Campagne",
       "icon": "leaf",
-      "accent": "#a3e635",
+      "accent": "#5c7a4a",
       "accent2": "#2dd4bf",
       "label": "Vivant & Terres",
-      "tags": ["Cultures", "Évapotranspiration", "GEDI", "Hyperspectral", "ODD"]
+      "tags": [
+        "Cultures",
+        "Évapotranspiration",
+        "GEDI",
+        "Hyperspectral",
+        "ODD"
+      ],
+      "en": {
+        "series": "ORBITE series",
+        "category": "Campaign",
+        "cardTitle": "ORBITE — Life & Land",
+        "cardSubtitle": "Six alerts on land and life: crops, water stress, GEDI forests, invasive species, freshwater and sustainable cities.",
+        "genre": "Earth observation — scientific investigation",
+        "label": "Life & Land",
+        "tags": [
+          "Crops",
+          "Evapotranspiration",
+          "GEDI",
+          "Hyperspectral",
+          "SDGs"
+        ],
+        "knowledgeGoal": "Read phenology, evapotranspiration, lidar profiles and hyperspectral signatures to inform six Agriculture, Ecology and SDG decisions."
+      }
     },
     "sentinel-run": {
       "series": "Jeux autonomes",
       "category": "Arcade temps réel",
       "icon": "radar",
-      "accent": "#fb923c",
+      "accent": "#b05e3c",
       "accent2": "#f43f5e",
       "label": "Tasking satellite",
-      "tags": ["Temps réel", "Flotte de capteurs", "Recharge", "Réflexes"]
+      "tags": [
+        "Temps réel",
+        "Flotte de capteurs",
+        "Recharge",
+        "Réflexes"
+      ],
+      "en": {
+        "series": "Standalone games",
+        "category": "Real-time arcade",
+        "cardTitle": "SENTINEL RUN",
+        "cardSubtitle": "Real-time satellite tasking: pick the right sensor before the alert expires.",
+        "genre": "Arcade / real-time strategy",
+        "label": "Satellite tasking",
+        "tags": [
+          "Real time",
+          "Sensor fleet",
+          "Recharge",
+          "Reflexes"
+        ],
+        "knowledgeGoal": "Match an Earth observation alert to the right satellite in seconds based on its capabilities (resolution, revisit, thermal, radar, lidar, spectrum)."
+      }
     },
     "atelier-carto": {
       "series": "Jeux autonomes",
       "category": "Puzzle",
       "icon": "layers",
-      "accent": "#e9b949",
+      "accent": "#a4823c",
       "accent2": "#5eead4",
       "label": "Peins la carte",
-      "tags": ["NDVI / NDWI", "Radar", "Thermique", "4 scènes"]
+      "tags": [
+        "NDVI / NDWI",
+        "Radar",
+        "Thermique",
+        "4 scènes"
+      ],
+      "en": {
+        "series": "Standalone games",
+        "category": "Puzzle",
+        "cardTitle": "ATELIER CARTO",
+        "cardSubtitle": "Paint the satellite map: switch bands, read the indices and classify every pixel.",
+        "genre": "Map puzzle / visual deduction",
+        "label": "Paint the map",
+        "tags": [
+          "NDVI / NDWI",
+          "Radar",
+          "Thermal",
+          "4 scenes"
+        ],
+        "knowledgeGoal": "Interpret spectral layers (NDVI, NDWI, visible, NIR, SWIR, radar, thermal) to correctly classify the pixels of a satellite scene."
+      }
     },
     "agence-orbite": {
       "series": "Jeux autonomes",
       "category": "Stratégie",
       "icon": "seal",
-      "accent": "#e3b34c",
+      "accent": "#3d5a8a",
       "accent2": "#2f6fed",
       "label": "Directeur des missions",
-      "tags": ["Budget", "Portefeuille", "Crises", "Stratégie"]
+      "tags": [
+        "Budget",
+        "Portefeuille",
+        "Crises",
+        "Stratégie"
+      ],
+      "en": {
+        "series": "Standalone games",
+        "category": "Strategy",
+        "cardTitle": "ORBITE AGENCY",
+        "cardSubtitle": "Mission director: fund your sensor fleet and respond to five Earth observation crises.",
+        "genre": "Strategy / mission portfolio management",
+        "label": "Mission director",
+        "tags": [
+          "Budget",
+          "Portfolio",
+          "Crises",
+          "Strategy"
+        ],
+        "knowledgeGoal": "Balance a space mission budget and pick the right observation capability for each crisis (thermal, radar, 30 m optical, soil moisture, lidar, methane, altimetry, rain)."
+      }
     }
   }
 }

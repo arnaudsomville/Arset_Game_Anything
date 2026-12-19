@@ -5,65 +5,121 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>__SITE_TITLE__</title>
   <meta name="description" content="__SITE_DESC__">
-  <meta name="theme-color" content="#050b16">
+  <meta name="theme-color" content="#f3f0e8">
+  <link rel="preload" href="fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="portal.css">
 </head>
 <body>
-  <div class="p-bg" aria-hidden="true">
-    <span class="orb orb-a"></span>
-    <span class="orb orb-b"></span>
-    <span class="grid"></span>
-  </div>
+  <a class="skip" href="#jeux" data-i18n="skip">Aller aux jeux</a>
 
-  <header class="p-header">
-    <a class="p-brand" href="./" aria-label="Accueil">
-      <span class="p-logo" aria-hidden="true"><i></i></span>
-      <span class="p-brand-text"><b>__BRAND__</b><small>__LAUNCHER__</small></span>
-    </a>
-    <nav class="p-nav" aria-label="Liens">
-      <a id="repo-link-top" class="p-nav-link" target="_blank" rel="noopener"></a>
-    </nav>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="./" aria-label="__BRAND__ — accueil" data-i18n-aria="brandAria">
+        <span class="brand-name">__BRAND__</span>
+        <span class="brand-tag">__LAUNCHER__</span>
+      </a>
+      <nav class="head-nav" aria-label="Navigation principale" data-i18n-aria="navAria">
+        <a href="#jeux" data-i18n="navGames">Jeux</a>
+        <a href="#apropos" data-i18n="navAbout">À propos</a>
+        <div class="lang-switch" role="group" aria-label="Choisir la langue" data-i18n-aria="langAria">
+          <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a id="repo-link-top" target="_blank" rel="noopener"></a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="p-hero">
-      <span class="p-eyebrow"><i class="live-dot"></i> __EYEBROW__</span>
-      <h1>__TITLE__ <em>__TITLE_ACCENT__</em></h1>
-      <p class="p-lead">__DESCRIPTION__</p>
-      <div class="p-stats" aria-label="Chiffres">
-        <div class="p-stat"><b id="stat-games">—</b><span>jeux prêts à jouer</span></div>
-        <div class="p-stat"><b id="stat-series">—</b><span>formats de jeu</span></div>
-        <div class="p-stat"><b>100 %</b><span>fondé sur NASA ARSET</span></div>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> <span id="hero-eyebrow">__EYEBROW__</span></p>
+        <h1><span id="hero-title">__TITLE__</span><br><em id="hero-title-accent">__TITLE_ACCENT__</em></h1>
+        <p class="lead" id="hero-lead">__DESCRIPTION__</p>
+        <div class="hero-cta">
+          <a class="btn-dark" href="#jeux"><span data-i18n="heroCta">Découvrir les jeux</span> <span aria-hidden="true">↓</span></a>
+          <button class="link-btn" id="random-game" type="button" data-i18n="random">Lancer un jeu au hasard</button>
+        </div>
+        <p class="hero-note" id="hero-note"></p>
       </div>
+      <figure class="hero-figure">
+        <img src="covers/hero-earth.webp" alt="La Terre vue de l'espace — Blue Marble" data-i18n-alt="heroAlt" width="920" height="1150">
+        <figcaption><span>Blue Marble</span><span>NASA Earth Observatory</span></figcaption>
+      </figure>
     </section>
 
-    <section class="p-toolbar" aria-label="Filtres">
-      <div class="p-filters" id="filters" role="group" aria-label="Filtrer par format"></div>
-      <label class="p-search">
-        <span class="sr-only">Rechercher un jeu</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1 4.7 13.3l4.2 4.2-1.4 1.4-4.2-4.2A7.5 7.5 0 0 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" fill="currentColor"/></svg>
-        <input id="search" type="search" placeholder="Rechercher : radar, NDVI, climat, stratégie…" autocomplete="off">
-      </label>
+    <div class="wrap">
+      <div class="factbar" aria-label="En bref" data-i18n-aria="factAria">
+        <div class="fact"><span data-i18n="factGames">Jeux</span><b id="stat-games">—</b></div>
+        <div class="fact"><span data-i18n="factFormats">Formats</span><b id="stat-series">—</b></div>
+        <div class="fact"><span data-i18n="factField">Terrain</span><b class="fact-text" data-i18n="factFieldValue">Observation de la Terre</b></div>
+        <div class="fact"><span data-i18n="factSource">Source</span><b class="fact-text" data-i18n="factSourceValue">Transcripts NASA ARSET</b></div>
+      </div>
+    </div>
+
+    <section id="jeux" class="catalog wrap" aria-labelledby="catalog-title">
+      <div class="catalog-head">
+        <div>
+          <p class="overline" data-i18n="catalogOverline">Catalogue</p>
+          <h2 id="catalog-title" data-i18n="catalogTitle">Choisissez votre jeu</h2>
+        </div>
+        <div class="toolbar">
+          <div class="tabs" id="filters" role="group" aria-label="Filtrer par format" data-i18n-aria="filterAria"></div>
+          <label class="search">
+            <span class="sr-only" data-i18n="searchAria">Rechercher un jeu</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1 4.7 13.3l4.2 4.2-1.4 1.4-4.2-4.2A7.5 7.5 0 0 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" fill="currentColor"/></svg>
+            <input id="search" type="search" placeholder="Rechercher : radar, climat, stratégie…" data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+          </label>
+        </div>
+      </div>
+      <div id="games" class="games" aria-live="polite"></div>
+      <noscript>
+        <div class="noscript">
+          <p>JavaScript est désactivé : voici les liens directs vers les jeux.</p>
+          <ul>__NOSCRIPT_LINKS__</ul>
+        </div>
+      </noscript>
     </section>
 
-    <div id="games" class="p-games" aria-live="polite"></div>
-
-    <noscript>
-      <div class="p-noscript">
-        <p>JavaScript est désactivé : voici les liens directs vers les jeux.</p>
-        <ul>__NOSCRIPT_LINKS__</ul>
+    <section id="apropos" class="about" aria-labelledby="about-title">
+      <div class="wrap about-inner">
+        <div class="about-title">
+          <p class="overline" data-i18n="aboutOverline">À propos</p>
+          <h2 id="about-title" data-i18n-html="aboutTitle">Observer la Terre,<br><em>en jouant.</em></h2>
+        </div>
+        <div class="about-text">
+          <p data-i18n-html="aboutP1">Sept jeux courts pour s'approprier la télédétection sans manuel : choisir le bon satellite, lire une signature spectrale, interpréter un radar, arbitrer un budget de missions ou cartographier une scène pixel par pixel.</p>
+          <p data-i18n-html="aboutP2">Tout le contenu pédagogique est tiré des transcripts de formation <strong>NASA ARSET</strong> (qualité de l'air et santé, climat, eau, catastrophes, agriculture, écologie, hyperspectral, apprentissage automatique). Les jeux sont construits avec la skill <strong>Game-Anything</strong> de HKUDS et servis sur GitHub Pages.</p>
+        </div>
       </div>
-    </noscript>
+    </section>
   </main>
 
-  <footer class="p-footer">
-    <div>
-      <b>__BRAND__ <span>· __LAUNCHER__</span></b>
-      <p id="source-note"></p>
-    </div>
-    <div class="p-footer-right">
-      <p>Dernier build : <time id="build-date">__BUILD_DATE__</time></p>
-      <p class="p-footer-links"><a id="repo-link-bottom" target="_blank" rel="noopener"></a></p>
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-brand">
+        <a class="brand" href="./" aria-label="__BRAND__ — accueil" data-i18n-aria="brandAria">
+          <span class="brand-name">__BRAND__</span>
+          <span class="brand-tag">__LAUNCHER__</span>
+        </a>
+        <p id="source-note"></p>
+        <p class="foot-build"><span data-i18n="buildLabel">Dernier build&nbsp;:</span> <time id="build-date">__BUILD_DATE__</time></p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <span class="foot-label" data-i18n="resourcesLabel">Ressources</span>
+          <a href="https://github.com/arnaudsomville/Arset_program" target="_blank" rel="noopener">NASA ARSET · Arset_program ↗</a>
+          <a href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">Skill Game-Anything ↗</a>
+          <a href="CREDITS.md" target="_blank" rel="noopener" data-i18n="creditsLink">Crédits images ↗</a>
+        </div>
+        <div>
+          <span class="foot-label" data-i18n="repoLabel">Dépôt</span>
+          <a id="repo-link-bottom" target="_blank" rel="noopener"></a>
+          <a href="#jeux" data-i18n="backTop">Retour aux jeux ↑</a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -75,8 +131,8 @@
           <b id="player-name"></b>
         </div>
         <div class="player-actions">
-          <a id="player-open" class="player-link" target="_blank" rel="noopener">Ouvrir dans un onglet <span aria-hidden="true">↗</span></a>
-          <button id="player-close" class="player-close" type="button" aria-label="Fermer le jeu">✕</button>
+          <a id="player-open" class="player-link" target="_blank" rel="noopener"><span data-i18n="playerOpen">Ouvrir dans un onglet</span> <span aria-hidden="true">↗</span></a>
+          <button id="player-close" class="player-close" type="button" aria-label="Fermer le jeu" data-i18n-aria="playerClose">✕</button>
         </div>
       </div>
       <iframe id="player-frame" title="Jeu en cours" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
@@ -85,7 +141,9 @@
 
   <script>
     window.__GAMES__ = __GAMES_JSON__;
+    window.__GAMES_EN__ = __GAMES_EN_JSON__;
     window.__SITE__ = __SITE_JSON__;
+    window.__SITE_EN__ = __SITE_EN_JSON__;
     window.__BUILD__ = "__BUILD_DATE__";
   </script>
   <script src="portal.js" defer></script>

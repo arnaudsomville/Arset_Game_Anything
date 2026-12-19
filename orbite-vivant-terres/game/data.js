@@ -2,7 +2,7 @@
    (Agriculture, Ecological Conservation, Self-Paced / Hyperspectral & SDG).
    Dépôt arnaudsomville/Arset_program. */
 
-const BAND_LABELS = {
+const BAND_LABELS_FR = {
   blue: 'Bleu',
   green: 'Vert',
   red: 'Rouge',
@@ -11,7 +11,7 @@ const BAND_LABELS = {
 };
 const BAND_SHORT = { blue: 'B', green: 'V', red: 'R', nir: 'NIR', swir: 'SWIR' };
 
-const CLASS_META = {
+const CLASS_META_FR = {
   water: { name: 'Eau', color: '#38bdf8', desc: "L'eau absorbe presque tout le rayonnement : réflectance très faible, léger pic dans le bleu." },
   vegetation: { name: 'Végétation saine', color: '#4ade80', desc: 'La chlorophylle absorbe le bleu et le rouge, les feuilles réfléchissent fortement le NIR.' },
   soil: { name: 'Sol nu', color: '#d6a35c', desc: 'Le sol nu a une réflectance intermédiaire qui augmente progressivement vers le NIR puis le SWIR.' },
@@ -28,7 +28,7 @@ const CLASS_META = {
   },
 };
 
-const RULES = {
+const RULES_FR = {
   K1: 'Cultures & séries temporelles',
   K2: 'Évapotranspiration & ESI',
   K3: 'Humidité du sol & SMAP',
@@ -38,7 +38,7 @@ const RULES = {
   K7: 'Villes durables & ODD',
 };
 
-const MISSION_RULES = {
+const MISSION_RULES_FR = {
   crops: ['K1'],
   et: ['K2', 'K3'],
   forest: ['K4'],
@@ -47,7 +47,7 @@ const MISSION_RULES = {
   cities: ['K7'],
 };
 
-const GAME_META = {
+const GAME_META_FR = {
   brand: 'ORBITE',
   title: 'ORBITE',
   opus: 'Vivant & Terres',
@@ -66,7 +66,7 @@ const GAME_META = {
   sourcesHtml: "Les règles et les cas de ce jeu sont tirés des notes de formation du dépôt <code>arnaudsomville/Arset_program</code> : Agricultural Crop Classification with SAR and Optical RS, Evapotranspiration & Evaporative Stress Index, Soil Moisture with SMAP, GEDI Full-Waveform Lidar, Hyperspectral Data for Land and Coastal Systems, Invasive Species Monitoring, Freshwater Health Index, EO Toolkit for Sustainable Cities and SDGs.",
 };
 
-const MISSIONS = [
+const MISSIONS_FR = [
   {
     id: 'crops',
     code: 'ALERTE 01',

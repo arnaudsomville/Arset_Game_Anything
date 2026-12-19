@@ -1,0 +1,95 @@
+/* SENTINEL RUN — English content overlay. */
+const DATA_EN = {
+  GAME_META: {
+    title: 'SENTINEL RUN',
+    tagline: 'Real-time satellite tasking',
+    eyebrow: 'NASA ARSET · Earth Watch Center',
+    lead: 'Alerts arrive faster than you can handle them. Select the right satellite, click the alert and hold the watch: 8 successful observations before reliability collapses.',
+    sub: 'Each sensor has its strengths: revisit, resolution, thermal, radar, lidar or spectrum. Facts come from NASA ARSET transcripts.',
+  },
+  SATELLITES: [
+    { sub: 'Terra / Aqua', caps: ['Daily', 'Thermal / fires', 'AOD aerosols', '250 m–1 km'], blurb: '36 bands, daily thermal anomalies and aerosols.' },
+    { sub: 'C-band SAR', caps: ['Clouds & night', 'Radar', 'Water / floods', 'InSAR'], blurb: 'Sees through clouds; water is dark, hard surfaces bright.' },
+    { sub: 'OLI / TIRS', caps: ['30 m', 'Coastal band', 'Thermal LST', 'Archive'], blurb: '30 m, 16-day revisit, band 10 thermal LST.' },
+    { sub: 'MSI 10 m', caps: ['10 m', 'Vegetation', 'Crop time series', 'Optical'], blurb: '10 m visible/NIR, fine vegetation monitoring.' },
+    { sub: 'Precipitation', caps: ['30-min rain', 'Cyclones', 'Near real-time'], blurb: 'Rainfall every 30 minutes, ideal for storms.' },
+    { sub: 'Microwave', caps: ['Soil moisture', 'Clouds', '9–36 km'], blurb: 'Soil moisture through clouds, ~3-day revisit.' },
+    { sub: 'ISS lidar', caps: ['Lidar', 'Canopy height', 'Biomass', '3D'], blurb: 'Full-waveform lidar: ground–canopy profile.' },
+    { sub: 'ISS imaging spectrometer', caps: ['Methane', 'Plumes', 'Hyperspectral'], blurb: 'Imaging spectrometer detecting point-source methane plumes.' },
+    { name: 'Altimetry', sub: 'SWOT · Jason · S3/6', caps: ['Water height', 'Levels', 'Lakes & oceans'], blurb: 'Water surface height from radar altimetry.' },
+  ],
+  SCENARIOS: [
+    {
+      title: 'Active hotspots', place: 'California · 38.6° N',
+      desc: 'A fire front is spreading under low clouds. Locate thermal anomalies within the hour.',
+      needs: ['Thermal', 'Daily'],
+      fact: 'MODIS detects thermal anomalies in the mid-infrared (36 bands) and feeds FIRMS in near real time.',
+    },
+    {
+      title: 'Flood beneath the clouds', place: 'Farmland · 30.0° N',
+      desc: 'Farmland is flooded under persistent cloud cover. Map open water quickly.',
+      needs: ['Clouds & night', 'Water / floods'],
+      fact: 'Sentinel-1 (SAR) sees through clouds and at night; calm water appears very dark (specular reflection).',
+    },
+    {
+      title: 'Reservoir water level', place: 'Colorado Basin · 36.2° N',
+      desc: 'The manager wants the water surface height to estimate remaining volume.',
+      needs: ['Water height', 'Levels'],
+      fact: 'Radar altimetry (Jason, Sentinel-3/6, SWOT) measures water surface height; optical extent completes volume.',
+    },
+    {
+      title: 'Algal bloom in the bay', place: 'Lake Erie · 41.7° N',
+      desc: 'A bay 2 km wide shows green water. You need fine resolution and the coastal band.',
+      needs: ['30 m', 'Coastal band'],
+      fact: 'Landsat 8 OLI (30 m, coastal band) suits small bays; MODIS (250 m–1 km) would be too coarse.',
+    },
+    {
+      title: 'Urban heat island', place: 'Metropolis · 33.4° N',
+      desc: 'City hall wants land surface temperature (LST) at neighbourhood scale to target heat islands.',
+      needs: ['Thermal LST', '30 m'],
+      fact: 'Landsat 8/9 thermal band 10 measures land surface temperature (LST) at 30 m, unlike air temperature.',
+    },
+    {
+      title: 'Fine crop monitoring', place: 'Wheat plain · 50.0° N',
+      desc: 'The ministry wants 10 m monitoring of crop growth under clear skies.',
+      needs: ['10 m', 'Vegetation'],
+      fact: 'Sentinel-2 MSI offers 10 m visible/NIR to track vegetation and crop phenology.',
+    },
+    {
+      title: 'Regional soil moisture', place: 'Sahel · 14.0° N',
+      desc: 'The agency wants soil moisture through clouds, at regional scale, every 3 days.',
+      needs: ['Soil moisture', 'Clouds'],
+      fact: 'SMAP measures soil moisture in the microwave, day and night and through clouds (9–36 km).',
+    },
+    {
+      title: '3D biomass and canopy', place: 'Amazon · 2.0° S',
+      desc: 'A country wants the vertical structure and height of its forest for a carbon programme.',
+      needs: ['Lidar', '3D structure'],
+      fact: 'GEDI, a full-waveform lidar on the ISS (~1064 nm), measures the ground–canopy profile, height and biomass.',
+    },
+    {
+      title: 'Methane leak', place: 'Gas site · 35.1° N',
+      desc: 'A point-source methane plume is reported above tanks. It needs to be made visible.',
+      needs: ['Methane', 'Plumes'],
+      fact: 'EMIT, an imaging spectrometer on the ISS, reveals point-source methane plumes through their enhancement above background.',
+    },
+    {
+      title: 'Cyclone rainfall', place: 'Gulf of Mexico · 27.9° N',
+      desc: 'A cyclone is approaching the coast: rainfall is needed every 30 minutes to anticipate flooding.',
+      needs: ['30-min rain', 'Cyclone'],
+      fact: 'GPM IMERG provides precipitation estimates every 30 minutes, valuable as a cyclone passes.',
+    },
+    {
+      title: 'Aerosol haze', place: 'Valley · 36.7° N',
+      desc: 'The air agency wants aerosol optical depth (AOD) every day over the valley.',
+      needs: ['AOD aerosols', 'Daily'],
+      fact: 'MODIS provides daily AOD (10 km at level 2) to track aerosols, linked to PM2.5 via a model.',
+    },
+    {
+      title: 'Urban subsidence', place: 'Coastal city · 19.4° N',
+      desc: 'The city is sinking as groundwater is pumped. An interferometric time series is needed.',
+      needs: ['InSAR', 'Radar'],
+      fact: 'InSAR on Sentinel-1 time series measures ground displacement of the order of centimetres per year.',
+    },
+  ],
+};

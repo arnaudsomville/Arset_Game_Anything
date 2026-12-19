@@ -1,7 +1,59 @@
 /* SENTINEL RUN — moteur temps réel + interface. */
 
 const app = document.getElementById('app');
-const TARGET = GAME_META.target;
+let GAME_META, SATELLITES, SCENARIOS;
+
+const LANG_KEY = 'arset-lang';
+function detectLang() {
+  try {
+    const p = new URLSearchParams(location.search).get('lang');
+    if (p === 'fr' || p === 'en') return p;
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === 'fr' || saved === 'en') return saved;
+  } catch (e) { /* stockage indisponible */ }
+  return 'fr';
+}
+let LANG = detectLang();
+let TARGET = 8;
+const UI_FR = {"selectSat": "Sélectionner {name}", "taskLabel": "Tasker {name} sur {title}", "wait": "Laisser passer le temps", "expired": "⏱ Alerte expirée : « {title} ». {fact}", "goodFeed": "✓ {sat} → {title} : +{points} pts. {fact}", "badFeed": "✕ {sat} n'est pas adapté à « {title} ». {fact}", "ready": "PRÊT", "charging": "RECHARGE {s} s", "soundOn": "Activer le son", "soundOff": "Couper le son", "langAria": "Choisir la langue", "introBegin": "Prendre le service", "introNote": "{target} observations réussies · ~3 min · temps réel", "how1t": "Lisez l'alerte", "how1p": "Chaque alerte décrit un besoin d'observation : thermique, radar, 10 m, hauteur d'eau…", "how2t": "Choisissez le satellite", "how2p": "Sélectionnez un capteur disponible dans la flotte. Chacun a ses forces et sa recharge.", "how3t": "Tenez la garde", "how3p": "Une erreur ou une alerte expirée coûte de la fiabilité. Objectif : {target} succès.", "brandSub": "Centre de veille Terre", "observations": "Observations", "score": "Score", "streak": "Série", "reliability": "Fiabilité", "needs": "Cherche", "acquisitionWindow": "Fenêtre d'acquisition", "chooseSat": "Choisissez un satellite", "taskSat": "Tasker {sat}", "quietSector": "Secteur calme", "quietSlot": "Créneau 0{n} · balayage orbital en cours", "sectorsAlert": "Secteurs en alerte", "acquisitionQueue": "File d'acquisition", "targetWith": "Ciblez une alerte avec {name}", "selectFleet": "Sélectionnez un satellite dans la flotte", "radioLog": "Journal radio", "radioIdle": "Aucune transmission pour l'instant. Les alertes arrivent toutes les 2 secondes environ.", "fleet": "Flotte", "fleetList": ["<b>MODIS</b> · quotidien, thermique, AOD", "<b>Sentinel-1</b> · radar, nuages, InSAR", "<b>Landsat 8</b> · 30 m, côtière, LST", "<b>Sentinel-2</b> · 10 m, végétation", "<b>GPM</b> · pluie 30 min · <b>SMAP</b> · humidité", "<b>GEDI</b> · lidar 3D · <b>EMIT</b> · méthane", "<b>Altimétrie</b> · hauteur d'eau"], "radioTip": "Astuce : une recharge longue ne pardonne pas l'erreur. Lisez les besoins <em>Cherche</em>.", "satFleet": "Flotte de satellites", "dockHint": "Sélectionnez un capteur · il reste armé jusqu'à sa tâche", "footer": "SENTINEL RUN · données pédagogiques NASA ARSET (Arset_program) · seed {seed}", "wonEyebrow": "Garde terminée · Objectif atteint", "lostEyebrow": "Fiabilité à zéro · Garde interrompue", "wonTitle": "Terre sous bonne garde", "lostTitle": "La salle de contrôle sature", "wonLead": "{target} observations réussies. Voici votre relevé de service.", "lostLead": "Vous avez tenu {successes} observation(s) sur {target}. Rejouez pour consolider les réflexes capteur.", "rankLabel": "Rang", "rankS": "Pilote orbital", "rankA": "Analyste aguerri", "rankB": "Opérateur de garde", "rankC": "Garde interrompue", "statErrors": "Erreurs de capteur", "statMissed": "Alertes expirées", "statBest": "Meilleure série", "watchLog": "Relevé de garde", "noObs": "Aucune observation enregistrée.", "replay": "Reprendre le service", "indexTitle": "SENTINEL RUN — Tasking satellite en temps réel"};
+const UI_EN = {"selectSat": "Select {name}", "taskLabel": "Task {name} on {title}", "wait": "Let time pass", "expired": "⏱ Alert expired: “{title}”. {fact}", "goodFeed": "✓ {sat} → {title}: +{points} pts. {fact}", "badFeed": "✕ {sat} is not suited to “{title}”. {fact}", "ready": "READY", "charging": "RELOAD {s} s", "soundOn": "Turn sound on", "soundOff": "Mute sound", "langAria": "Choose language", "introBegin": "Take the watch", "introNote": "{target} successful observations · ~3 min · real time", "how1t": "Read the alert", "how1p": "Each alert describes an observation need: thermal, radar, 10 m, water height…", "how2t": "Choose the satellite", "how2p": "Select a sensor available in the fleet. Each has its strengths and recharge time.", "how3t": "Hold the watch", "how3p": "A mistake or an expired alert costs reliability. Goal: {target} successes.", "brandSub": "Earth Watch Center", "observations": "Observations", "score": "Score", "streak": "Streak", "reliability": "Reliability", "needs": "Needs", "acquisitionWindow": "Acquisition window", "chooseSat": "Choose a satellite", "taskSat": "Task {sat}", "quietSector": "Quiet sector", "quietSlot": "Slot 0{n} · orbital scan in progress", "sectorsAlert": "Sectors on alert", "acquisitionQueue": "Acquisition queue", "targetWith": "Target an alert with {name}", "selectFleet": "Select a satellite from the fleet", "radioLog": "Radio log", "radioIdle": "No transmission yet. Alerts arrive about every 2 seconds.", "fleet": "Fleet", "fleetList": ["<b>MODIS</b> · daily, thermal, AOD", "<b>Sentinel-1</b> · radar, clouds, InSAR", "<b>Landsat 8</b> · 30 m, coastal, LST", "<b>Sentinel-2</b> · 10 m, vegetation", "<b>GPM</b> · 30-min rain · <b>SMAP</b> · moisture", "<b>GEDI</b> · 3D lidar · <b>EMIT</b> · methane", "<b>Altimetry</b> · water height"], "radioTip": "Tip: a long recharge does not forgive mistakes. Read the <em>Needs</em> line.", "satFleet": "Satellite fleet", "dockHint": "Select a sensor · it stays armed until tasked", "footer": "SENTINEL RUN · NASA ARSET educational content (Arset_program) · seed {seed}", "wonEyebrow": "Watch complete · Goal reached", "lostEyebrow": "Reliability at zero · Watch interrupted", "wonTitle": "Earth under good watch", "lostTitle": "The control room overloads", "wonLead": "{target} successful observations. Here is your service record.", "lostLead": "You held {successes} of {target} observations. Play again to sharpen your sensor reflexes.", "rankLabel": "Rank", "rankS": "Orbital pilot", "rankA": "Seasoned analyst", "rankB": "Duty operator", "rankC": "Watch interrupted", "statErrors": "Sensor errors", "statMissed": "Expired alerts", "statBest": "Best streak", "watchLog": "Watch log", "noObs": "No observations recorded.", "replay": "Take another watch", "indexTitle": "SENTINEL RUN — Real-time satellite tasking"};
+const UI = { fr: UI_FR, en: UI_EN };
+function t(key, vars) {
+  let str = (UI[LANG] && UI[LANG][key]) || UI.fr[key] || key;
+  if (vars) for (const k of Object.keys(vars)) str = String(str).replaceAll(`{${k}}`, vars[k]);
+  return str;
+}
+function mergeLocalized(base, over) {
+  if (Array.isArray(base) && Array.isArray(over)) return base.map((v, i) => (i < over.length ? mergeLocalized(v, over[i]) : v));
+  if (base && typeof base === 'object' && over && typeof over === 'object') {
+    const out = { ...base };
+    for (const k of Object.keys(over)) out[k] = k in base ? mergeLocalized(base[k], over[k]) : over[k];
+    return out;
+  }
+  return over === undefined ? base : over;
+}
+function localizeData() {
+  const useEn = LANG === 'en' && typeof DATA_EN !== 'undefined';
+  const pick = (fr, en) => (useEn ? mergeLocalized(JSON.parse(JSON.stringify(fr)), en || {}) : JSON.parse(JSON.stringify(fr)));
+  GAME_META = pick(GAME_META_FR, useEn ? DATA_EN.GAME_META : null);
+  SATELLITES = pick(SATELLITES_FR, useEn ? DATA_EN.SATELLITES : null);
+  SCENARIOS = pick(SCENARIOS_FR, useEn ? DATA_EN.SCENARIOS : null);
+  TARGET = GAME_META.target || 7;
+  document.documentElement.lang = LANG;
+}
+function setLang(lang) {
+  if (lang !== 'fr' && lang !== 'en') return;
+  LANG = lang;
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* stockage indisponible */ }
+  localizeData();
+  render();
+}
+function renderLangSwitch() {
+  return `<div class="lang-switch" role="group" aria-label="${t('langAria')}">
+    <button type="button" data-ui="lang-fr" class="${LANG === 'fr' ? 'active' : ''}" aria-pressed="${LANG === 'fr'}">FR</button>
+    <button type="button" data-ui="lang-en" class="${LANG === 'en' ? 'active' : ''}" aria-pressed="${LANG === 'en'}">EN</button>
+  </div>`;
+}
 const ALERT_MS = 24000;
 const SPAWN_MS = 2100;
 
@@ -106,6 +158,7 @@ function freshState(seed) {
   };
 }
 
+localizeData();
 let S = freshState(1);
 let rafTimer = null;
 let lastTick = 0;
@@ -123,15 +176,15 @@ function legalActions() {
   const acts = [];
   for (const sat of SATELLITES) {
     if (S.cooldowns[sat.id] <= 0) {
-      acts.push({ id: `select-${sat.id}`, label: `Sélectionner ${sat.name}`, type: 'select' });
+      acts.push({ id: `select-${sat.id}`, label: t('selectSat', { name: sat.name }), type: 'select' });
     }
   }
   if (S.selectedSat && availableSat(S.selectedSat)) {
     for (const alert of S.alerts) {
-      acts.push({ id: `task-${alert.uid}`, label: `Tasker ${satById(S.selectedSat).name} sur ${scenarioById(alert.sid).title}`, type: 'task' });
+      acts.push({ id: `task-${alert.uid}`, label: t('taskLabel', { name: satById(S.selectedSat).name, title: scenarioById(alert.sid).title }), type: 'task' });
     }
   }
-  acts.push({ id: 'wait', label: 'Laisser passer le temps', type: 'wait', idle: true, input: { kind: 'time', everyMs: 1000 } });
+  acts.push({ id: 'wait', label: t('wait'), type: 'wait', idle: true, input: { kind: 'time', everyMs: 1000 } });
   return acts;
 }
 
@@ -187,7 +240,7 @@ function tick(dt) {
       const sc = scenarioById(exp.sid);
       S.stats.missed += 1;
       S.log.push({ ok: false, title: sc.title, fact: sc.fact });
-      fail(`⏱ Alerte expirée : « ${sc.title} ». ${sc.fact}`);
+      fail(t('expired', { title: sc.title, fact: sc.fact }));
     }
     structural = true;
   }
@@ -254,7 +307,7 @@ function step(action) {
       S.log.push({ ok: true, title: sc.title, fact: sc.fact, sat: sat.name, points });
       S.feedback = {
         kind: 'good',
-        text: `✓ ${sat.name} → ${sc.title} : +${points} pts. ${sc.fact}`,
+        text: t('goodFeed', { sat: sat.name, title: sc.title, points, fact: sc.fact }),
       };
       SOUND.beep('good');
       if (S.successes >= S.target) {
@@ -271,7 +324,7 @@ function step(action) {
       S.log.push({ ok: false, title: sc.title, fact: sc.fact, sat: sat.name });
       S.feedback = {
         kind: 'bad',
-        text: `✕ ${sat.name} n'est pas adapté à « ${sc.title} ». ${sc.fact}`,
+        text: t('badFeed', { sat: sat.name, title: sc.title, fact: sc.fact }),
       };
       SOUND.beep('bad');
       if (S.reliability <= 0) {
@@ -340,7 +393,7 @@ function updateLiveUi() {
     btn.disabled = cooling;
     btn.setAttribute('aria-disabled', cooling ? 'true' : 'false');
     const cdLabel = btn.querySelector('.sat-cd-label');
-    if (cdLabel) cdLabel.textContent = cooling ? `RECHARGE ${(cd / 1000).toFixed(1)} s` : 'PRÊT';
+    if (cdLabel) cdLabel.textContent = cooling ? t('charging', { s: (cd / 1000).toFixed(1) }) : t('ready');
     const bar = btn.querySelector('.sat-cd-fill');
     if (bar) bar.style.width = `${cooling ? Math.min(100, (cd / sat.cooldown) * 100) : 0}%`;
   }
@@ -354,6 +407,7 @@ function esc(v) {
 
 function renderIntro() {
   return `<div class="sr-intro">
+    <div class="lang-corner">${renderLangSwitch()}</div>
     <div class="sr-hero">
       <div class="hero-radar" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
       <span class="sr-eyebrow"><i class="live-dot"></i> ${esc(GAME_META.eyebrow)}</span>
@@ -362,14 +416,14 @@ function renderIntro() {
       <p class="sr-lead">${esc(GAME_META.lead)}</p>
       <p class="sr-sub">${esc(GAME_META.sub)}</p>
       <div class="sr-actions">
-        <button class="btn primary big" data-ga-action="begin">Prendre le service <span class="arrow">→</span></button>
-        <span class="sr-note">${TARGET} observations réussies · ~3 min · temps réel</span>
+        <button class="btn primary big" data-ga-action="begin">${esc(t('introBegin'))} <span class="arrow">→</span></button>
+        <span class="sr-note">${esc(t('introNote', { target: TARGET }))}</span>
       </div>
     </div>
     <div class="sr-how">
-      <div class="how-card"><span class="how-n">01</span><b>Lisez l'alerte</b><p>Chaque alerte décrit un besoin d'observation : thermique, radar, 10 m, hauteur d'eau…</p></div>
-      <div class="how-card"><span class="how-n">02</span><b>Choisissez le satellite</b><p>Sélectionnez un capteur disponible dans la flotte. Chacun a ses forces et sa recharge.</p></div>
-      <div class="how-card"><span class="how-n">03</span><b>Tenez la garde</b><p>Une erreur ou une alerte expirée coûte de la fiabilité. Objectif : ${TARGET} succès.</p></div>
+      <div class="how-card"><span class="how-n">01</span><b>${esc(t('how1t'))}</b><p>${esc(t('how1p'))}</p></div>
+      <div class="how-card"><span class="how-n">02</span><b>${esc(t('how2t'))}</b><p>${esc(t('how2p'))}</p></div>
+      <div class="how-card"><span class="how-n">03</span><b>${esc(t('how3t'))}</b><p>${esc(t('how3p', { target: TARGET }))}</p></div>
     </div>
   </div>`;
 }
@@ -377,20 +431,21 @@ function renderIntro() {
 function renderTopbar() {
   const relColor = S.reliability > 60 ? '#4ade80' : S.reliability > 30 ? '#fbbf24' : '#fb7185';
   return `<header class="sr-top">
-    <div class="sr-brand"><span class="brand-dot"></span><div><b>SENTINEL RUN</b><small>Centre de veille Terre</small></div></div>
+    <div class="sr-brand"><span class="brand-dot"></span><div><b>SENTINEL RUN</b><small>${esc(t('brandSub'))}</small></div></div>
     <div class="sr-goal">
-      <span class="goal-label">Observations</span>
+      <span class="goal-label">${esc(t('observations'))}</span>
       <div class="goal-dots">${Array.from({ length: S.target }, (_, i) => `<span class="${i < S.successes ? 'on' : ''}"></span>`).join('')}</div>
       <b class="goal-count">${S.successes}/${S.target}</b>
     </div>
     <div class="sr-scores">
-      <div class="sr-stat"><span>Score</span><b>${S.score}</b></div>
-      <div class="sr-stat"><span>Série</span><b>×${S.streak}</b></div>
+      <div class="sr-stat"><span>${esc(t('score'))}</span><b>${S.score}</b></div>
+      <div class="sr-stat"><span>${esc(t('streak'))}</span><b>×${S.streak}</b></div>
       <div class="sr-reliability">
-        <div class="rel-top"><span>Fiabilité</span><b style="color:${relColor}">${S.reliability}%</b></div>
+        <div class="rel-top"><span>${esc(t('reliability'))}</span><b style="color:${relColor}">${S.reliability}%</b></div>
         <div class="rel-bar"><i style="width:${S.reliability}%;background:${relColor}"></i></div>
       </div>
-      <button class="icon-btn" data-ui="sound" title="${SOUND.muted ? 'Activer le son' : 'Couper le son'}" aria-label="Son">${SOUND.muted ? '🔇' : '🔊'}</button>
+      ${renderLangSwitch()}
+      <button class="icon-btn" data-ui="sound" title="${SOUND.muted ? esc(t('soundOn')) : esc(t('soundOff'))}" aria-label="Son">${SOUND.muted ? '🔇' : '🔊'}</button>
     </div>
   </header>`;
 }
@@ -401,8 +456,8 @@ function renderAlertCard(alert, slot) {
   const sec = Math.max(0, Math.ceil(alert.timeLeft / 1000));
   const sat = S.selectedSat ? satById(S.selectedSat) : null;
   const taskBtn = sat
-    ? `<button class="btn primary task-btn" data-ga-action="task-${alert.uid}">Tasker ${esc(sat.name)} <span class="arrow">→</span></button>`
-    : `<button class="btn task-btn is-idle" disabled>Choisissez un satellite</button>`;
+    ? `<button class="btn primary task-btn" data-ga-action="task-${alert.uid}">${esc(t('taskSat', { sat: sat.name }))} <span class="arrow">→</span></button>`
+    : `<button class="btn task-btn is-idle" disabled>${esc(t('chooseSat'))}</button>`;
   return `<article class="alert-card ${alert.timeLeft < 7000 ? 'is-urgent' : ''}" data-alert-uid="${alert.uid}" style="--ac:${sc.accent}">
     <div class="alert-top">
       <div class="alert-icon">${iconSvg(sc.icon)}</div>
@@ -414,11 +469,11 @@ function renderAlertCard(alert, slot) {
     </div>
     <p class="alert-desc">${esc(sc.desc)}</p>
     <div class="alert-needs">
-      <span class="needs-label">Cherche</span>
+      <span class="needs-label">${esc(t('needs'))}</span>
       ${sc.needs.map((n) => `<span class="need-chip">${esc(n)}</span>`).join('')}
     </div>
     <div class="alert-timer">
-      <div class="alert-timer-head"><span>Fenêtre d'acquisition</span><b class="alert-sec">${sec} s</b></div>
+      <div class="alert-timer-head"><span>${esc(t('acquisitionWindow'))}</span><b class="alert-sec">${sec} s</b></div>
       <div class="alert-timer-bar"><i class="alert-timer-fill" style="width:${pct}%"></i></div>
     </div>
     ${taskBtn}
@@ -426,7 +481,7 @@ function renderAlertCard(alert, slot) {
 }
 
 function renderEmptySlot(n) {
-  return `<div class="alert-empty"><span class="empty-scan"></span><b>Secteur calme</b><small>Créneau 0${n} · balayage orbital en cours</small></div>`;
+  return `<div class="alert-empty"><span class="empty-scan"></span><b>${esc(t('quietSector'))}</b><small>${esc(t('quietSlot', { n }))}</small></div>`;
 }
 
 function renderSatCard(sat) {
@@ -438,7 +493,7 @@ function renderSatCard(sat) {
     <div class="sat-head">
       <span class="sat-ico">${iconSvg(sat.icon)}</span>
       <span class="sat-name"><b>${esc(sat.name)}</b><small>${esc(sat.sub)}</small></span>
-      <span class="sat-cd-label">${cooling ? `RECHARGE ${(cd / 1000).toFixed(1)} s` : 'PRÊT'}</span>
+      <span class="sat-cd-label">${cooling ? esc(t('charging', { s: (cd / 1000).toFixed(1) })) : esc(t('ready'))}</span>
     </div>
     <div class="sat-caps">${sat.caps.map((c) => `<span>${esc(c)}</span>`).join('')}</div>
     <div class="sat-cd"><i class="sat-cd-fill" style="width:${cooling ? Math.min(100, (cd / sat.cooldown) * 100) : 0}%"></i></div>
@@ -453,79 +508,76 @@ function renderPlaying() {
     <main class="sr-main">
       <section class="alert-zone">
         <div class="zone-head">
-          <div><span class="sr-eyebrow">Secteurs en alerte</span><h2>File d'acquisition</h2></div>
-          <div class="zone-hint">${S.selectedSat ? `Ciblez une alerte avec <b style="color:${satById(S.selectedSat).color}">${esc(satById(S.selectedSat).name)}</b>` : 'Sélectionnez un satellite dans la flotte'}</div>
+          <div><span class="sr-eyebrow">${esc(t('sectorsAlert'))}</span><h2>${esc(t('acquisitionQueue'))}</h2></div>
+          <div class="zone-hint">${S.selectedSat ? `${esc(t('targetWith', { name: '' }))}<b style="color:${satById(S.selectedSat).color}">${esc(satById(S.selectedSat).name)}</b>` : esc(t('selectFleet'))}</div>
         </div>
         <div class="alert-grid">
           ${slots.map((i) => (S.alerts[i] ? renderAlertCard(S.alerts[i], i) : renderEmptySlot(i + 1))).join('')}
         </div>
       </section>
       <aside class="radio-panel">
-        <div class="radio-head"><span class="sr-eyebrow">Journal radio</span><span class="radio-wave">▮▮▮</span></div>
-        ${fb ? `<div class="radio-feedback ${fb.kind}">${esc(fb.text)}</div>` : `<div class="radio-feedback idle">Aucune transmission pour l'instant. Les alertes arrivent toutes les 2 secondes environ.</div>`}
+        <div class="radio-head"><span class="sr-eyebrow">${esc(t('radioLog'))}</span><span class="radio-wave">▮▮▮</span></div>
+        ${fb ? `<div class="radio-feedback ${fb.kind}">${esc(fb.text)}</div>` : `<div class="radio-feedback idle">${esc(t('radioIdle'))}</div>`}
         <div class="radio-fleet">
-          <span class="sr-eyebrow">Flotte</span>
+          <span class="sr-eyebrow">${esc(t('fleet'))}</span>
           <ul>
-            <li><b>MODIS</b> · quotidien, thermique, AOD</li>
-            <li><b>Sentinel-1</b> · radar, nuages, InSAR</li>
-            <li><b>Landsat 8</b> · 30 m, côtière, LST</li>
-            <li><b>Sentinel-2</b> · 10 m, végétation</li>
-            <li><b>GPM</b> · pluie 30 min · <b>SMAP</b> · humidité</li>
-            <li><b>GEDI</b> · lidar 3D · <b>EMIT</b> · méthane</li>
-            <li><b>Altimétrie</b> · hauteur d'eau</li>
+            ${UI[LANG].fleetList.map((li) => `<li>${li}</li>`).join('')}
           </ul>
         </div>
-        <div class="radio-tip">Astuce : une recharge longue ne pardonne pas l'erreur. Lisez les besoins <em>Cherche</em>.</div>
+        <div class="radio-tip">${t('radioTip')}</div>
       </aside>
     </main>
     <section class="dock">
       <div class="dock-head">
-        <span class="sr-eyebrow">Flotte de satellites</span>
-        <span class="dock-hint">Sélectionnez un capteur · il reste armé jusqu'à sa tâche</span>
+        <span class="sr-eyebrow">${esc(t('satFleet'))}</span>
+        <span class="dock-hint">${esc(t('dockHint'))}</span>
       </div>
       <div class="sat-grid">${SATELLITES.map(renderSatCard).join('')}</div>
     </section>
-    <footer class="sr-footer">SENTINEL RUN · données pédagogiques NASA ARSET (Arset_program) · seed ${S.seed}</footer>
+    <footer class="sr-footer">${esc(t('footer', { seed: S.seed }))}</footer>
   </div>`;
 }
 
 function renderEnd() {
   const won = S.phase === 'won';
   const rank = won ? (S.stats.errors === 0 && S.stats.missed === 0 ? 'S' : S.stats.errors + S.stats.missed <= 2 ? 'A' : 'B') : 'C';
-  const rankTitle = { S: 'Pilote orbital', A: 'Analyste aguerri', B: 'Opérateur de garde', C: 'Garde interrompue' }[rank];
+  const rankTitle = { S: t('rankS'), A: t('rankA'), B: t('rankB'), C: t('rankC') }[rank];
   return `<div class="sr-end-wrap">
     <div class="sr-report ${won ? 'won' : 'lost'}">
-      <span class="sr-eyebrow">${won ? 'Garde terminée · Objectif atteint' : 'Fiabilité à zéro · Garde interrompue'}</span>
-      <h1>${won ? 'Terre sous bonne garde' : 'La salle de contrôle sature'}</h1>
-      <p class="sr-lead small">${won ? `${S.target} observations réussies. Voici votre relevé de service.` : `Vous avez tenu ${S.successes} observation${S.successes > 1 ? 's' : ''} sur ${S.target}. Rejouez pour consolider les réflexes capteur.`}</p>
+      <div class="lang-corner">${renderLangSwitch()}</div>
+      <span class="sr-eyebrow">${esc(won ? t('wonEyebrow') : t('lostEyebrow'))}</span>
+      <h1>${esc(won ? t('wonTitle') : t('lostTitle'))}</h1>
+      <p class="sr-lead small">${esc(won ? t('wonLead', { target: S.target }) : t('lostLead', { successes: S.successes, target: S.target }))}</p>
       <div class="end-rank">
-        <span>Rang</span><strong>${rank}</strong><em>${rankTitle}</em>
+        <span>${esc(t('rankLabel'))}</span><strong>${rank}</strong><em>${esc(rankTitle)}</em>
       </div>
       <div class="end-stats">
-        <div><span>Score</span><b>${S.score}</b></div>
-        <div><span>Observations</span><b>${S.successes}/${S.target}</b></div>
-        <div><span>Erreurs de capteur</span><b>${S.stats.errors}</b></div>
-        <div><span>Alertes expirées</span><b>${S.stats.missed}</b></div>
-        <div><span>Meilleure série</span><b>×${S.bestStreak}</b></div>
-        <div><span>Fiabilité</span><b>${S.reliability}%</b></div>
+        <div><span>${esc(t('score'))}</span><b>${S.score}</b></div>
+        <div><span>${esc(t('observations'))}</span><b>${S.successes}/${S.target}</b></div>
+        <div><span>${esc(t('statErrors'))}</span><b>${S.stats.errors}</b></div>
+        <div><span>${esc(t('statMissed'))}</span><b>${S.stats.missed}</b></div>
+        <div><span>${esc(t('statBest'))}</span><b>×${S.bestStreak}</b></div>
+        <div><span>${esc(t('reliability'))}</span><b>${S.reliability}%</b></div>
       </div>
       <div class="end-recap">
-        <span class="sr-eyebrow">Relevé de garde</span>
+        <span class="sr-eyebrow">${esc(t('watchLog'))}</span>
         <div class="recap-list">
           ${S.log.length ? S.log.map((l) => `<div class="recap-row ${l.ok ? 'ok' : 'miss'}">
             <span class="recap-mark">${l.ok ? '✓' : '✕'}</span>
             <div><b>${esc(l.title)}</b> ${l.sat ? `· <em>${esc(l.sat)}</em>` : ''}<p>${esc(l.fact)}</p></div>
-          </div>`).join('') : '<p class="muted">Aucune observation enregistrée.</p>'}
+          </div>`).join('') : `<p class="muted">${esc(t('noObs'))}</p>`}
         </div>
       </div>
       <div class="end-actions">
-        <button class="btn primary" data-ui="restart">Reprendre le service <span class="arrow">↻</span></button>
+        <button class="btn primary" data-ui="restart">${esc(t('replay'))} <span class="arrow">↻</span></button>
       </div>
     </div>
   </div>`;
 }
 
 function render() {
+  document.documentElement.lang = LANG;
+  document.title = t('indexTitle');
   if (S.phase === 'intro') app.innerHTML = renderIntro();
   else if (S.phase === 'won' || S.phase === 'lost') app.innerHTML = renderEnd();
   else app.innerHTML = renderPlaying();
@@ -548,6 +600,8 @@ app.addEventListener('click', (e) => {
       S = freshState(S.seed);
       startLoop();
       render();
+    } else if (what === 'lang-fr' || what === 'lang-en') {
+      setLang(what === 'lang-en' ? 'en' : 'fr');
     }
   }
 });
