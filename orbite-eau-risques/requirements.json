@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "C'est trop bien !! Fait en d'autres sur tous les sujets du programme\n\nFaire d'autres jeux ORBITE sur tous les sujets du programme ARSET : volet Eau & Risques",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Créer un nouveau jeu ORBITE consacré au volet Eau & Risques du programme ARSET, fondé sur ses transcripts.",
+      "source": "user",
+      "quote": "Faire d'autres jeux ORBITE sur tous les sujets du programme ARSET : volet Eau & Risques",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R2",
+      "text": "Le jeu couvre les ressources en eau et les catastrophes : lacs/réservoirs et altimétrie, budget hydrologique, sécheresse, cyclones, îlots de chaleur urbains, subsidence InSAR et glissements de terrain.",
+      "source": "user",
+      "quote": "Fait en d'autres sur tous les sujets du programme",
+      "check": { "kind": "visual" }
+    },
+    {
+      "id": "R3",
+      "text": "Chaque alerte se résout par des décisions interactives (calcul NDWI, lecture de cartes de risque, graphiques, choix de capteurs) avec correction expliquée et score de fiabilité.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 7,
+        "script": [
+          "begin", "start-mission", "band-green", "band-nir", "compute-ndvi", "feedback-continue",
+          "choose-lakes-altimetry", "feedback-continue", "choose-lakes-combine", "feedback-continue", "next-mission"
+        ],
+        "expect": "s.missionsDone[0] === true && s.missionIndex === 1 && s.phase === 'briefing'"
+      }
+    }
+  ]
+}

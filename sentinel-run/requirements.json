@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "Fait d'autres jeux differents sur ce meme theme\n\nFaire d'autres jeux différents sur le thème de l'observation de la Terre (NASA ARSET) : Sentinel Run, jeu d'affectation de satellites en temps réel",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Créer un jeu différent sur le thème de l'observation de la Terre (NASA ARSET) : un jeu d'arcade de tasking satellite en temps réel.",
+      "source": "user",
+      "quote": "Faire d'autres jeux différents sur le thème de l'observation de la Terre (NASA ARSET) : Sentinel Run, jeu d'affectation de satellites en temps réel",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R2",
+      "text": "Le joueur sélectionne un satellite parmi une flotte aux capacités variées puis le tâche sur une alerte avant expiration ; les bonnes associations et les erreurs sont expliquées par des faits NASA ARSET.",
+      "source": "user",
+      "quote": "Fait d'autres jeux differents sur ce meme theme",
+      "check": { "kind": "visual" }
+    },
+    {
+      "id": "R3",
+      "text": "Une garde se gagne avec 8 observations réussies ; erreurs de capteur et alertes expirées réduisent la fiabilité jusqu'à la défaite.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 7,
+        "script": ["begin", "wait"],
+        "expect": "s.phase === 'playing' && s.alerts.length >= 1 && s.target === 8"
+      }
+    }
+  ]
+}

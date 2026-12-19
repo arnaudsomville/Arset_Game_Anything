@@ -1,0 +1,7 @@
+# Build local et dépendances
+_site/
+node_modules/
+.ga-tmp/
+qa/
+.DS_Store
+*.tmp.mjs

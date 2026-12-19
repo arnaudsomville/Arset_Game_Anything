@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "goal": "Choisir le capteur et lire le signal satellite adaptés à chaque alerte d'observation de la Terre.",
+  "player": "Grand public curieux ou étudiant en télédétection, débutant en observation de la Terre.",
+  "rules": [
+    {
+      "id": "K1",
+      "statement": "Le choix du capteur dépend de la résolution spatiale, de la résolution temporelle, du type de rayons (optique/radar) et de l'échelle de la cible : MODIS = quotidien 250 m–1 km, Landsat 8 = 30 m et 16 jours, SAR = jour/nuit à travers les nuages.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les résolutions sont celles citées dans les transcripts ARSET ; les missions secondaires comparées (PACE, HICO, VIIRS) sont mentionnées mais pas jouées.",
+      "misconception": "Prendre le capteur le plus fréquent (MODIS) même quand la cible est trop petite, ou le plus fin (Landsat) quand il faut une revisite quotidienne.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/self-paced/01-fundamentals-of-remote-sensing/satellites-sensors-data-and-tools-for-land-management-and-wildfire-applications.md (MODIS/VIIRS vs Landsat) et water-resources/water-quality/03-introduction-to-remote-sensing-of-harmful-algal-blooms/platforms-and-sensors-for-ocean-observations-data-access-processing-tools-part-2-4.md (Landsat 8 30 m / 16 jours, bande côtière)"
+    },
+    {
+      "id": "K2",
+      "statement": "NDVI = (NIR − Rouge) / (NIR + Rouge), compris entre −1 et 1 ; une valeur élevée indique une végétation saine et dense. Sur Landsat 8, rouge = bande 4, NIR = bande 5 ; Sentinel-2 : bandes 4 et 8. Une anomalie négative par rapport à la moyenne saisonnière révèle un stress hydrique.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "exact",
+      "boundaryNote": "Formule exacte du NDVI. Les valeurs de réflectance du pixel joué sont synthétiques et l'anomalie est celle du cas d'école (0,21 − 0,55 = −0,34).",
+      "misconception": "Croire que le NDVI est borné à [0 ; 1], ou interpréter une valeur basse sans la comparer à la moyenne de la saison.",
+      "dependsOn": ["K3"],
+      "source": "Arset_program resources/notes/transcripts/ecological-conservation/spectral-indices/02-spectral-indices-for-land-and-aquatic-applications/spectral-indices-for-land-and-aquatic-applications-part-1-3.md (formule NDVI, bandes Landsat/Sentinel-2, anomalies)"
+    },
+    {
+      "id": "K3",
+      "statement": "Chaque surface a une signature spectrale : l'eau est très sombre, la végétation saine a un rouge faible et un NIR très élevé, le sol sec augmente progressivement vers le NIR et le SWIR, une zone brûlée perd son NIR.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Signatures idéalisées en 5 bandes (bleu, vert, rouge, NIR, SWIR) à partir des exemples des transcripts ARSET.",
+      "misconception": "Classer un pixel sur sa seule bande visible ou confondre sol sec et zone brûlée sans regarder le NIR.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/ecological-conservation/spectral-indices/02-spectral-indices-for-land-and-aquatic-applications/spectral-indices-for-land-and-aquatic-applications-part-1-3.md (signatures végétation/sol/eau, spectre du SWIR) et self-paced/01-fundamentals-of-remote-sensing/satellites-sensors-data-and-tools-for-land-management-and-wildfire-applications.md (Land-cover mapping)"
+    },
+    {
+      "id": "K4",
+      "statement": "En radar SAR, l'eau calme est sombre (réflexion spéculaire), la végétation inondée est très brillante (double rebond eau/tronc). La bande L (~23 cm) pénètre mieux la canopée dense que C (~5 cm) ou X (~3 cm) ; le radar voit à travers les nuages et la nuit.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "L'image radar 7 × 5 est un modèle de rétrodiffusion ; les nuances de polarisation et de biomasse sont résumées.",
+      "misconception": "Choisir une image optique malgré les nuages, ou conclure qu'un pixel brillant est toujours une forêt inondée sans vérifier le contexte urbain.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/disasters/sar/05-sar-for-disasters-and-hydrological-applications/sar-for-flood-mapping-session-2-4.md (spéculaire, double rebond, bandes X/C/L, zones urbaines)"
+    },
+    {
+      "id": "K5",
+      "statement": "Le phytoplancton/chlorophylle-a réfléchit relativement plus dans le vert (~550 nm) et l'eau reste sombre ; le CDOM absorbe fortement et assombrit l'eau ; les sédiments donnent une eau plus claire. Une alerte bloom robuste compare la chlorophylle-a à la moyenne des 2–3 derniers mois et se valide in situ.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les spectres sont idéalisés ; la toxicité réelle et les algorithmes de correction atmosphérique ne sont pas simulés.",
+      "misconception": "Déclarer un bloom sur une seule image ou d'après la seule température de surface, ou confondre le pic vert avec des sédiments.",
+      "dependsOn": ["K1"],
+      "source": "Arset_program resources/notes/transcripts/self-paced/01-fundamentals-of-remote-sensing/fundamentals-of-aquatic-remote-sensing.md (CDOM, sédiments, chlorophylle ~550 nm, niveaux de traitement) et water-resources/water-quality/03-introduction-to-remote-sensing-of-harmful-algal-blooms/platforms-and-sensors-for-ocean-observations-data-access-processing-tools-part-2-4.md (anomalie de chlorophylle 2–3 mois, validation in situ, Landsat/MODIS)"
+    },
+    {
+      "id": "K6",
+      "statement": "Les feux actifs sont détectés par les anomalies thermiques infrarouge moyen de MODIS/VIIRS, diffusées en quasi temps réel par FIRMS ; la zone brûlée est cartographiée par le produit MODIS Burned Area (MCD64, grille 500 m, détection de changement quotidienne).",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Le jeu résume les produits à leurs caractéristiques principales citées dans les transcripts ; les noms exacts de produits et la résolution VIIRS 375 m sont ceux des notes.",
+      "misconception": "Utiliser une image optique Landsat pour une alerte feu immédiate malgré les nuages et la revisite de 16 jours, ou dater un brûlage avec un seul NDVI.",
+      "dependsOn": ["K1", "K3"],
+      "source": "Arset_program resources/notes/transcripts/wildland-fire/01-introduction-to-nasa-earth-observations-and-tools-for-wildfire-monitoring-and-management/introduction-to-satellite-based-active-fire-detection-using-firms-part-1-3.md et self-paced/01-fundamentals-of-remote-sensing/satellites-sensors-data-and-tools-for-land-management-and-wildfire-applications.md (MODIS thermal anomalies, FIRMS, MCD64)"
+    },
+    {
+      "id": "K7",
+      "statement": "L'évaluation d'un modèle de classification ne se résume pas à l'accuracy : il faut regarder précision, rappel, F1 et matrice de confusion, vérifier la représentativité des labels et le transfert spatial/saisonnier sur des zones et dates indépendantes.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les métriques citées (précision 96 %, rappel 58 %, accuracy 92 %, split 80/20) sont des exemples pédagogiques cohérents avec les transcripts.",
+      "misconception": "Publier dès que l'accuracy globale est élevée, supprimer une classe difficile ou entraîner sur le jeu de test.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/skill-building/01-fundamentals-of-machine-learning-for-earth-science/training-data-and-land-cover-classification-example-part-2-3.md (précision, rappel, F1, matrice de confusion, split 80/20, transfert spatial/saisonnier) et model-tuning-parameter-optimization-additional-machine-learning-algorithms-part-3-3.md"
+    }
+  ]
+}

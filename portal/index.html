@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__SITE_TITLE__</title>
+  <meta name="description" content="__SITE_DESC__">
+  <meta name="theme-color" content="#050b16">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+  <div class="p-bg" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="grid"></span>
+  </div>
+
+  <header class="p-header">
+    <a class="p-brand" href="./" aria-label="Accueil">
+      <span class="p-logo" aria-hidden="true"><i></i></span>
+      <span class="p-brand-text"><b>__BRAND__</b><small>__LAUNCHER__</small></span>
+    </a>
+    <nav class="p-nav" aria-label="Liens">
+      <a id="repo-link-top" class="p-nav-link" target="_blank" rel="noopener"></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="p-hero">
+      <span class="p-eyebrow"><i class="live-dot"></i> __EYEBROW__</span>
+      <h1>__TITLE__ <em>__TITLE_ACCENT__</em></h1>
+      <p class="p-lead">__DESCRIPTION__</p>
+      <div class="p-stats" aria-label="Chiffres">
+        <div class="p-stat"><b id="stat-games">—</b><span>jeux prêts à jouer</span></div>
+        <div class="p-stat"><b id="stat-series">—</b><span>formats de jeu</span></div>
+        <div class="p-stat"><b>100 %</b><span>fondé sur NASA ARSET</span></div>
+      </div>
+    </section>
+
+    <section class="p-toolbar" aria-label="Filtres">
+      <div class="p-filters" id="filters" role="group" aria-label="Filtrer par format"></div>
+      <label class="p-search">
+        <span class="sr-only">Rechercher un jeu</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 1 4.7 13.3l4.2 4.2-1.4 1.4-4.2-4.2A7.5 7.5 0 0 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" fill="currentColor"/></svg>
+        <input id="search" type="search" placeholder="Rechercher : radar, NDVI, climat, stratégie…" autocomplete="off">
+      </label>
+    </section>
+
+    <div id="games" class="p-games" aria-live="polite"></div>
+
+    <noscript>
+      <div class="p-noscript">
+        <p>JavaScript est désactivé : voici les liens directs vers les jeux.</p>
+        <ul>__NOSCRIPT_LINKS__</ul>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="p-footer">
+    <div>
+      <b>__BRAND__ <span>· __LAUNCHER__</span></b>
+      <p id="source-note"></p>
+    </div>
+    <div class="p-footer-right">
+      <p>Dernier build : <time id="build-date">__BUILD_DATE__</time></p>
+      <p class="p-footer-links"><a id="repo-link-bottom" target="_blank" rel="noopener"></a></p>
+    </div>
+  </footer>
+
+  <div id="player" class="player" hidden>
+    <div class="player-panel" role="dialog" aria-modal="true" aria-labelledby="player-name">
+      <div class="player-bar">
+        <div class="player-title">
+          <span class="player-cat" id="player-cat"></span>
+          <b id="player-name"></b>
+        </div>
+        <div class="player-actions">
+          <a id="player-open" class="player-link" target="_blank" rel="noopener">Ouvrir dans un onglet <span aria-hidden="true">↗</span></a>
+          <button id="player-close" class="player-close" type="button" aria-label="Fermer le jeu">✕</button>
+        </div>
+      </div>
+      <iframe id="player-frame" title="Jeu en cours" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    window.__GAMES__ = __GAMES_JSON__;
+    window.__SITE__ = __SITE_JSON__;
+    window.__BUILD__ = "__BUILD_DATE__";
+  </script>
+  <script src="portal.js" defer></script>
+</body>
+</html>

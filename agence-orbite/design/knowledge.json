@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "goal": "Choisir la mission et la capacité d'observation adaptées à chaque crise, sous contrainte de budget.",
+  "player": "Grand public curieux ou étudiant, débutant en télédétection, en situation de gestion de portefeuille.",
+  "rules": [
+    {
+      "id": "K1",
+      "statement": "À chaque crise correspond une capacité d'observation précise : radar SAR pour l'eau sous les nuages et l'InSAR ; thermique quotidien pour les feux actifs ; optique 30 m + bande côtière pour une petite baie ou une archive ; humidité du sol micro-ondes pour la sécheresse agricole ; lidar 3D pour la hauteur/biomasse forestière ; imageur spectral pour un panache de méthane ; altimétrie pour le niveau d'un réservoir ; pluie demi-horaire pour un cyclone.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les coûts, crédits et la confiance sont des paramètres de jeu ; les capacités et explications viennent des transcripts ARSET.",
+      "misconception": "Prendre l'optique fine pour voir sous les nuages, le quotidien grossier pour une baie de 2 km, l'AOD pour un panache de méthane ou le NDVI seul pour la biomasse.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/self-paced/01-fundamentals-of-remote-sensing/ (MODIS, Landsat, SAR), wildland-fire/ (FIRMS), water-resources/ (HAB, lacs/altimétrie), disasters/sar/ (InSAR, crues), climate/02-methane (EMIT), agriculture/01 (SMAP, Sentinel-2), ecological-conservation/ (GEDI)"
+    }
+  ]
+}

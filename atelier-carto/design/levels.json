@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "beats": [
+    { "id": "coast", "kind": "teach", "intendedDifficulty": 1, "rules": ["K1"], "newConcepts": ["NDVI", "NDWI"], "goal": "Classer eau, forêt et sol nu sur le littoral." },
+    { "id": "fire", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["NIR effondré", "SWIR"], "goal": "Classer eau, forêt, brûlis et sol nu après l'incendie." },
+    { "id": "flood", "kind": "practise", "intendedDifficulty": 3, "rules": ["K1", "K2"], "newConcepts": ["couche radar", "double rebond"], "goal": "Utiliser le radar SAR pour séparer forêt, forêt inondée et eau libre." },
+    { "id": "heat", "kind": "test", "intendedDifficulty": 2, "rules": ["K1", "K3"], "newConcepts": ["LST", "îlot de chaleur"], "goal": "Classer cœur urbain chaud, banlieue et parc frais via thermique et NDVI." }
+  ]
+}

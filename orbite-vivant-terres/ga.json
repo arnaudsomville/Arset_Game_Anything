@@ -1,0 +1,21 @@
+{
+  "id": "orbite-vivant-terres",
+  "title": "ORBITE — Vivant & Terres",
+  "subtitle": "Six alertes sur les terres et le vivant : cultures, stress hydrique, forêts GEDI, espèces envahissantes, eau douce, villes durables.",
+  "version": "0.1.0",
+  "engine": "plain",
+  "genre": "Observation de la Terre — enquête scientifique",
+  "entry": "game/index.html",
+  "domain": "earth-observation",
+  "knowledgeGoal": "Lire phénologie, évapotranspiration, profils lidar et signatures hyperspectrales pour éclairer six décisions Agriculture, Écologie et ODD.",
+  "minutes": 10,
+  "platforms": ["desktop", "phone"],
+  "orientation": "any",
+  "look": {
+    "style": "console orbitale",
+    "dimension": "2d",
+    "camera": "Interface fixe de salle de contrôle avec planète animée",
+    "palette": ["#040d16", "#081423", "#a3e635", "#fbbf24", "#34d399", "#c084fc", "#38bdf8", "#60a5fa", "#e8f1fb"],
+    "conceit": "land and living world mission console"
+  }
+}

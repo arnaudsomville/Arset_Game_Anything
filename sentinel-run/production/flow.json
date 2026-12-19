@@ -1,0 +1,23 @@
+{
+  "version": 7,
+  "creationMode": "native",
+  "request": "Faire d'autres jeux différents sur le thème de l'observation de la Terre (NASA ARSET) : Sentinel Run, jeu d'affectation de satellites en temps réel",
+  "lang": "en",
+  "created": "2026-12-18T21:39:30.923Z",
+  "timeline": [
+    {
+      "round": 1,
+      "stage": "create",
+      "reason": "ga.json is missing \"genre\"",
+      "at": "2026-12-18T21:39:30.925Z",
+      "elapsedMs": 2
+    },
+    {
+      "round": 1,
+      "stage": "verify",
+      "reason": "run ga verify <dir> (the full run, not --only)",
+      "at": "2026-12-18T22:00:20.404Z",
+      "elapsedMs": 1249479
+    }
+  ]
+}

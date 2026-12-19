@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "goal": "Classer des pixels satellite en interprétant des couches spectrales et des indices.",
+  "player": "Grand public curieux ou étudiant, débutant en télédétection.",
+  "rules": [
+    {
+      "id": "K1",
+      "statement": "NDVI = (NIR − Rouge)/(NIR + Rouge) : élevé pour la végétation saine, faible pour sol nu/eau. NDWI = (Vert − NIR)/(Vert + NIR) : positif sur l'eau libre. Une zone brûlée a un NIR effondré et un SWIR élevé ; le sol nu augmente vers le SWIR.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les valeurs de réflectance sont synthétiques et les scènes sont idéalisées, cohérentes avec les signatures des transcripts ARSET.",
+      "misconception": "Confondre eau et végétation sur la seule bande rouge, ou prendre un sol nu pour une zone brûlée sans regarder le NIR.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/ecological-conservation/spectral-indices/02-spectral-indices-for-land-and-aquatic-applications/spectral-indices-for-land-and-aquatic-applications-part-1-3.md et self-paced/01-fundamentals-of-remote-sensing/satellites-sensors-data-and-tools-for-land-management-and-wildfire-applications.md"
+    },
+    {
+      "id": "K2",
+      "statement": "En radar SAR, l'eau libre calme est sombre (réflexion spéculaire) et la forêt inondée très brillante (double rebond eau/tronc) ; la forêt non inondée a un retour intermédiaire. L'optique seule ne sépare pas toujours forêt et forêt inondée.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "La couche radar de la scène est idéalisée en trois niveaux ; polarisation et biomasse ne sont pas simulées.",
+      "misconception": "Classer la forêt inondée comme forêt sur la seule signature optique, ou croire que le radar voit l'eau libre brillante.",
+      "dependsOn": ["K1"],
+      "source": "Arset_program resources/notes/transcripts/disasters/sar/05-sar-for-disasters-and-hydrological-applications/sar-for-flood-mapping-session-2-4.md"
+    },
+    {
+      "id": "K3",
+      "statement": "La thermographie (bande 10 Landsat, ECOSTRESS, MODIS) mesure la température de surface (LST) : les surfaces minéralisées urbaines sont chaudes, la végétation et l'eau fraîches. LST et NDVI se complètent pour lire l'îlot de chaleur urbain.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "La carte LST est schématique en trois niveaux ; elle ne remplace pas une mesure de température de l'air.",
+      "misconception": "Utiliser le NDVI seul comme mesure de chaleur, ou croire qu'un parc urbain est aussi chaud que le béton.",
+      "dependsOn": ["K1"],
+      "source": "Arset_program resources/notes/transcripts/disasters/urban-heat-islands/03-satellite-remote-sensing-for-measuring-urban-heat-islands-and-constructing-heat-vulnerabil/land-surface-temperature-based-surface-urban-heat-island-mapping-part-1-4.md"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "goal": "Choisir les capteurs et méthodes d'observation de l'eau et des aléas, de la hauteur d'un lac à la carte de vulnérabilité urbaine.",
+  "player": "Grand public curieux ou étudiant en télédétection, débutant en hydrologie et gestion des risques.",
+  "rules": [
+    {
+      "id": "K1",
+      "statement": "L'étendue d'un lac ou réservoir se cartographie par imagerie optique (Landsat, Sentinel-2, JRC Global Surface Water) et le niveau par altimétrie radar (Jason-2/3, Sentinel-3/6, SWOT) ; le NDWI = (Vert − NIR)/(Vert + NIR) isole l'eau libre ; surface + niveau + bathymétrie donnent le volume.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Le pixel NDWI est synthétique ; les missions altimétriques et la bathymétrie sont résumées.",
+      "misconception": "Confondre imagerie d'étendue et mesure de hauteur, ou conclure au volume à partir de la seule surface.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/water-resources/hydrography/01-mapping-and-monitoring-lakes-and-reservoirs-with-satellite-observations/mapping-and-monitoring-lakes-and-reservoirs-with-satellite-observations-part-1-3.md et part-2-3.md ; hydrography/03-nasa-satellite-laser-altimetry-for-coastal-and-near-shore-bathymetry/nasa-atl24-bathymetric-data-for-coastal-and-near-shore-applications-part-1-2.md"
+    },
+    {
+      "id": "K2",
+      "statement": "Bilan hydrologique d'un bassin : P = ET + Q + ΔS (précipitations = évapotranspiration + écoulement + variation du stockage). ALEXI estime l'ET à partir de la température de surface (balance d'énergie à deux sources) ; GRACE/GRACE-FO fournit l'anomalie de stockage total d'eau ; SMAP mesure l'humidité du sol de surface/racinaire.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les courbes de flux sont schématiques ; les incertitudes des produits ne sont pas modélisées.",
+      "misconception": "Réduire le bilan à l'écoulement du fleuve ou ignorer l'évapotranspiration et le stockage.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/water-resources/hydrology/05-using-earth-observations-to-monitor-water-budgets-for-river-basin-management/applications-of-remote-sensing-for-river-basin-monitoring-nile-basin-session-2-4.md et agriculture/01-satellite-remote-sensing-for-agricultural-applications/evapotranspiration-evaporative-stress-index-for-agricultural-applications-part-4-4.md"
+    },
+    {
+      "id": "K3",
+      "statement": "Sécheresse météorologique (déficit de pluie), agricole (déficit d'eau du sol et stress des cultures) et hydrologique (déficit durable des réservoirs, lacs et nappes, souvent > 6 mois). Les indicateurs combinent pluie, NDVI, humidité du sol et stockage (GRACE) ; NEX-GDDP-CMIP6 fournit des projections climatiques désagrégées.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les définitions suivent le cours ARSET ; les seuils opérationnels varient selon les pays.",
+      "misconception": "Utiliser un seul indicateur (pluie ou NDVI) ou croire qu'une image unique permet une projection climatique.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/water-resources/hydrology/12-drought-monitoring-prediction-and-projection-using-nasa-earth-system-data/remote-sensing-based-drought-monitoring-session-1-2.md et hydrology/11-assessing-extreme-weather-statistics-using-nasa-earth-exchange-global-daily-downscaled-pro/nex-gddp-cmip6-overview-data-access-and-application-using-google-earth-engine-part-1-2.md"
+    },
+    {
+      "id": "K4",
+      "statement": "Les cyclones tropicaux sont classés par leurs vents soutenus (tempête tropicale ~63–117 km/h, ouragan/typhon ≥ 119 km/h, catégorie 1 : 119–153 km/h, catégorie 5 : > 250 km/h). Le suivi combine GPM IMERG demi-horaire, MODIS/VIIRS, GEOS-5 et GDACS ; les dangers incluent vents, pluies/inondations, marée de tempête et glissements.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Seuils de vent simplifiés tels que cités dans le transcript ; les catégories exactes suivent l'échelle Saffir-Simpson.",
+      "misconception": "Utiliser un capteur à revisite de 16 jours pendant l'urgence, ou ignorer la marée de tempête et le suivi post-événement.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/disasters/other/04-monitoring-tropical-storms-for-emergency-preparedness/an-overview-of-tropical-storms-and-their-impacts-session-1-2.md et monitoring-conditions-during-and-after-tropical-storms-session-2-2.md"
+    },
+    {
+      "id": "K5",
+      "statement": "La télédétection thermique (bande 10 Landsat, ECOSTRESS, MODIS) mesure la température de surface (LST), distincte de la température de l'air. Les surfaces minérales chauffent, la végétation et l'eau rafraîchissent. Un indice de vulnérabilité à la chaleur (HVI) combine exposition (LST, population) et vulnérabilité socio-économique, souvent par z-scores.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les motifs de LST et scores HVI sont illustratifs ; aucune donnée de recensement réelle n'est utilisée.",
+      "misconception": "Confondre LST et température de l'air, ou classer les quartiers sur la seule LST sans données socio-économiques.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/disasters/urban-heat-islands/03-satellite-remote-sensing-for-measuring-urban-heat-islands-and-constructing-heat-vulnerabil/land-surface-temperature-based-surface-urban-heat-island-mapping-part-1-4.md et integrating-socioeconomic-data-with-satellite-imagery-for-constructing-hvis-part-3-4.md"
+    },
+    {
+      "id": "K6",
+      "statement": "L'InSAR mesure le déplacement du sol par la différence de phase entre images radar (Sentinel-1, ALOS-2). La phase est enroulée modulo 2π ; une série temporelle cohérente permet de suivre l'affaissement lié au pompage des nappes (souvent plusieurs cm/an) et d'estimer une vitesse fiable.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "La carte de déplacement est schématique ; le déroulement de phase et la correction atmosphérique ne sont pas simulés.",
+      "misconception": "Croire qu'une image optique ou un NDVI mesure l'affaissement, ou qu'une seule paire interférométrique donne un déplacement absolu.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/disasters/sar/03-sar-for-detecting-and-monitoring-floods-sea-ice-and-subsidence-from-groundwater-extraction/measuring-surface-subsidence-due-to-groundwater-extraction-with-insar-part-2-3.md"
+    },
+    {
+      "id": "K7",
+      "statement": "Cartographier un glissement de terrain suppose des images avant/après l'événement déclencheur, à résolution adaptée ; le SAR complète l'optique sous les nuages. La susceptibilité combine pente (DEM), pluie, géologie et occupation des sols, avec des inventaires automatisés contrôlés.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les facteurs sont présentés qualitativement ; aucun modèle de susceptibilité n'est calculé.",
+      "misconception": "Utiliser une seule image après l'événement ou une image annuelle basse résolution, ou attendre une éclaircie au lieu d'utiliser le SAR.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/disasters/landslides/01-landslide-monitoring-and-risk-assessment-using-nasa-earth-system-data/mapping-landslide-occurrence-using-earth-observations-part-2-3.md et remote-sensing-for-landslide-science-and-disaster-planning-part-1-3.md"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "beats": [
+    { "id": "lakes-b1", "kind": "teach", "intendedDifficulty": 1, "rules": ["K1"], "newConcepts": ["NDWI", "eau libre"], "goal": "Choisir Vert et NIR puis calculer le NDWI." },
+    { "id": "lakes-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["altimétrie radar"], "goal": "Choisir l'altimétrie pour la hauteur d'eau." },
+    { "id": "lakes-b3", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["étendue + niveau + bathymétrie"], "goal": "Combiner les données pour estimer le volume." },
+    { "id": "budget-b1", "kind": "teach", "intendedDifficulty": 2, "rules": ["K2"], "newConcepts": ["P = ET + Q + ΔS"], "goal": "Compléter l'équation du bilan hydrologique." },
+    { "id": "budget-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K2"], "newConcepts": ["ALEXI", "ET dominante"], "goal": "Interpréter les flux mensuels du Nil." },
+    { "id": "budget-b3", "kind": "practise", "intendedDifficulty": 2, "rules": ["K2"], "newConcepts": ["GRACE/GRACE-FO"], "goal": "Choisir GRACE pour le stockage total d'eau." },
+    { "id": "drought-b1", "kind": "teach", "intendedDifficulty": 2, "rules": ["K3"], "newConcepts": ["sécheresse hydrologique"], "goal": "Distinguer les types de sécheresse." },
+    { "id": "drought-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K3"], "newConcepts": ["indicateurs multiples"], "goal": "Combiner pluie, NDVI, humidité du sol et GRACE." },
+    { "id": "drought-b3", "kind": "test", "intendedDifficulty": 3, "rules": ["K3"], "newConcepts": ["NEX-GDDP-CMIP6"], "goal": "Choisir les projections désagrégées multi-scénarios." },
+    { "id": "cyclone-b1", "kind": "teach", "intendedDifficulty": 1, "rules": ["K4"], "newConcepts": ["échelle Saffir-Simpson"], "goal": "Classer un cyclone à 125 km/h en catégorie 1." },
+    { "id": "cyclone-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K4"], "newConcepts": ["GPM IMERG demi-horaire"], "goal": "Combiner IMERG, MODIS/VIIRS et GEOS-5." },
+    { "id": "cyclone-b3", "kind": "practise", "intendedDifficulty": 2, "rules": ["K4"], "newConcepts": ["suivi post-événement optique + SAR"], "goal": "Cartographier inondations et dégâts après le passage." },
+    { "id": "heat-b1", "kind": "teach", "intendedDifficulty": 1, "rules": ["K5"], "newConcepts": ["LST vs température de l'air"], "goal": "Identifier la température de surface mesurée par thermographie." },
+    { "id": "heat-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K5"], "newConcepts": ["îlot de chaleur de surface"], "goal": "Cliquer une zone chaude puis un parc frais." },
+    { "id": "heat-b3", "kind": "test", "intendedDifficulty": 3, "rules": ["K5"], "newConcepts": ["HVI", "z-scores"], "goal": "Construire un indice de vulnérabilité à la chaleur." },
+    { "id": "sub-b1", "kind": "teach", "intendedDifficulty": 2, "rules": ["K6"], "newConcepts": ["InSAR", "interférogramme"], "goal": "Choisir l'InSAR pour mesurer l'affaissement." },
+    { "id": "sub-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K6"], "newConcepts": ["carte de déplacement"], "goal": "Cliquer une zone d'affaissement puis une zone stable." },
+    { "id": "sub-b3", "kind": "test", "intendedDifficulty": 3, "rules": ["K6"], "newConcepts": ["ambiguïté 2π", "séries temporelles"], "goal": "Justifier une série temporelle d'interférogrammes." },
+    { "id": "land-b1", "kind": "teach", "intendedDifficulty": 1, "rules": ["K7"], "newConcepts": ["images avant/après"], "goal": "Choisir des images encadrant l'événement déclencheur." },
+    { "id": "land-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K7"], "newConcepts": ["pente, pluie, géologie"], "goal": "Combiner les facteurs de susceptibilité." },
+    { "id": "land-b3", "kind": "test", "intendedDifficulty": 3, "rules": ["K7"], "newConcepts": ["SAR sous les nuages", "inventaire automatisé"], "goal": "Cartographier malgré les nuages et prioriser les secours." }
+  ]
+}

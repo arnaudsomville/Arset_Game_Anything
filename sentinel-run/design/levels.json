@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "beats": [
+    { "id": "fire", "kind": "teach", "intendedDifficulty": 1, "rules": ["K1"], "newConcepts": ["MODIS", "anomalies thermiques"], "goal": "Tâcher MODIS sur les points chauds actifs." },
+    { "id": "flood", "kind": "teach", "intendedDifficulty": 1, "rules": ["K1"], "newConcepts": ["SAR", "nuages"], "goal": "Tâcher Sentinel-1 sur une crue sous les nuages." },
+    { "id": "lake", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["altimétrie"], "goal": "Tâcher l'altimétrie sur le niveau d'un réservoir." },
+    { "id": "bloom", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["30 m", "bande côtière"], "goal": "Tâcher Landsat 8 sur un bloom dans une baie de 2 km." },
+    { "id": "heat", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["LST"], "goal": "Tâcher Landsat 8 sur l'îlot de chaleur urbain." },
+    { "id": "crop", "kind": "practise", "intendedDifficulty": 1, "rules": ["K1"], "newConcepts": ["Sentinel-2 10 m"], "goal": "Tâcher Sentinel-2 sur le suivi fin des cultures." },
+    { "id": "soil", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["SMAP micro-ondes"], "goal": "Tâcher SMAP sur l'humidité du sol." },
+    { "id": "forest", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["GEDI lidar"], "goal": "Tâcher GEDI sur la biomasse 3D." },
+    { "id": "methane", "kind": "practise", "intendedDifficulty": 3, "rules": ["K1"], "newConcepts": ["EMIT imageur spectral"], "goal": "Tâcher EMIT sur une fuite de méthane." },
+    { "id": "cyclone", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["GPM IMERG"], "goal": "Tâcher GPM IMERG sur la pluie d'un cyclone." },
+    { "id": "aerosols", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["AOD quotidienne"], "goal": "Tâcher MODIS sur la brume d'aérosols." },
+    { "id": "subsidence", "kind": "test", "intendedDifficulty": 3, "rules": ["K1"], "newConcepts": ["InSAR"], "goal": "Tâcher Sentinel-1 sur la subsidence urbaine." }
+  ]
+}

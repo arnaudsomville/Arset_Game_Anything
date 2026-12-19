@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "goal": "Associer chaque alerte d'observation de la Terre au bon type de capteur spatial.",
+  "player": "Grand public curieux ou étudiant, débutant en télédétection, en situation de temps réel.",
+  "rules": [
+    {
+      "id": "K1",
+      "statement": "Chaque capteur a des capacités propres : MODIS = quotidien, thermique/feux et AOD ; Sentinel-1 = radar à travers nuages/nuit, eau et InSAR ; Landsat 8 = 30 m, bande côtière et thermique LST ; Sentinel-2 = 10 m végétation ; GPM IMERG = pluie 30 min ; SMAP = humidité du sol micro-ondes ; GEDI = lidar 3D ; EMIT = imageur spectral méthane ; altimétrie = hauteur d'eau.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les missions sont stylisées en 9 capteurs ; les seuils et résolutions suivent les transcripts ARSET.",
+      "misconception": "Choisir un capteur optique fin sous les nuages, un capteur quotidien grossier pour une petite baie, ou confondre AOD et méthane.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/self-paced/01-fundamentals-of-remote-sensing/ (MODIS, Landsat, SAR), wildland-fire/ (FIRMS, MODIS thermal), water-resources/ (HAB, lacs/altimétrie), disasters/sar/ (InSAR), climate/02-methane (EMIT), agriculture/01 (SMAP, Sentinel-2), ecological-conservation/ (GEDI)"
+    }
+  ]
+}

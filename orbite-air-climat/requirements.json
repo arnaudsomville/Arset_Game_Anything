@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "C'est trop bien !! Fait en d'autres sur tous les sujets du programme\n\nFaire d'autres jeux ORBITE sur tous les sujets du programme ARSET : volet Air & Climat",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Créer un nouveau jeu ORBITE consacré au volet Air & Climat du programme ARSET, fondé sur ses transcripts.",
+      "source": "user",
+      "quote": "Faire d'autres jeux ORBITE sur tous les sujets du programme ARSET : volet Air & Climat",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R2",
+      "text": "Le jeu couvre la qualité de l'air et le climat : NO2/TROPOMI, AOD/AERONET, méthane/EMIT, CO2 OCO-2/3 et budgets, santé climatique et carbone bleu.",
+      "source": "user",
+      "quote": "Fait en d'autres sur tous les sujets du programme",
+      "check": { "kind": "visual" }
+    },
+    {
+      "id": "R3",
+      "text": "Chaque alerte se résout par des décisions interactives (choix de capteur, lecture de panache, spectres, graphiques) avec correction expliquée et score de fiabilité.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 7,
+        "script": [
+          "begin", "start-mission", "choose-no2-tropomi", "feedback-continue",
+          "radar-10", "radar-0", "feedback-continue", "choose-no2-geo", "feedback-continue", "next-mission"
+        ],
+        "expect": "s.missionsDone[0] === true && s.missionIndex === 1 && s.phase === 'briefing'"
+      }
+    }
+  ]
+}

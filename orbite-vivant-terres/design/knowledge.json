@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "goal": "Choisir et interpréter les observations de la Terre pour suivre les cultures, les forêts, la biodiversité, l'eau douce et les villes durables.",
+  "player": "Grand public curieux ou étudiant en télédétection, débutant en agriculture, écologie et suivi des ODD.",
+  "rules": [
+    {
+      "id": "K1",
+      "statement": "Les cultures se distinguent par leur phénologie (séries temporelles) ; Sentinel-1 SAR voit à travers les nuages et complète Sentinel-2/Landsat optique. Random Forest et SVM sont supervisés : labels de qualité, validation indépendante et réentraînement pour un autre site/année sont nécessaires.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les courbes de phénologie sont schématiques ; les performances réelles des classifieurs ne sont pas simulées.",
+      "misconception": "Utiliser une seule image optique ou un seul jour malgré les nuages, ou valider sur les données d'entraînement.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/agriculture/02-agricultural-crop-classification-with-sar-and-optical-remote-sensing/operational-crop-classification-roadmap-using-optical-and-sar-imagery-2-part-4-5.md et agriculture/04-crop-mapping-using-synthetic-aperture-radar-sar-and-optical-remote-sensing/"
+    },
+    {
+      "id": "K2",
+      "statement": "L'évapotranspiration (ET = évaporation du sol + transpiration des plantes) est estimée par bilan d'énergie (ALEXI, deux sources) à partir de la température de surface thermique. L'evaporative stress index (ESI) compare l'ET réelle à une référence ; un ESI négatif révèle un stress hydrique.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les valeurs d'ESI des parcelles sont synthétiques et cohérentes avec le cours ARSET.",
+      "misconception": "Confondre ET et pluie, utiliser le NDVI seul, ou interpréter un ESI négatif comme un bon état.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/agriculture/01-satellite-remote-sensing-for-agricultural-applications/evapotranspiration-evaporative-stress-index-for-agricultural-applications-part-4-4.md"
+    },
+    {
+      "id": "K3",
+      "statement": "SMAP est un radiomètre micro-ondes mesurant l'humidité du sol de jour comme de nuit et à travers les nuages, avec une résolution de 9–36 km, une revisite d'environ 3 jours et des passages vers 6 h / 18 h locales.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Caractéristiques citées dans le transcript ; la résolution dépend du produit (actif/passif, 9 ou 36 km).",
+      "misconception": "Attendre de l'optique une mesure directe de l'humidité du sol à travers les nuages, ou surestimer la représentativité des stations ponctuelles.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/agriculture/01-satellite-remote-sensing-for-agricultural-applications/soil-moisture-for-agricultural-applications-part-2-4.md"
+    },
+    {
+      "id": "K4",
+      "statement": "GEDI est un lidar à forme d'onde sur l'ISS (laser proche infrarouge ~1064 nm) qui mesure le profil sol-canopée, la hauteur et la structure verticale de la forêt pour estimer la biomasse. Il échantillonne le long de pistes (empreintes ~25 m) et se combine avec l'optique/SAR (ex. OB1) ; ICESat-2 est un lidar photon-counting vert (532 nm).",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Le profil lidar est schématique ; les produits GEDI et l'API OB1 ne sont pas interrogés en direct.",
+      "misconception": "Confondre NDVI et structure verticale, lire la hauteur au maximum de l'axe, ou croire que GEDI est une couverture continue pixel par pixel.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/ecological-conservation/biodiversity-ecosystems/12-spaceborne-lidar-for-monitoring-vegetation-structure-and-biomass-using-gedi/introduction-to-full-waveform-lidar-part-1-2.md et introduction-to-the-gedi-mission-and-its-derived-products-part-2-2.md"
+    },
+    {
+      "id": "K5",
+      "statement": "Un capteur hyperspectral mesure des centaines de bandes étroites et contiguës, ce qui révèle pigments et différences fines entre espèces (ex. graminée envahissante vs native) ; l'agrégation en bandes multispectrales peut perdre ce contraste. Les capteurs satellites hyperspectraux sont rares (Hyperion, HICO, PACE, EMIT, PRISMA) ; aéroporté et drones complètent.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les spectres joués ne montrent que 5 bandes, plus grossières que l'hyperspectral réel, pour rester lisibles.",
+      "misconception": "Croire que la résolution spatiale remplace la résolution spectrale, ou qu'un satellite hyperspectral mondial quotidien gratuit existe.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/self-paced/04-hyperspectral-data-for-land-and-coastal-systems-self-paced/overview-of-hyperspectral-data-part-1-3.md ; hyperspectral-data-for-land-management-part-2-3.md ; ecological-conservation/biodiversity-ecosystems/02-invasive-species-monitoring-with-remote-sensing/mapping-invasive-grassland-plant-species-with-hyperspectral-remote-sensing-part-3-3.md"
+    },
+    {
+      "id": "K6",
+      "statement": "Le Freshwater Health Index (FHI) évalue un bassin selon trois composantes — vitalité écosystémique, services écosystémiques et gouvernance — en combinant indicateurs satellites, données locales et parties prenantes. Le Riverscape Analysis Project (RAP) éclaire la vulnérabilité des espèces et la connectivité des habitats.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Le cadre FHI est résumé ; l'évaluation participative n'est pas simulée.",
+      "misconception": "Réduire le FHI à la qualité de l'eau ou aux seuls satellites, ou ignorer choix de gouvernance et compromis des barrages.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/ecological-conservation/biodiversity-ecosystems/16-remote-sensing-for-freshwater-habitats/overview-of-the-freshwater-health-index-fhi-part-3-3.md et overview-of-the-riverscape-analysis-project-rap-part-2-3.md"
+    },
+    {
+      "id": "K7",
+      "statement": "Le EO Toolkit for Sustainable Cities and Human Settlements relie observations de la Terre et indicateurs ODD 11. Le degré d'urbanisation classe les territoires en villes, bourgs et zones rurales avec une méthode harmonisée ; les jeux de population griddée varient en précision et complètent (sans remplacer) recensements et statistiques officielles.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les indicateurs ODD cités (11.1.1, 11.5.1) et les méthodes sont ceux du cours ARSET ; aucune donnée de population réelle n'est utilisée.",
+      "misconception": "Utiliser des définitions nationales non comparables, choisir un jeu de population sans évaluer sa précision, ou remplacer le recensement par des images.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/self-paced/03-developing-sustainable-earth-science-applications/applications-of-the-eo-toolkit-to-measure-and-analyze-sdgs-part-2-3.md et introduction-to-the-eo-toolkit-for-sustainable-cities-and-human-settlements-part-1-3.md"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "orbite-terre",
+  "title": "ORBITE — Console d'observation de la Terre",
+  "subtitle": "Cinq alertes pour apprendre à lire les signaux satellites, du NDVI au radar.",
+  "version": "0.1.0",
+  "engine": "plain",
+  "genre": "Observation de la Terre — enquête scientifique",
+  "entry": "game/index.html",
+  "domain": "earth-observation",
+  "knowledgeGoal": "Choisir le bon capteur et lire signatures spectrales, indices et signal radar pour résoudre cinq alertes d'observation de la Terre.",
+  "minutes": 10,
+  "platforms": ["desktop", "phone"],
+  "orientation": "any",
+  "look": {
+    "style": "console orbitale",
+    "dimension": "2d",
+    "camera": "Interface fixe de salle de contrôle avec planète animée",
+    "palette": ["#040b16", "#071426", "#38bdf8", "#5eead4", "#4ade80", "#fb923c", "#fbbf24", "#c084fc", "#e8f1fb"],
+    "conceit": "orbital mission console"
+  },
+  "game": {
+    "mode": "finite",
+    "structure": "five alerts, three beats each"
+  }
+}

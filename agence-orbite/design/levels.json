@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "beats": [
+    { "id": "event-flood", "kind": "test", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["radar SAR", "nuages"], "goal": "Financer ou mobiliser un radar pour cartographier une crue sous les nuages." },
+    { "id": "event-fire", "kind": "test", "intendedDifficulty": 1, "rules": ["K1"], "newConcepts": ["thermique quotidien"], "goal": "Choisir les anomalies thermiques MODIS/VIIRS pour un feu actif." },
+    { "id": "event-bloom", "kind": "test", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["30 m + bande côtière"], "goal": "Répondre à un bloom dans une baie de 2 km avec Landsat 8." },
+    { "id": "event-methane", "kind": "test", "intendedDifficulty": 3, "rules": ["K1"], "newConcepts": ["imageur spectral EMIT"], "goal": "Choisir l'imagerie spectrale pour un panache de méthane." },
+    { "id": "event-drought", "kind": "test", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["SMAP humidité du sol"], "goal": "Choisir SMAP pour la sécheresse agricole régionale." },
+    { "id": "event-forest", "kind": "test", "intendedDifficulty": 3, "rules": ["K1"], "newConcepts": ["GEDI lidar"], "goal": "Choisir le lidar pour la biomasse forestière." },
+    { "id": "event-reservoir", "kind": "test", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["altimétrie"], "goal": "Choisir l'altimétrie pour le niveau d'un réservoir." },
+    { "id": "event-cyclone", "kind": "test", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["GPM IMERG"], "goal": "Choisir la pluie demi-horaire pour un cyclone." },
+    { "id": "event-subsidence", "kind": "test", "intendedDifficulty": 3, "rules": ["K1"], "newConcepts": ["InSAR"], "goal": "Choisir l'InSAR pour mesurer la subsidence urbaine." }
+  ]
+}

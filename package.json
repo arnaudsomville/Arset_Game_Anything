@@ -1,0 +1,14 @@
+{
+  "name": "arset-game-anything",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Portail GitHub Pages des jeux d'observation de la Terre fondés sur les transcripts NASA ARSET.",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "engines": {
+    "node": ">=20.10"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "beats": [
+    { "id": "crops-b1", "kind": "teach", "intendedDifficulty": 1, "rules": ["K1"], "newConcepts": ["SAR + optique", "séries temporelles"], "goal": "Combiner Sentinel-1 SAR et Sentinel-2 optique sous les nuages." },
+    { "id": "crops-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["phénologie des cultures"], "goal": "Interpréter deux courbes de croissance." },
+    { "id": "crops-b3", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["Random Forest", "validation indépendante"], "goal": "Choisir un entraînement contrôlé et une validation indépendante." },
+    { "id": "et-b1", "kind": "teach", "intendedDifficulty": 1, "rules": ["K2"], "newConcepts": ["évapotranspiration", "ALEXI"], "goal": "Définir l'évapotranspiration et son estimation thermique." },
+    { "id": "et-b2", "kind": "practise", "intendedDifficulty": 3, "rules": ["K2"], "newConcepts": ["ESI", "stress hydrique"], "goal": "Repérer la parcelle la plus stressée via l'ESI." },
+    { "id": "et-b3", "kind": "practise", "intendedDifficulty": 2, "rules": ["K3"], "newConcepts": ["SMAP", "micro-ondes"], "goal": "Choisir SMAP pour l'humidité du sol à travers les nuages." },
+    { "id": "forest-b1", "kind": "teach", "intendedDifficulty": 1, "rules": ["K4"], "newConcepts": ["GEDI", "lidar forme d'onde"], "goal": "Choisir GEDI pour la structure verticale de la forêt." },
+    { "id": "forest-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K4"], "newConcepts": ["profil lidar", "hauteur de canopée"], "goal": "Lire le profil lidar et en déduire la hauteur de canopée." },
+    { "id": "forest-b3", "kind": "test", "intendedDifficulty": 3, "rules": ["K4"], "newConcepts": ["échantillonnage par pistes", "OB1"], "goal": "Combiner GEDI et optique/SAR pour une carte de biomasse." },
+    { "id": "inv-b1", "kind": "teach", "intendedDifficulty": 2, "rules": ["K5"], "newConcepts": ["centaines de bandes étroites"], "goal": "Justifier l'hyperspectral pour séparer les espèces." },
+    { "id": "inv-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K5"], "newConcepts": ["signatures proches"], "goal": "Classer envahissante, native et sol nu." },
+    { "id": "inv-b3", "kind": "test", "intendedDifficulty": 3, "rules": ["K5"], "newConcepts": ["aéroporté + satellite"], "goal": "Choisir une stratégie de suivi réaliste." },
+    { "id": "fw-b1", "kind": "teach", "intendedDifficulty": 1, "rules": ["K6"], "newConcepts": ["FHI", "3 composantes"], "goal": "Identifier vitalité, services et gouvernance." },
+    { "id": "fw-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K6"], "newConcepts": ["séries Landsat/Sentinel-2"], "goal": "Choisir les données satellites et in situ du FHI." },
+    { "id": "fw-b3", "kind": "test", "intendedDifficulty": 3, "rules": ["K6"], "newConcepts": ["lecture par composantes"], "goal": "Relier vitalité faible et gouvernance favorable à une action." },
+    { "id": "city-b1", "kind": "teach", "intendedDifficulty": 2, "rules": ["K7"], "newConcepts": ["degré d'urbanisation"], "goal": "Comprendre l'intérêt d'une définition harmonisée." },
+    { "id": "city-b2", "kind": "practise", "intendedDifficulty": 3, "rules": ["K7"], "newConcepts": ["population griddée", "incertitude"], "goal": "Comparer et valider les jeux de population." },
+    { "id": "city-b3", "kind": "test", "intendedDifficulty": 2, "rules": ["K7"], "newConcepts": ["EO Toolkit", "multi-données"], "goal": "Combiner plusieurs observations et données socio-économiques." }
+  ]
+}

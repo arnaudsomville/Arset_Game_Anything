@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "Fait d'autres jeux differents sur ce meme theme\n\nFaire d'autres jeux différents sur le thème de l'observation de la Terre (NASA ARSET) : Atelier Carto, puzzle de cartographie par bandes spectrales",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Créer un jeu différent sur le thème de l'observation de la Terre (NASA ARSET) : un puzzle de cartographie où le joueur peint une carte à partir de bandes spectrales.",
+      "source": "user",
+      "quote": "Faire d'autres jeux différents sur le thème de l'observation de la Terre (NASA ARSET) : Atelier Carto, puzzle de cartographie par bandes spectrales",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R2",
+      "text": "Quatre scènes (littoral, après incendie, forêt inondée au radar, îlot de chaleur thermique) avec couches commutables, classes à peindre, relevés terrain limités et vérification à 90 %.",
+      "source": "user",
+      "quote": "Fait d'autres jeux differents sur ce meme theme",
+      "check": { "kind": "visual" }
+    },
+    {
+      "id": "R3",
+      "text": "La vérification échoue sous 90 % de précision et signale les cases mal classées ; une scène validée donne des étoiles et un fait ARSET.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 7,
+        "script": ["begin", "verify"],
+        "expect": "s.phase === 'play' && s.checks === 0 && s.notice && s.notice.kind === 'warn'"
+      }
+    }
+  ]
+}

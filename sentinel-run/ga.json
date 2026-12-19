@@ -1,0 +1,21 @@
+{
+  "id": "sentinel-run",
+  "title": "SENTINEL RUN",
+  "subtitle": "Tasking satellite en temps réel : sélectionnez le bon capteur avant l'expiration de l'alerte.",
+  "version": "0.1.0",
+  "engine": "plain",
+  "genre": "Arcade / stratégie temps réel",
+  "entry": "game/index.html",
+  "domain": "earth-observation",
+  "knowledgeGoal": "Associer en quelques secondes une alerte d'observation de la Terre au bon satellite selon ses capacités (résolution, revisite, thermique, radar, lidar, spectre).",
+  "minutes": 5,
+  "platforms": ["desktop", "phone"],
+  "orientation": "any",
+  "look": {
+    "style": "salle de contrôle arcade",
+    "dimension": "2d",
+    "camera": "Interface fixe, radar animé et alertes en temps réel",
+    "palette": ["#05090f", "#08111c", "#fb923c", "#fbbf24", "#38bdf8", "#5eead4", "#fb7185", "#4ade80", "#e9f2fb"],
+    "conceit": "satellite tasking arcade"
+  }
+}

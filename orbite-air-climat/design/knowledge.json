@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "goal": "Choisir les bons capteurs et méthodes d'observation de l'atmosphère et du climat, de l'échelle du panache au budget de carbone.",
+  "player": "Grand public curieux ou étudiant en télédétection, débutant en observation de l'atmosphère et du climat.",
+  "rules": [
+    {
+      "id": "K1",
+      "statement": "TROPOMI (Sentinel-5P) mesure la colonne de NO2 à environ 5,5 × 3,5 km avec une couverture mondiale quotidienne (passage ~13 h 30), bien plus finement qu'OMI (13 × 24 km) ; les capteurs géostationnaires (TEMPO, GEMS, Sentinel-4, GOES) apportent une haute résolution temporelle.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Résolutions et horaires cités dans les transcripts ; la résolution exacte peut varier selon la bande et la position dans le fauché.",
+      "misconception": "Choisir OMI ou MODIS pour un panache urbain fin, ou croire qu'un satellite en orbite basse voit la variation horaire.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/air-quality-health/air-quality/02-an-inside-look-at-how-nasa-measures-air-pollution/how-nasa-measures-nitrogen-dioxide-no2-part-1-2.md et 11-high-resolution-no2-monitoring-from-space-with-tropomi/introducing-tropomi-high-resolution-no2-observations-from-space-part-2-3.md"
+    },
+    {
+      "id": "K2",
+      "statement": "L'AOD est une mesure optique sans unité intégrée sur toute la colonne atmosphérique ; la PM2.5 est une concentration massique en surface (µg/m³). La relation AOD–PM2.5 varie dans l'espace et le temps ; AERONET (> 400 photomètres solaires) valide les restitutions satellites ; un modèle de profil vertical aide à relier AOD et PM2.5.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les notions sont celles des transcripts ; les valeurs d'AOD et de PM2.5 ne sont pas simulées numériquement.",
+      "misconception": "Traiter l'AOD comme une concentration de surface ou appliquer un facteur constant AOD→PM2.5.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/air-quality-health/air-quality/04-introduction-to-satellite-remote-sensing-for-air-quality-applications/nasa-aerosol-products-for-particulate-matter-air-quality-part-3-5.md et 06-nasa-atmospheric-composition-ground-networks-supporting-air-quality-and-climate-applicatio/introduction-to-the-aerosol-robotic-network-aeronet-part-1-5.md"
+    },
+    {
+      "id": "K3",
+      "statement": "EMIT (imageur spectral sur l'ISS) détecte les panaches ponctuels de méthane par leur enhancement au-dessus du fond ; les sources incluent pétrole/gaz, décharges et agriculture. Localiser la fuite et la suivre dans le temps permet une atténuation rapide.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Le panache joué est une grille d'enhancement schématique ; les concentrations réelles dépendent du vent et du contexte.",
+      "misconception": "Croire que le méthane invisible ne peut pas être observé depuis l'espace ou qu'un capteur grossier comme MODIS suffit à attribuer un panache ponctuel.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/climate/02-methane-observations-for-large-emission-event-detection-and-monitoring/emit-data-products-and-visualization-part-2-2.md et u-s-greenhouse-gas-center-us-ghg-and-remote-detection-of-methane-emissions-part-1-2.md"
+    },
+    {
+      "id": "K4",
+      "statement": "OCO-2 (2014, orbite héliosynchrone, ~13 h 30) et OCO-3 (2019, ISS) mesurent XCO2, la colonne moyenne de CO2. Les budgets bottom-up (inventaires par activité) et top-down (concentrations observées + modèle de transport + inversion) sont complémentaires et doivent être combinés avec leurs incertitudes.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Le graphique XCO2 est schématique ; la méthodologie d'inversion et les incertitudes ne sont pas implémentées numériquement.",
+      "misconception": "Confondre XCO2 et émissions directes, ou opposer inventaire et satellite au lieu de les combiner.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/climate/05-measuring-atmospheric-carbon-dioxide-from-space-in-support-of-climate-related-studies/an-introduction-to-xco2-with-oco-2-and-oco-3-part-1-4.md et 06-atmospheric-co2-and-ch4-budgets-to-support-the-global-stocktake/top-down-budgets-and-bottom-up-inventories-to-support-the-global-stocktake-part-3-3.md"
+    },
+    {
+      "id": "K5",
+      "statement": "Pour les maladies climato-sensibles, les satellites fournissent des proxys environnementaux (température, humidité, précipitations, eau de surface, végétation) et non les pathogènes. Le décalage temporel donne une fenêtre d'alerte précoce ; le risque combine aléa, exposition et vulnérabilité, avec la surveillance des cas.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Cas inspiré d'Epidemia (paludisme en Éthiopie) ; aucune donnée sanitaire réelle n'est utilisée.",
+      "misconception": "Chercher à détecter directement les parasites par satellite, ou ignorer le décalage temporel et les facteurs socio-économiques.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/air-quality-health/health/01-remote-sensing-for-climate-sensitive-infectious-diseases/case-study-use-of-remote-sensing-for-climate-sensitive-infectious-diseases-part-2-2.md"
+    },
+    {
+      "id": "K6",
+      "statement": "Les mangroves, marais salants et herbiers marins stockent un carbone bleu dense surtout dans les sédiments ; Sentinel-2 et Landsat (10–30 m) cartographient leur étendue et leur évolution, avec des masques de marée et d'élévation. Leur préservation rend aussi des services côtiers.",
+      "kind": "skill",
+      "role": "deciding",
+      "boundary": "simplified",
+      "boundaryNote": "Les spectres de mangrove/vasière/eau sont idéalisés ; les stocks de carbone ne sont pas quantifiés.",
+      "misconception": "Choisir MODIS trop grossier, ignorer le carbone sédimentaire ou croire que les satellites ne peuvent pas cartographier ces écosystèmes.",
+      "dependsOn": [],
+      "source": "Arset_program resources/notes/transcripts/climate/10-earth-observations-of-blue-carbon-ecosystems/overview-of-blue-carbon-ecosystems-mapping-mangrove-ecosystems-part-1-2.md et mapping-salt-marsh-and-seagrass-with-earth-observations-part-2-2.md"
+    }
+  ]
+}

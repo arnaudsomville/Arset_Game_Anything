@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "Créer un jeu sur le sujet de l'observation de la terre en te basant sur les transcripts de l'arset dispo ici https://github.com/arnaudsomville/Arset_program\nhttps://github.com/arnaudsomville/Arset_program/tree/main/resources/notes/transcripts\n\nCréer un jeu sur l'observation de la Terre basé sur les transcripts NASA ARSET du dépôt arnaudsomville/Arset_program",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Le jeu porte sur l'observation de la Terre et se joue dans le navigateur.",
+      "source": "user",
+      "quote": "Créer un jeu sur l'observation de la Terre basé sur les transcripts NASA ARSET du dépôt arnaudsomville/Arset_program",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R2",
+      "text": "Le contenu pédagogique (capteurs, NDVI, signatures spectrales, radar SAR, qualité de l'eau, feux, évaluation ML) est fondé sur les transcripts NASA ARSET du dépôt arnaudsomville/Arset_program.",
+      "source": "user",
+      "quote": "en te basant sur les transcripts de l'arset dispo ici https://github.com/arnaudsomville/Arset_program",
+      "check": { "kind": "visual" }
+    },
+    {
+      "id": "R3",
+      "text": "Le joueur choisit le bon capteur et interprète des signaux (spectres, NDVI, image radar) pour résoudre cinq alertes.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 7,
+        "script": [
+          "begin", "start-mission",
+          "choose-fire-firms", "feedback-continue",
+          "class-vegetation", "class-burned", "feedback-continue",
+          "choose-fire-ba", "feedback-continue",
+          "next-mission"
+        ],
+        "expect": "s.missionsDone[0] === true && s.missionIndex === 1 && s.phase === 'briefing'"
+      }
+    },
+    {
+      "id": "R4",
+      "text": "Une erreur donne une explication et permet de réessayer ; la fiabilité finale dépend des décisions réussies du premier coup.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 7,
+        "script": ["begin", "start-mission", "choose-fire-landsat", "feedback-continue"],
+        "expect": "s.phase === 'beat' && s.stats.errors === 1 && s.feedback === null && s.work.exclude['fire-b1'].includes('fire-landsat')"
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "site": {
+    "brand": "ORBITE",
+    "launcher": "LAUNCHER",
+    "eyebrow": "NASA ARSET · Jeux d'observation de la Terre",
+    "title": "Le laboratoire des jeux",
+    "titleAccent": "de la Terre",
+    "description": "Sept jeux pour apprendre l'observation de la Terre en jouant : quatre campagnes thématiques ORBITE, une arcade de tasking satellite en temps réel, un puzzle de cartographie par couches et un jeu de stratégie de portefeuille de missions. Tous fondés sur les transcripts NASA ARSET.",
+    "repoUrl": "https://github.com/arnaudsomville/Arset_Game_Anything",
+    "repoLabel": "Code source",
+    "sourceNote": "Contenu pédagogique fondé sur les transcripts NASA ARSET · dépôt arnaudsomville/Arset_program"
+  },
+  "seriesOrder": ["Volets ORBITE", "Jeux autonomes"],
+  "order": [
+    "orbite-terre",
+    "orbite-air-climat",
+    "orbite-eau-risques",
+    "orbite-vivant-terres",
+    "sentinel-run",
+    "atelier-carto",
+    "agence-orbite"
+  ],
+  "entries": {
+    "orbite-terre": {
+      "series": "Volets ORBITE",
+      "category": "Campagne",
+      "icon": "globe",
+      "accent": "#38bdf8",
+      "accent2": "#2563eb",
+      "label": "Volet original",
+      "tags": ["Feux de forêt", "NDVI", "SAR", "Bloom algal", "Machine learning"]
+    },
+    "orbite-air-climat": {
+      "series": "Volets ORBITE",
+      "category": "Campagne",
+      "icon": "wind",
+      "accent": "#fbbf24",
+      "accent2": "#fb923c",
+      "label": "Air & Climat",
+      "tags": ["TROPOMI", "AERONET", "EMIT", "OCO-2", "Carbone bleu"]
+    },
+    "orbite-eau-risques": {
+      "series": "Volets ORBITE",
+      "category": "Campagne",
+      "icon": "wave",
+      "accent": "#38bdf8",
+      "accent2": "#22d3ee",
+      "label": "Eau & Risques",
+      "tags": ["Altimétrie", "Budget hydrologique", "Cyclones", "InSAR", "Glissements"]
+    },
+    "orbite-vivant-terres": {
+      "series": "Volets ORBITE",
+      "category": "Campagne",
+      "icon": "leaf",
+      "accent": "#a3e635",
+      "accent2": "#2dd4bf",
+      "label": "Vivant & Terres",
+      "tags": ["Cultures", "Évapotranspiration", "GEDI", "Hyperspectral", "ODD"]
+    },
+    "sentinel-run": {
+      "series": "Jeux autonomes",
+      "category": "Arcade temps réel",
+      "icon": "radar",
+      "accent": "#fb923c",
+      "accent2": "#f43f5e",
+      "label": "Tasking satellite",
+      "tags": ["Temps réel", "Flotte de capteurs", "Recharge", "Réflexes"]
+    },
+    "atelier-carto": {
+      "series": "Jeux autonomes",
+      "category": "Puzzle",
+      "icon": "layers",
+      "accent": "#e9b949",
+      "accent2": "#5eead4",
+      "label": "Peins la carte",
+      "tags": ["NDVI / NDWI", "Radar", "Thermique", "4 scènes"]
+    },
+    "agence-orbite": {
+      "series": "Jeux autonomes",
+      "category": "Stratégie",
+      "icon": "seal",
+      "accent": "#e3b34c",
+      "accent2": "#2f6fed",
+      "label": "Directeur des missions",
+      "tags": ["Budget", "Portefeuille", "Crises", "Stratégie"]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": 7,
+  "creationMode": "native",
+  "request": "Faire d'autres jeux différents sur le thème de l'observation de la Terre (NASA ARSET) : Atelier Carto, puzzle de cartographie par bandes spectrales",
+  "lang": "en",
+  "created": "2026-12-18T21:39:31.362Z",
+  "timeline": [
+    {
+      "round": 1,
+      "stage": "create",
+      "reason": "ga.json is missing \"genre\"",
+      "at": "2026-12-18T21:39:31.364Z",
+      "elapsedMs": 2
+    },
+    {
+      "round": 1,
+      "stage": "verify",
+      "reason": "run ga verify <dir> (the full run, not --only)",
+      "at": "2026-12-18T22:00:20.947Z",
+      "elapsedMs": 1249583
+    }
+  ]
+}

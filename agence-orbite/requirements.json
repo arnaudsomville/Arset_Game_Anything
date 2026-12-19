@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "Fait d'autres jeux differents sur ce meme theme\n\nFaire d'autres jeux différents sur le thème de l'observation de la Terre (NASA ARSET) : Agence Orbite, jeu de stratégie de portefeuille de missions",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Créer un jeu différent sur le thème de l'observation de la Terre (NASA ARSET) : un jeu de stratégie de portefeuille de missions spatiales.",
+      "source": "user",
+      "quote": "Faire d'autres jeux différents sur le thème de l'observation de la Terre (NASA ARSET) : Agence Orbite, jeu de stratégie de portefeuille de missions",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R2",
+      "text": "Le joueur gère des crédits et une flotte de huit programmes capteurs, finance au plus une mission par tour, puis choisit la réponse scientifiquement juste à cinq crises tirées parmi neuf scénarios ARSET.",
+      "source": "user",
+      "quote": "Fait d'autres jeux differents sur ce meme theme",
+      "check": { "kind": "visual" }
+    },
+    {
+      "id": "R3",
+      "text": "Réussir une crise avec la capacité requise augmente la confiance et les crédits ; erreur ou capacité absente la fait baisser, et zéro confiance met fin au mandat.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 7,
+        "script": ["begin", "skip-buy"],
+        "expect": "s.phase.startsWith('respond-') && s.credits === 9 && s.boughtThisTurn === false"
+      }
+    }
+  ]
+}

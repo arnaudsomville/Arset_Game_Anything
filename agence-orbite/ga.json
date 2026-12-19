@@ -1,0 +1,21 @@
+{
+  "id": "agence-orbite",
+  "title": "AGENCE ORBITE",
+  "subtitle": "Directeur des missions : financez votre flotte de capteurs et répondez à cinq crises d'observation de la Terre.",
+  "version": "0.1.0",
+  "engine": "plain",
+  "genre": "Stratégie / gestion de portefeuille de missions",
+  "entry": "game/index.html",
+  "domain": "earth-observation",
+  "knowledgeGoal": "Arbitrer un budget de missions spatiales et choisir la capacité d'observation adaptée à chaque crise (thermique, radar, optique 30 m, humidité, lidar, méthane, altimétrie, pluie).",
+  "minutes": 6,
+  "platforms": ["desktop", "phone"],
+  "orientation": "any",
+  "look": {
+    "style": "dossiers d'agence spatiale",
+    "dimension": "2d",
+    "camera": "Tableau de bord avec dossier papier et catalogue de missions",
+    "palette": ["#091120", "#0d1830", "#f5eedc", "#e3b34c", "#2f6fed", "#2f9e6b", "#c9485a", "#95a9c4", "#eef3fb"],
+    "conceit": "space agency portfolio strategy"
+  }
+}

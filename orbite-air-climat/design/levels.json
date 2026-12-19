@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "beats": [
+    { "id": "no2-b1", "kind": "teach", "intendedDifficulty": 1, "rules": ["K1"], "newConcepts": ["NO2", "TROPOMI vs OMI"], "goal": "Choisir TROPOMI pour cartographier finement le NO2 urbain." },
+    { "id": "no2-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["lecture de panache"], "goal": "Cliquer le cœur du panache de NO2 puis un pixel de fond." },
+    { "id": "no2-b3", "kind": "test", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["géostationnaire haute fréquence"], "goal": "Choisir un capteur géostationnaire pour les variations diurnes." },
+    { "id": "aero-b1", "kind": "teach", "intendedDifficulty": 1, "rules": ["K2"], "newConcepts": ["AOD vs PM2.5"], "goal": "Distinguer AOD (colonne) et PM2.5 (surface)." },
+    { "id": "aero-b2", "kind": "practise", "intendedDifficulty": 1, "rules": ["K2"], "newConcepts": ["AERONET"], "goal": "Choisir AERONET comme référence au sol pour l'AOD." },
+    { "id": "aero-b3", "kind": "practise", "intendedDifficulty": 3, "rules": ["K2"], "newConcepts": ["profil vertical", "relation locale"], "goal": "Combiner AOD, profil vertical modélisé et relation locale pour la PM2.5." },
+    { "id": "ch4-b1", "kind": "teach", "intendedDifficulty": 2, "rules": ["K3"], "newConcepts": ["EMIT", "panache ponctuel"], "goal": "Choisir EMIT pour rendre visible un panache de méthane." },
+    { "id": "ch4-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K3"], "newConcepts": ["enhancement", "fond"], "goal": "Cliquer le cœur puis le fond du panache de méthane." },
+    { "id": "ch4-b3", "kind": "test", "intendedDifficulty": 2, "rules": ["K3"], "newConcepts": ["atténuation rapide"], "goal": "Proposer localisation, alerte et suivi de la fuite." },
+    { "id": "carbon-b1", "kind": "teach", "intendedDifficulty": 2, "rules": ["K4"], "newConcepts": ["XCO2", "OCO-2/3"], "goal": "Comprendre que XCO2 est une colonne intégrée." },
+    { "id": "carbon-b2", "kind": "practise", "intendedDifficulty": 3, "rules": ["K4"], "newConcepts": ["top-down", "inversion"], "goal": "Interpréter l'apport d'un budget top-down à partir de XCO2." },
+    { "id": "carbon-b3", "kind": "test", "intendedDifficulty": 3, "rules": ["K4"], "newConcepts": ["bottom-up + top-down"], "goal": "Combiner inventaire et budget top-down avec incertitudes." },
+    { "id": "malaria-b1", "kind": "teach", "intendedDifficulty": 2, "rules": ["K5"], "newConcepts": ["proxys environnementaux"], "goal": "Identifier les variables satellites utiles au paludisme." },
+    { "id": "malaria-b2", "kind": "practise", "intendedDifficulty": 3, "rules": ["K5"], "newConcepts": ["décalage temporel"], "goal": "Interpréter le décalage entre climat et cas." },
+    { "id": "malaria-b3", "kind": "test", "intendedDifficulty": 3, "rules": ["K5"], "newConcepts": ["risque = aléa × exposition × vulnérabilité"], "goal": "Intégrer exposition et vulnérabilité pour le risque." },
+    { "id": "bc-b1", "kind": "teach", "intendedDifficulty": 2, "rules": ["K6"], "newConcepts": ["carbone bleu", "Sentinel-2/Landsat"], "goal": "Choisir les archives multispectrales 10–30 m." },
+    { "id": "bc-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K6"], "newConcepts": ["spectres mangrove/vasière"], "goal": "Classer mangrove, eau et vasière." },
+    { "id": "bc-b3", "kind": "test", "intendedDifficulty": 2, "rules": ["K6"], "newConcepts": ["carbone sédimentaire", "services"], "goal": "Recommander la protection de la mangrove." }
+  ]
+}

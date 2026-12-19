@@ -1,0 +1,21 @@
+{
+  "id": "orbite-eau-risques",
+  "title": "ORBITE — Eau & Risques",
+  "subtitle": "Sept alertes sur l'eau et les catastrophes : réservoirs, Nil, sécheresse, cyclone, chaleur urbaine, subsidence, glissements.",
+  "version": "0.1.0",
+  "engine": "plain",
+  "genre": "Observation de la Terre — enquête scientifique",
+  "entry": "game/index.html",
+  "domain": "earth-observation",
+  "knowledgeGoal": "Mesurer l'eau et les aléas depuis l'espace (altimétrie, bilan hydrologique, thermographie, InSAR) et transformer l'observation en alerte pour sept situations Eau & Risques.",
+  "minutes": 12,
+  "platforms": ["desktop", "phone"],
+  "orientation": "any",
+  "look": {
+    "style": "console orbitale",
+    "dimension": "2d",
+    "camera": "Interface fixe de salle de contrôle avec planète animée",
+    "palette": ["#030c17", "#061527", "#38bdf8", "#34d399", "#fbbf24", "#f97316", "#a78bfa", "#facc15", "#e8f1fb"],
+    "conceit": "water and hazards mission console"
+  }
+}

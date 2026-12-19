@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "C'est trop bien !! Fait en d'autres sur tous les sujets du programme\n\nFaire d'autres jeux ORBITE sur tous les sujets du programme ARSET : volet Vivant & Terres",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Créer un nouveau jeu ORBITE consacré au volet Vivant & Terres du programme ARSET, fondé sur ses transcripts.",
+      "source": "user",
+      "quote": "Faire d'autres jeux ORBITE sur tous les sujets du programme ARSET : volet Vivant & Terres",
+      "check": { "kind": "play" }
+    },
+    {
+      "id": "R2",
+      "text": "Le jeu couvre l'agriculture (cultures SAR/optique, évapotranspiration, humidité du sol), l'écologie (GEDI, hyperspectral, eau douce/FHI) et les villes durables/ODD.",
+      "source": "user",
+      "quote": "Fait en d'autres sur tous les sujets du programme",
+      "check": { "kind": "visual" }
+    },
+    {
+      "id": "R3",
+      "text": "Chaque alerte se résout par des décisions interactives (lecture de courbes de phénologie et d'ESI, profil lidar, classification hyperspectrale, choix de méthodes) avec correction expliquée et score de fiabilité.",
+      "source": "domain",
+      "check": {
+        "kind": "state",
+        "seed": 7,
+        "script": [
+          "begin", "start-mission", "choose-crop-combo", "feedback-continue",
+          "choose-crop-phenology", "feedback-continue", "choose-crop-validate", "feedback-continue", "next-mission"
+        ],
+        "expect": "s.missionsDone[0] === true && s.missionIndex === 1 && s.phase === 'briefing'"
+      }
+    }
+  ]
+}

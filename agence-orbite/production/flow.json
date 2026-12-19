@@ -1,0 +1,23 @@
+{
+  "version": 7,
+  "creationMode": "native",
+  "request": "Faire d'autres jeux différents sur le thème de l'observation de la Terre (NASA ARSET) : Agence Orbite, jeu de stratégie de portefeuille de missions",
+  "lang": "en",
+  "created": "2026-12-18T21:39:31.808Z",
+  "timeline": [
+    {
+      "round": 1,
+      "stage": "create",
+      "reason": "ga.json is missing \"genre\"",
+      "at": "2026-12-18T21:39:31.809Z",
+      "elapsedMs": 1
+    },
+    {
+      "round": 1,
+      "stage": "verify",
+      "reason": "run ga verify <dir> (the full run, not --only)",
+      "at": "2026-12-18T22:00:21.498Z",
+      "elapsedMs": 1249689
+    }
+  ]
+}

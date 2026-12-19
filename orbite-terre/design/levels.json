@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "beats": [
+    { "id": "fire-b1", "kind": "teach", "intendedDifficulty": 1, "rules": ["K6"], "newConcepts": ["choix du produit", "anomalies thermiques"], "goal": "Choisir MODIS/VIIRS FIRMS pour une alerte feu quasi temps réel malgré les nuages." },
+    { "id": "fire-b2", "kind": "practise", "intendedDifficulty": 1, "rules": ["K3"], "newConcepts": ["signature spectrale", "zone brûlée"], "goal": "Distinguer végétation saine et zone brûlée par leur signature spectrale." },
+    { "id": "fire-b3", "kind": "practise", "intendedDifficulty": 2, "rules": ["K6"], "newConcepts": ["produit Burned Area"], "goal": "Choisir le produit MODIS Burned Area pour l'étendue et la date du brûlage." },
+    { "id": "drought-b1", "kind": "teach", "intendedDifficulty": 1, "rules": ["K2"], "newConcepts": ["formule NDVI", "bandes Landsat 8"], "goal": "Sélectionner rouge et NIR puis calculer le NDVI." },
+    { "id": "drought-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K2"], "newConcepts": ["anomalie de NDVI"], "goal": "Interpréter une baisse de NDVI par rapport à la moyenne saisonnière." },
+    { "id": "drought-b3", "kind": "practise", "intendedDifficulty": 2, "rules": ["K1"], "newConcepts": ["composite MODIS 16 jours"], "goal": "Choisir le produit MODIS NDVI/EVI 250 m pour un suivi régional." },
+    { "id": "flood-b1", "kind": "teach", "intendedDifficulty": 2, "rules": ["K4"], "newConcepts": ["radar à travers les nuages", "bande L"], "goal": "Choisir le SAR bande L plutôt qu'optique ou bande X sous canopée dense." },
+    { "id": "flood-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K4"], "newConcepts": ["réflexion spéculaire", "double rebond"], "goal": "Cliquer un pixel d'eau libre sombre puis un pixel de forêt inondée brillant." },
+    { "id": "flood-b3", "kind": "test", "intendedDifficulty": 3, "rules": ["K4"], "newConcepts": ["ambiguïté zones urbaines"], "goal": "Vérifier le contexte avant de conclure qu'un pixel brillant est une forêt inondée." },
+    { "id": "bloom-b1", "kind": "teach", "intendedDifficulty": 2, "rules": ["K1", "K5"], "newConcepts": ["échelle de la baie", "Landsat 8 OLI"], "goal": "Choisir Landsat 8 OLI (30 m) plutôt que MODIS pour une baie de 2 km." },
+    { "id": "bloom-b2", "kind": "practise", "intendedDifficulty": 2, "rules": ["K5"], "newConcepts": ["pic vert de la chlorophylle"], "goal": "Relier le pic de réflectance à 550 nm au phytoplancton." },
+    { "id": "bloom-b3", "kind": "practise", "intendedDifficulty": 3, "rules": ["K5"], "newConcepts": ["anomalie de chlorophylle", "validation in situ"], "goal": "Sécuriser l'alerte par anomalie temporelle et mesure in situ." },
+    { "id": "ml-b1", "kind": "practise", "intendedDifficulty": 2, "rules": ["K3"], "newConcepts": ["classes eau/végétation/sol"], "goal": "Classer trois pixels d'occupation du sol par leur signature." },
+    { "id": "ml-b2", "kind": "test", "intendedDifficulty": 3, "rules": ["K7"], "newConcepts": ["matrice de confusion", "rappel"], "goal": "Réagir à un rappel faible malgré une accuracy de 92 %." },
+    { "id": "ml-b3", "kind": "test", "intendedDifficulty": 3, "rules": ["K7"], "newConcepts": ["transfert spatial/saisonnier"], "goal": "Repérer le risque de faible transfert d'un test aléatoire." }
+  ]
+}

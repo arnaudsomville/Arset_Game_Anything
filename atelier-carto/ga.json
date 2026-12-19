@@ -1,0 +1,21 @@
+{
+  "id": "atelier-carto",
+  "title": "ATELIER CARTO",
+  "subtitle": "Peins la carte satellite : change de bandes, lis les indices et classe chaque pixel.",
+  "version": "0.1.0",
+  "engine": "plain",
+  "genre": "Puzzle de cartographie / déduction visuelle",
+  "entry": "game/index.html",
+  "domain": "earth-observation",
+  "knowledgeGoal": "Interpréter des couches spectrales (NDVI, NDWI, visible, NIR, SWIR, radar, thermique) pour classer correctement les pixels d'une scène satellite.",
+  "minutes": 6,
+  "platforms": ["desktop", "phone"],
+  "orientation": "any",
+  "look": {
+    "style": "atelier de cartographie",
+    "dimension": "2d",
+    "camera": "Grille satellite vue de dessus avec outils de peinture",
+    "palette": ["#071614", "#0a211e", "#f3e7c9", "#e9b949", "#5eead4", "#38bdf8", "#22c55e", "#fb923c", "#fb7185"],
+    "conceit": "cartography puzzle"
+  }
+}
