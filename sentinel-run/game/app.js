@@ -54,6 +54,11 @@ function renderLangSwitch() {
     <button type="button" data-ui="lang-en" class="${LANG === 'en' ? 'active' : ''}" aria-pressed="${LANG === 'en'}">EN</button>
   </div>`;
 }
+
+function soundSvg(muted) {
+  if (muted) return '<svg viewBox="0 0 24 24" aria-hidden="true" class="sound-svg"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 1.5 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" class="sound-svg"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 1a4 4 0 0 1 0 4m2.5-6.5a8 8 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
 const ALERT_MS = 24000;
 const SPAWN_MS = 2100;
 
@@ -409,7 +414,6 @@ function renderIntro() {
   return `<div class="sr-intro">
     <div class="lang-corner">${renderLangSwitch()}</div>
     <div class="sr-hero">
-      <div class="hero-radar" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
       <span class="sr-eyebrow"><i class="live-dot"></i> ${esc(GAME_META.eyebrow)}</span>
       <h1>SENTINEL <span>RUN</span></h1>
       <div class="sr-tagline">${esc(GAME_META.tagline)}</div>
@@ -420,6 +424,10 @@ function renderIntro() {
         <span class="sr-note">${esc(t('introNote', { target: TARGET }))}</span>
       </div>
     </div>
+    <figure class="sr-photo">
+      <div class="cover-frame"><img src="cover.webp" alt="SENTINEL RUN — NASA" width="1260" height="788"></div>
+      <figcaption><span>SENTINEL RUN</span><span>NASA</span></figcaption>
+    </figure>
     <div class="sr-how">
       <div class="how-card"><span class="how-n">01</span><b>${esc(t('how1t'))}</b><p>${esc(t('how1p'))}</p></div>
       <div class="how-card"><span class="how-n">02</span><b>${esc(t('how2t'))}</b><p>${esc(t('how2p'))}</p></div>
@@ -429,7 +437,7 @@ function renderIntro() {
 }
 
 function renderTopbar() {
-  const relColor = S.reliability > 60 ? '#4ade80' : S.reliability > 30 ? '#fbbf24' : '#fb7185';
+  const relColor = S.reliability > 60 ? '#2f6b45' : S.reliability > 30 ? '#a8751f' : '#a93b2f';
   return `<header class="sr-top">
     <div class="sr-brand"><span class="brand-dot"></span><div><b>SENTINEL RUN</b><small>${esc(t('brandSub'))}</small></div></div>
     <div class="sr-goal">
@@ -445,7 +453,7 @@ function renderTopbar() {
         <div class="rel-bar"><i style="width:${S.reliability}%;background:${relColor}"></i></div>
       </div>
       ${renderLangSwitch()}
-      <button class="icon-btn" data-ui="sound" title="${SOUND.muted ? esc(t('soundOn')) : esc(t('soundOff'))}" aria-label="Son">${SOUND.muted ? '🔇' : '🔊'}</button>
+      <button class="icon-btn" data-ui="sound" title="${SOUND.muted ? esc(t('soundOn')) : esc(t('soundOff'))}" aria-label="Son">${soundSvg(SOUND.muted)}</button>
     </div>
   </header>`;
 }
@@ -516,7 +524,7 @@ function renderPlaying() {
         </div>
       </section>
       <aside class="radio-panel">
-        <div class="radio-head"><span class="sr-eyebrow">${esc(t('radioLog'))}</span><span class="radio-wave">▮▮▮</span></div>
+        <div class="radio-head"><span class="sr-eyebrow">${esc(t('radioLog'))}</span><span class="radio-wave" aria-hidden="true"><i></i><i></i><i></i></span></div>
         ${fb ? `<div class="radio-feedback ${fb.kind}">${esc(fb.text)}</div>` : `<div class="radio-feedback idle">${esc(t('radioIdle'))}</div>`}
         <div class="radio-fleet">
           <span class="sr-eyebrow">${esc(t('fleet'))}</span>

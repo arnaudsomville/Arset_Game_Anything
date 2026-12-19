@@ -53,6 +53,11 @@ function renderLangSwitch() {
   </div>`;
 }
 
+function soundSvg(muted) {
+  if (muted) return '<svg viewBox="0 0 24 24" aria-hidden="true" class="sound-svg"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 1.5 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" class="sound-svg"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 1a4 4 0 0 1 0 4m2.5-6.5a8 8 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
 const SOUND = {
   muted: false,
   ctx: null,
@@ -339,7 +344,6 @@ function renderIntro() {
   return `<div class="ao-intro">
     <div class="lang-corner">${renderLangSwitch()}</div>
     <div class="ao-hero">
-      <div class="ao-seal">${iconSvg('seal')}</div>
       <span class="ao-eyebrow">${esc(GAME_META.eyebrow)}</span>
       <h1>${LANG === 'en' ? 'ORBITE <span>AGENCY</span>' : 'AGENCE <span>ORBITE</span>'}</h1>
       <div class="ao-tagline">${esc(GAME_META.tagline)}</div>
@@ -350,6 +354,10 @@ function renderIntro() {
         <span class="ao-note">${esc(t('introNote', { turns: GAME_META.turns, credits: GAME_META.startCredits }))}</span>
       </div>
     </div>
+    <figure class="ao-photo">
+      <div class="cover-frame"><img src="cover.webp" alt="${LANG === 'en' ? 'ORBITE AGENCY' : 'AGENCE ORBITE'} — NASA" width="1260" height="788"></div>
+      <figcaption><span>${LANG === 'en' ? 'ORBITE AGENCY' : 'AGENCE ORBITE'}</span><span>NASA</span></figcaption>
+    </figure>
     <div class="ao-steps">
       <div class="ao-step"><span>I</span><b>${esc(t('how1t'))}</b><p>${esc(t('how1p'))}</p></div>
       <div class="ao-step"><span>II</span><b>${esc(t('how2t'))}</b><p>${esc(t('how2p'))}</p></div>
@@ -360,7 +368,7 @@ function renderIntro() {
 
 function renderHeader() {
   const ev = S.phase === 'intro' || S.phase === 'end' ? null : currentEvent();
-  const trustColor = S.trust >= 70 ? '#4ade80' : S.trust >= 40 ? '#fbbf24' : '#fb7185';
+  const trustColor = S.trust >= 70 ? '#2f6b45' : S.trust >= 40 ? '#a8751f' : '#a93b2f';
   return `<header class="ao-top">
     <div class="ao-brand"><div class="brand-seal">${iconSvg('seal')}</div><div><b>${esc(LANG === 'en' ? 'ORBITE AGENCY' : 'AGENCE ORBITE')}</b><small>${esc(t('brandSub'))}</small></div></div>
     <div class="ao-turn">${ev ? `<span>${esc(t('fileLabel'))}</span><b>${S.turnIndex + 1}<small>/${S.deck.length}</small></b>` : `<span>${esc(t('mandateLabel'))}</span><b>${esc(t('finishedLabel'))}</b>`}</div>
@@ -370,7 +378,7 @@ function renderHeader() {
         <div class="trust-bar"><i style="width:${S.trust}%;background:${trustColor}"></i></div>
       </div>
       ${renderLangSwitch()}
-      <button class="sound-btn" data-ui="sound" title="${esc(t('sound'))}" aria-label="${esc(t('sound'))}">${SOUND.muted ? '🔇' : '🔊'}</button>
+      <button class="sound-btn" data-ui="sound" title="${esc(t('sound'))}" aria-label="${esc(t('sound'))}">${soundSvg(SOUND.muted)}</button>
     </div>
   </header>`;
 }

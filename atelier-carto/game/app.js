@@ -55,6 +55,11 @@ function renderLangSwitch() {
   </div>`;
 }
 
+function soundSvg(muted) {
+  if (muted) return '<svg viewBox="0 0 24 24" aria-hidden="true" class="sound-svg"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 1.5 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" class="sound-svg"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 1a4 4 0 0 1 0 4m2.5-6.5a8 8 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
 const SOUND = {
   muted: false,
   ctx: null,
@@ -384,6 +389,10 @@ function renderIntro() {
         <span class="ac-note">${esc(t('introNote'))}</span>
       </div>
     </div>
+    <figure class="ac-photo">
+      <div class="cover-frame"><img src="cover.webp" alt="ATELIER CARTO — NASA" width="1260" height="788"></div>
+      <figcaption><span>ATELIER CARTO</span><span>NASA</span></figcaption>
+    </figure>
     <div class="ac-steps">
       <div class="step-card"><span>1</span><b>${esc(t('how1t'))}</b><p>${esc(t('how1p'))}</p></div>
       <div class="step-card"><span>2</span><b>${esc(t('how2t'))}</b><p>${esc(t('how2p'))}</p></div>
@@ -408,7 +417,7 @@ function renderHeader() {
     <div class="ac-top-right">
       <div class="star-total"><span>${esc(t('starTotal'))}</span><b>${totalStars()}<small>/${SCENES.length * 3}</small></b></div>
       ${renderLangSwitch()}
-      <button class="sound-btn" data-ui="sound" title="${esc(t('sound'))}" aria-label="${esc(t('sound'))}">${SOUND.muted ? '🔇' : '🔊'}</button>
+      <button class="sound-btn" data-ui="sound" title="${esc(t('sound'))}" aria-label="${esc(t('sound'))}">${soundSvg(SOUND.muted)}</button>
     </div>
   </header>`;
 }

@@ -68,6 +68,11 @@ function renderLangSwitch() {
   </div>`;
 }
 
+function soundSvg(muted) {
+  if (muted) return '<svg viewBox="0 0 24 24" aria-hidden="true" class="sound-svg"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 1.5 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" class="sound-svg"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 1a4 4 0 0 1 0 4m2.5-6.5a8 8 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
 const BAND_COLORS = {
   blue: '#60a5fa',
   green: '#4ade80',
@@ -624,7 +629,10 @@ function renderIntro() {
         ${meta.facts.map((f) => `<div class="fact"><strong>${esc(f.value)}</strong><span>${esc(f.label)}</span></div>`).join('')}
       </div>
     </div>
-    <div class="intro-visual">${renderEarth('hero')}</div>
+    <figure class="intro-visual">
+      <div class="cover-frame"><img src="cover.webp" alt="${esc(meta.title)} — ${esc(meta.opus)}" width="1260" height="788"></div>
+      <figcaption><span>${esc(meta.title)} · ${esc(meta.opus)}</span><span>NASA</span></figcaption>
+    </figure>
   </div>`;
 }
 
@@ -651,7 +659,7 @@ function renderTopbar(mission) {
         <div class="rel-bar"><span style="width:${rel}%"></span></div>
       </div>
       ${renderLangSwitch()}
-      <button class="icon-btn" id="sound-toggle" data-ui="sound" title="${SOUND.muted ? esc(t('soundOn')) : esc(t('soundOff'))}" aria-label="${SOUND.muted ? esc(t('soundOn')) : esc(t('soundOff'))}">${SOUND.muted ? '🔇' : '🔊'}</button>
+      <button class="icon-btn" id="sound-toggle" data-ui="sound" title="${SOUND.muted ? esc(t('soundOn')) : esc(t('soundOff'))}" aria-label="${SOUND.muted ? esc(t('soundOn')) : esc(t('soundOff'))}">${soundSvg(SOUND.muted)}</button>
     </div>
   </header>`;
 }
@@ -880,7 +888,7 @@ function renderLineChart(line) {
   const gridLines = Array.from({ length: ticks + 1 }, (_, t) => {
     const v = yMin + (t / ticks) * (yMax - yMin);
     const y = ys(v);
-    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(125,211,252,.12)" stroke-width="1"/>
+    return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(20,21,19,.12)" stroke-width="1"/>
       <text x="${padL - 8}" y="${y + 4}" text-anchor="end" class="lc-tick">${line.yFormat ? line.yFormat(v) : v.toFixed(1)}</text>`;
   }).join('');
   const n = line.x.length;
@@ -1062,53 +1070,6 @@ app.addEventListener('click', (e) => {
     }
   }
 });
-
-/* ---------------- starfield ---------------- */
-
-(function stars() {
-  const canvas = document.getElementById('stars');
-  const ctx = canvas.getContext('2d');
-  let w, h, pts;
-  const resize = () => {
-    w = canvas.width = window.innerWidth * Math.min(2, window.devicePixelRatio || 1);
-    h = canvas.height = window.innerHeight * Math.min(2, window.devicePixelRatio || 1);
-    canvas.style.width = '100%';
-    canvas.style.height = '100%';
-    const n = Math.min(220, Math.floor((window.innerWidth * window.innerHeight) / 9000));
-    pts = Array.from({ length: n }, (_, i) => ({
-      x: ((i * 9301 + 49297) % 233280) / 233280 * w,
-      y: ((i * 49297 + 9301) % 233280) / 233280 * h,
-      r: (((i * 7) % 13) / 13 + 0.3) * Math.min(2, window.devicePixelRatio || 1),
-      a: ((i * 37) % 100) / 100,
-      s: 0.0004 + ((i * 13) % 7) * 0.00025,
-      p: (i * 17) % 628,
-    }));
-  };
-  resize();
-  window.addEventListener('resize', resize);
-  let t = 0;
-  function draw() {
-    t += 1;
-    ctx.clearRect(0, 0, w, h);
-    for (const p of pts) {
-      const alpha = 0.35 + 0.55 * Math.abs(Math.sin(t * p.s + p.p));
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(186,230,253,${alpha * p.a})`;
-      ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  }
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) {
-    for (const p of pts) {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(186,230,253,${p.a * 0.6})`;
-      ctx.fill();
-    }
-  } else draw();
-})();
 
 /* ---------------- public API ---------------- */
 
