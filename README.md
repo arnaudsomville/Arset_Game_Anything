@@ -1,9 +1,23 @@
 # ORBITE — Jeux d'observation de la Terre (NASA ARSET)
 
-Portail de jeux pédagogiques fondés sur les **transcripts NASA ARSET** du dépôt
-[`arnaudsomville/Arset_program`](https://github.com/arnaudsomville/Arset_program).
-Le site est publié sur **GitHub Pages** par une CI qui scanne automatiquement les
-projets présents à la racine, construit la page d'accueil et copie chaque jeu.
+**7 jeux interactifs pour apprendre l'observation de la Terre en jouant**, fondés sur les
+**transcripts de formation NASA ARSET** du dépôt
+[`arnaudsomville/Arset_program`](https://github.com/arnaudsomville/Arset_program) et créés
+avec la skill [`Game-Anything`](https://github.com/HKUDS/Game-Anything) (HKUDS).
+
+Quatre campagnes thématiques **ORBITE** (feux & occupation des sols, air & climat, eau &
+risques, vivant & terres), une **arcade de tasking satellite en temps réel** (SENTINEL RUN),
+un **puzzle de cartographie par couches spectrales** (ATELIER CARTO) et un **jeu de
+stratégie de portefeuille de missions** (AGENCE ORBITE).
+
+🎮 **Jouer en ligne :** [arnaudsomville.github.io/Arset_Game_Anything](https://arnaudsomville.github.io/Arset_Game_Anything/)
+
+Le site est publié sur **GitHub Pages** par une CI qui scanne automatiquement les projets
+présents à la racine, construit la page d'accueil et copie chaque jeu.
+
+> **Description courte du dépôt :** 7 jeux interactifs pour découvrir l'observation de la
+> Terre avec les transcripts NASA ARSET : campagnes ORBITE, arcade satellite, puzzle et
+> stratégie — créés avec la skill Game-Anything (HKUDS).
 
 ## Les jeux
 

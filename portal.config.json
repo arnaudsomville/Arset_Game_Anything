@@ -5,7 +5,8 @@
     "eyebrow": "NASA ARSET · Jeux d'observation de la Terre",
     "title": "Le laboratoire des jeux",
     "titleAccent": "de la Terre",
-    "description": "Sept jeux pour apprendre l'observation de la Terre en jouant : quatre campagnes thématiques ORBITE, une arcade de tasking satellite en temps réel, un puzzle de cartographie par couches et un jeu de stratégie de portefeuille de missions. Tous fondés sur les transcripts NASA ARSET.",
+    "description": "Sept jeux pour apprendre l'observation de la Terre en jouant, fondés sur les transcripts de formation NASA ARSET et créés avec la skill Game-Anything (HKUDS) : quatre campagnes thématiques ORBITE (feux, air & climat, eau & risques, vivant & terres), une arcade de tasking satellite en temps réel, un puzzle de cartographie par couches et un jeu de stratégie de portefeuille de missions.",
+    "metaDescription": "7 jeux interactifs pour découvrir l'observation de la Terre avec les transcripts NASA ARSET : campagnes ORBITE, arcade satellite, puzzle et stratégie.",
     "repoUrl": "https://github.com/arnaudsomville/Arset_Game_Anything",
     "repoLabel": "Code source",
     "sourceNote": "Contenu pédagogique fondé sur les transcripts NASA ARSET · dépôt arnaudsomville/Arset_program"

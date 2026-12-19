@@ -103,7 +103,7 @@ function buildPortal(games, config, buildDate) {
   const site = config.site || {};
   const template = readFileSync(path.join(ROOT, 'portal', 'index.html'), 'utf8');
   const pageTitle = site.metaTitle || `${site.brand || 'ORBITE'} — ${games.length} jeux d'observation de la Terre`;
-  const metaDesc = site.description || '';
+  const metaDesc = site.metaDescription || site.description || '';
   const gamesJson = JSON.stringify(games).replace(/</g, '\\u003c');
   const siteJson = JSON.stringify(site).replace(/</g, '\\u003c');
   const noscript = games
